@@ -10,8 +10,8 @@ SetPackageInfo( rec(
 
 PackageName := "ComplexesCategories",
 Subtitle := "Category of (co)chain complexes of an additive category",
-Version := "2026.11-01",
-Date := "2026-11-27",
+Version := "2026.12-01",
+Date := "2026-12-13",
 License := "GPL-2.0-or-later",
 
 Persons := [
@@ -73,8 +73,8 @@ PackageDoc := rec(
 
 Dependencies := rec(
   GAP := ">= 4.13.0",
-  NeededOtherPackages := [  [ "CAP", ">= 2026.05-02" ],
-                            [ "PresheafCategories", ">= 2026.07-01" ],
+  NeededOtherPackages := [  [ "CAP", ">= 2026.12-15" ],
+                            [ "PresheafCategories", ">= 2026.12-01" ],
                             [ "AdditiveClosuresForCAP", ">= 2026.06-03" ],
                             [ "FreydCategoriesForCAP", ">= 2026.06-04" ],
                          ],
