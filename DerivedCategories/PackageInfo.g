@@ -10,8 +10,8 @@ SetPackageInfo( rec(
 
 PackageName := "DerivedCategories",
 Subtitle := "Derived categories of Abelian categories",
-Version := "2026.11-01",
-Date := "2026-11-27",
+Version := "2026.12-01",
+Date := "2026-12-13",
 License := "GPL-2.0-or-later",
 
 Persons := [
@@ -71,10 +71,10 @@ PackageDoc := rec(
 Dependencies := rec(
   GAP := ">= 4.13.0",
   NeededOtherPackages := [
-        [ "CAP", ">= 2026.05-02" ],
+        [ "CAP", ">= 2026.12-15" ],
         [ "SubcategoriesForCAP", ">= 2026.04-01" ],
         [ "HomotopyCategories", ">= 2026.07-01" ],
-        [ "FpCategories", ">= 2026.07-03" ],
+        [ "FpCategories", ">= 2026.07-08" ],
         #[ "PreSheaves", ">= 2022.11-04"],
       ],
   SuggestedOtherPackages := [
