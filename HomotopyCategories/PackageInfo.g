@@ -10,8 +10,8 @@ SetPackageInfo( rec(
 
 PackageName := "HomotopyCategories",
 Subtitle := "Homotopy categories of additive categories",
-Version := "2026.11-01",
-Date := "2026-11-27",
+Version := "2026.12-01",
+Date := "2026-12-13",
 License := "GPL-2.0-or-later",
 
 Persons := [
