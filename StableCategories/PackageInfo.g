@@ -10,8 +10,8 @@ SetPackageInfo( rec(
 
 PackageName := "StableCategories",
 Subtitle := "Stable categories of additive categories",
-Version := "2026.04-01",
-Date := "2026-04-11",
+Version := "2026.12-01",
+Date := "2026-12-13",
 License := "GPL-2.0-or-later",
 
 Persons := [
