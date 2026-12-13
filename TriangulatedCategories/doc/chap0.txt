@@ -6,10 +6,10 @@
                     [1X Framework for triangulated categories [101X
   
   
-                                   2026.07-01
+                                   2026.12-01
   
   
-                                  13 July 2026
+                                13 December 2026
   
   
                                   Kamal Saleh
