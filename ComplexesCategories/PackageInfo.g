@@ -10,8 +10,8 @@ SetPackageInfo( rec(
 
 PackageName := "ComplexesCategories",
 Subtitle := "Category of (co)chain complexes of an additive category",
-Version := "2026.12-01",
-Date := "2026-12-13",
+Version := "2026.12-02",
+Date := "2026-12-17",
 License := "GPL-2.0-or-later",
 
 Persons := [
