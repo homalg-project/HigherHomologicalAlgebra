@@ -10,8 +10,8 @@ SetPackageInfo( rec(
 
 PackageName := "DgComplexesCategories",
 Subtitle := "Category of graded (co)chain complexes of an additive category",
-Version := "2026.07-01",
-Date := Concatenation( "01/", ~.Version{[ 6, 7 ]}, "/", ~.Version{[ 1 .. 4 ]} ),
+Version := "2026.12-01",
+Date := (function ( ) if IsBound( GAPInfo.SystemEnvironment.GAP_PKG_RELEASE_DATE ) then return GAPInfo.SystemEnvironment.GAP_PKG_RELEASE_DATE; else return Concatenation( ~.Version{[ 1 .. 4 ]}, "-", ~.Version{[ 6, 7 ]}, "-01" ); fi; end)( ),
 License := "GPL-2.0-or-later",
 
 Persons := [
@@ -67,7 +67,7 @@ PackageDoc := rec(
 ),
 
 Dependencies := rec(
-  GAP := ">= 4.11.1",
+  GAP := ">= 4.13.0",
   NeededOtherPackages := [
                             [ "ComplexesCategories", ">= 2026.07-01" ],
                             [ "FpLinearCategories", ">= 2026.07-01" ],

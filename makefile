@@ -4,7 +4,7 @@ ci-test: doc ci-test_all_packages
 
 # BEGIN PACKAGE JANITOR
 ################################
-doc: doc_Bicomplexes doc_ComplexesCategories doc_DerivedCategories doc_HomotopyCategories doc_StableCategories doc_TriangulatedCategories
+doc: doc_Bicomplexes doc_ComplexesCategories doc_DerivedCategories doc_HomotopyCategories doc_StableCategories doc_TriangulatedCategories doc_DgComplexesCategories
 
 doc_Bicomplexes:
 	$(MAKE) -C Bicomplexes doc
@@ -24,8 +24,11 @@ doc_StableCategories:
 doc_TriangulatedCategories:
 	$(MAKE) -C TriangulatedCategories doc
 
+doc_DgComplexesCategories:
+	$(MAKE) -C DgComplexesCategories doc
+
 ################################
-test: doc test_Bicomplexes test_ComplexesCategories test_DerivedCategories test_HomotopyCategories test_StableCategories test_TriangulatedCategories
+test: doc test_Bicomplexes test_ComplexesCategories test_DerivedCategories test_HomotopyCategories test_StableCategories test_TriangulatedCategories test_DgComplexesCategories
 
 test_Bicomplexes:
 	$(MAKE) -C Bicomplexes test
@@ -45,8 +48,11 @@ test_StableCategories:
 test_TriangulatedCategories:
 	$(MAKE) -C TriangulatedCategories test
 
+test_DgComplexesCategories:
+	$(MAKE) -C DgComplexesCategories test
+
 ################################
-ci-test_all_packages: ci-test_Bicomplexes ci-test_ComplexesCategories ci-test_DerivedCategories ci-test_HomotopyCategories ci-test_StableCategories ci-test_TriangulatedCategories
+ci-test_all_packages: ci-test_Bicomplexes ci-test_ComplexesCategories ci-test_DerivedCategories ci-test_HomotopyCategories ci-test_StableCategories ci-test_TriangulatedCategories ci-test_DgComplexesCategories
 
 ci-test_Bicomplexes:
 	$(MAKE) -C Bicomplexes ci-test
@@ -65,6 +71,9 @@ ci-test_StableCategories:
 
 ci-test_TriangulatedCategories:
 	$(MAKE) -C TriangulatedCategories ci-test
+
+ci-test_DgComplexesCategories:
+	$(MAKE) -C DgComplexesCategories ci-test
 
 ################################
 update-notebooks: update-notebooks_ComplexesCategories update-notebooks_DerivedCategories update-notebooks_HomotopyCategories

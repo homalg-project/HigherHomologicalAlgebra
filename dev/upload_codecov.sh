@@ -52,6 +52,7 @@ for pkg in \
   HomotopyCategories \
   StableCategories \
   TriangulatedCategories \
+  DgComplexesCategories \
 ; do
   while ! ./codecov -v upload-coverage -s ../ -F "$pkg" "${TOKEN_ARGS[@]}" "${EXTRA_ARGS[@]}"; do
     echo "Codecov upload for $pkg failed, retrying in 60s"

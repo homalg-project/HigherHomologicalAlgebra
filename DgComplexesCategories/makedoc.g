@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# ComplexesCategories: Category of (co)chain complexes of an additive category
+# DgComplexesCategories: Category of graded (co)chain complexes of an additive category
 #
 # This file is a script which compiles the package manual.
 #
-if fail = LoadPackage( "AutoDoc", "2019.05.20" ) then
+if fail = LoadPackage( "AutoDoc", "2025.12.19" ) then
     
-    Error( "AutoDoc version 2019.05.20 or newer is required." );
+    Error( "AutoDoc version 2025.12.19 or newer is required." );
     
 fi;
 
@@ -24,11 +24,12 @@ AutoDoc( rec(
                 \usepackage[T1]{fontenc}
                 \usepackage{tikz}
                 \usetikzlibrary{shapes,arrows,matrix}
+                \usepackage{tikz-cd}
             """,
         ),
     ),
     scaffold := rec(
-        entities := [ "homalg", "CAP" ],
+        entities := rec( homalg := "homalg", CAP := "CAP" ),
     ),
 ) );
 
