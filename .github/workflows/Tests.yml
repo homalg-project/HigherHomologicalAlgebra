@@ -111,6 +111,7 @@ jobs:
           - { packages: [HomotopyCategories] }
           - { packages: [DerivedCategories] }
           - { packages: [StableCategories, TriangulatedCategories] }
+          - { packages: [DgComplexesCategories] }
       fail-fast: false
     name: ${{ matrix.config.targets && format('{0}_{1}', matrix.config.package, join(matrix.config.targets, '_')) || matrix.config.package || join(matrix.config.packages, '_') }} (${{ matrix.image == 'ghcr.io/homalg-project/gap-docker:latest' && 'stable' || 'master' }})
     runs-on: ubuntu-latest
