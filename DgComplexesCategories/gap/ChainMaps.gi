@@ -124,7 +124,8 @@ InstallMethod( IsClosedDgComplexMorphism,
     
     D_phi := Differential( phi );
     
-    return ForAll( [ LowerBoundOfDgComplexMorphism( phi ) .. UpperBoundOfDgComplexMorphism( phi ) ], i -> IsZeroForMorphisms( D_phi[ i ] ) );
+    # The source differential can reach the first component from one degree below.
+    return ForAll( [ LowerBoundOfDgComplexMorphism( phi ) - 1 .. UpperBoundOfDgComplexMorphism( phi ) ], i -> IsZeroForMorphisms( D_phi[ i ] ) );
 end );
 
 ##
