@@ -104,7 +104,7 @@ InstallMethod( InverseOfUnitOfShiftAdjunction,
     
     name := "The inverse-unit η^-1: Σ o Σ^-1 => 1 of the adjunction Σ^-1 ⊣  Σ";
     
-    nat := NaturalTransformation( name, id, shift_after_ishift );
+    nat := NaturalTransformation( name, shift_after_ishift, id );
     
     AddNaturalTransformationFunction( nat,
       { s, a, r } -> InverseOfUnitOfShiftAdjunctionWithGivenObject( a, s )
@@ -135,7 +135,7 @@ InstallMethod( CounitOfShiftAdjunction,
     
     name := "The counit ϵ : Σ^-1 o Σ => 1 of the adjunction Σ^-1 ⊣  Σ";
     
-    nat := NaturalTransformation( name, id, ishift_of_shift );
+    nat := NaturalTransformation( name, ishift_of_shift, id );
     
     AddNaturalTransformationFunction( nat,
       { s, a, r } -> CounitOfShiftAdjunctionWithGivenObject( a, s )
@@ -173,6 +173,18 @@ InstallMethod( InverseOfCounitOfShiftAdjunction,
     
     return nat;
     
+end );
+
+##
+InstallMethod( SetShiftComparisonByComponents, [ IsCapFunctor, IsFunction ],
+  function ( F, component )
+    local eta;
+    eta := NaturalTransformation( Concatenation( "Shift comparison for ", Name( F ) ),
+        PreCompose( ShiftFunctor( SourceOfFunctor( F ) ), F ),
+        PreCompose( F, ShiftFunctor( RangeOfFunctor( F ) ) ) );
+    AddNaturalTransformationFunction( eta, component );
+    SetIsIsomorphism( eta, true );
+    SetCommutativityNaturalTransformationWithShiftFunctor( F, eta );
 end );
 
 ##
@@ -270,4 +282,3 @@ InstallMethod( InverseRotationFunctorOp,
     return rot;
     
 end );
-

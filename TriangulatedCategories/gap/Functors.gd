@@ -64,6 +64,14 @@ DeclareAttribute( "CounitOfShiftAdjunction", IsCapCategory );
 DeclareAttribute( "InverseOfCounitOfShiftAdjunction", IsCapCategory );
 
 #! @Description
+#! Equip <A>F</A> with a specified natural isomorphism
+#! $F\Sigma \to \Sigma F$. The function <A>component</A> takes the source
+#! of the component, the object and the target of the component.
+#! The caller must establish naturality, invertibility and exactness.
+#! @Arguments F, component
+DeclareOperation( "SetShiftComparisonByComponents", [ IsCapFunctor, IsFunction ] );
+
+#! @Description
 #! The argument is an exact functor $F:\mathcal{T}_1\to\mathcal{T}_2$ between triangulated categories.
 #! The output is a natural isomorphism $\eta:F\circ \Sigma_{\mathcal{T}_1} \Rightarrow \Sigma_{\mathcal{T}_2} \circ F$.
 #! @Arguments F
@@ -72,10 +80,10 @@ DeclareAttribute( "CommutativityNaturalTransformationWithShiftFunctor", IsCapFun
 
 #! @Description
 #! The argument is an exact functor $F:\mathcal{T}_1\to\mathcal{T}_2$ between triangulated categories, for which
-#! the attribute <C>CommutativityNaturalIsomorphismForExactFunctor</C> has already been set.
+#! the attribute <C>CommutativityNaturalTransformationWithShiftFunctor</C> has already been set.
 #! The output is the extension functor of $F$ to the categories of triangles over $\mathcal{T}_1$ and $\mathcal{T}_2$.
 #! @Arguments F
-#! @Returns a natural isomorphism $F\circ \Sigma_{\mathcal{T}_1} \Rightarrow \Sigma_{\mathcal{T}_2} \circ F$
+#! @Returns a functor between categories of exact triangles
 DeclareAttribute( "ExtendFunctorToCategoryOfTriangles", IsCapFunctor );
 
 #! @Description
@@ -93,4 +101,3 @@ KeyDependentOperation( "RotationFunctor", IsCategoryOfExactTriangles, IsBool, Re
 #! @Arguments T, b
 #! @Returns an endofunctor $T\to T$
 KeyDependentOperation( "InverseRotationFunctor", IsCategoryOfExactTriangles, IsBool, ReturnTrue );
-

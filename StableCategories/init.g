@@ -4,5 +4,8 @@
 # Reading the declaration part of the package.
 #
 
-#ReadPackage( "StableCategories", "gap/StableCategories.gd");
-#ReadPackage( "StableCategories", "gap/FrobeniusCategories.gd");
+ReadPackage( "StableCategories", "gap/Lifting.gd" );
+ReadPackage( "StableCategories", "gap/LiftingDeclarations.autogen.gd" );
+ReadPackage( "StableCategories", "gap/Exact.gd" );
+ReadPackage( "StableCategories", "gap/ExactDeclarations.autogen.gd" );
+ReadPackage( "StableCategories", "gap/StableCategories.gd" );
