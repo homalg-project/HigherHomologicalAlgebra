@@ -71,104 +71,58 @@ AddDerivationToCAP( InverseShiftOfMorphismWithGivenObjects,
 end : CategoryFilter := IsTriangulatedCategory );
 
 ##
-AddDerivationToCAP( IsExactTriangle,
-                    "IsExactTriangle by WitnessIsomorphismIntoStandardConeObject",
-                [
-                  [ MorphismIntoStandardConeObject, 1 ],
-                  [ MorphismFromStandardConeObject, 1 ],
-                  [ MereExistenceOfSolutionOfLinearSystemInAbCategory, 1 ],
-                  [ IdentityMorphism, 2 ],
-                ],
-  function( cat, alpha, iota, pi )
-    local iota_alpha, pi_alpha, left_coeffs, right_coeffs, right_side;
-    
-    iota_alpha := MorphismIntoStandardConeObject( alpha );
-    
-    pi_alpha := MorphismFromStandardConeObject( alpha );
-    
-    left_coeffs := [ [ iota ], [ IdentityMorphism( Range( iota )  ) ] ];
-    
-    right_coeffs := [ [ IdentityMorphism( Range( iota_alpha ) ) ], [ pi_alpha ] ];
-    
-    right_side := [ iota_alpha, pi ];
-    
-    return MereExistenceOfSolutionOfLinearSystemInAbCategory( cat, left_coeffs, right_coeffs, right_side );
-    
+# A comparison with the standard triangle must be invertible. If the
+# candidate is exact, every solution is invertible by two-out-of-three
+# (the first two components are identities), so one solution suffices.
+AddDerivationToCAP( WitnessIsomorphismIntoStandardConeObject,
+    "Compare with the standard triangle by solving the two commuting squares",
+    [ [ IsEqualForObjects, 3 ], [ ShiftOfObject, 1 ],
+      [ MorphismIntoStandardConeObject, 1 ], [ MorphismFromStandardConeObject, 1 ],
+      [ IdentityMorphism, 2 ], [ MereExistenceOfSolutionOfLinearSystemInAbCategory, 1 ],
+      [ SolveLinearSystemInAbCategory, 1 ], [ IsIsomorphism, 1 ] ],
+  function ( cat, alpha, iota, pi )
+    local j, q, left, right, rhs, sol;
+
+    if not IsEqualForObjects( cat, Target( alpha ), Source( iota ) ) or
+       not IsEqualForObjects( cat, Target( iota ), Source( pi ) ) or
+       not IsEqualForObjects( cat, ShiftOfObject( cat, Source( alpha ) ), Target( pi ) ) then
+        return fail;
+    fi;
+
+    j := MorphismIntoStandardConeObject( cat, alpha );
+    q := MorphismFromStandardConeObject( cat, alpha );
+    left := [ [ iota ], [ IdentityMorphism( cat, Target( iota ) ) ] ];
+    right := [ [ IdentityMorphism( cat, Target( j ) ) ], [ q ] ];
+    rhs := [ j, pi ];
+
+    # CAP solvers may require a solvable system as a precondition.
+    if not MereExistenceOfSolutionOfLinearSystemInAbCategory( cat, left, right, rhs ) then
+        return fail;
+    fi;
+    sol := SolveLinearSystemInAbCategory( cat, left, right, rhs );
+    if sol = fail or not IsIsomorphism( cat, sol[1] ) then
+        return fail;
+    fi;
+    return sol[1];
 end : CategoryFilter := IsTriangulatedCategory );
 
-##
-AddFinalDerivationBundle( "Adding witnesses for being exact by using SolveLinearSystemInAbCategory",
-                [
-                  [ IsEqualForObjects, 1 ],
-                  [ ShiftOfObject, 1 ],
-                  [ MorphismIntoStandardConeObject, 1 ],
-                  [ MorphismFromStandardConeObject, 1 ],
-                  [ IdentityMorphism, 2 ],
-                  [ SolveLinearSystemInAbCategory, 1 ],
-                  [ InverseForMorphisms, 1 ],
-                ],
-                [
-                  WitnessIsomorphismIntoStandardConeObject,
-                  WitnessIsomorphismFromStandardConeObject
-                ],
-[
-  WitnessIsomorphismIntoStandardConeObject,
-  [
-    [ IsEqualForObjects, 1 ],
-    [ ShiftOfObject, 1 ],
-    [ MorphismIntoStandardConeObject, 1 ],
-    [ MorphismFromStandardConeObject, 1 ],
-    [ IdentityMorphism, 2 ],
-    [ SolveLinearSystemInAbCategory, 1 ],
-  ],
-  function( cat, alpha, iota, pi )
-    local iota_alpha, pi_alpha, left_coeffs, right_coeffs, right_side, sol;
-    
-    if not IsEqualForObjects( ShiftOfObject( Source( alpha ) ), Range( pi ) ) then
-      
-      Error( "Wrong input!\n" );
-      
-    fi;
-    
-    iota_alpha := MorphismIntoStandardConeObject( alpha );
-    
-    pi_alpha := MorphismFromStandardConeObject( alpha );
-    
-    left_coeffs := [ [ iota ], [ IdentityMorphism( Range( iota )  ) ] ];
-    
-    right_coeffs := [ [ IdentityMorphism( Range( iota_alpha ) ) ], [ pi_alpha ] ];
-    
-    right_side := [ iota_alpha, pi ];
-    
-    sol := SolveLinearSystemInAbCategory( left_coeffs, right_coeffs, right_side );
-    
-    return sol[ 1 ];
-    
-  end
-],
-[
-  WitnessIsomorphismFromStandardConeObject,
-  [
-    [ WitnessIsomorphismIntoStandardConeObject, 1 ],
-    [ InverseForMorphisms, 1 ],
-  ],
-  function( cat, alpha, iota, pi )
+AddDerivationToCAP( IsExactTriangle,
+    "Test for an isomorphism into the standard triangle",
+    [ [ WitnessIsomorphismIntoStandardConeObject, 1 ] ],
+    { cat, alpha, iota, pi } -> WitnessIsomorphismIntoStandardConeObject( cat, alpha, iota, pi ) <> fail
+    : CategoryFilter := IsTriangulatedCategory );
+
+AddDerivationToCAP( WitnessIsomorphismFromStandardConeObject,
+    "Invert the comparison with the standard triangle",
+    [ [ WitnessIsomorphismIntoStandardConeObject, 1 ], [ InverseForMorphisms, 1 ] ],
+  function ( cat, alpha, iota, pi )
     local w;
-    
-    w := WitnessIsomorphismIntoStandardConeObject( alpha, iota, pi );
-    
+    w := WitnessIsomorphismIntoStandardConeObject( cat, alpha, iota, pi );
     if w = fail then
-      
-      return w;
-      
-    else
-      
-      return Inverse( w );
-      
+        return fail;
     fi;
-    
-  end
-] : CategoryFilter := IsTriangulatedCategory );
+    return InverseForMorphisms( cat, w );
+end : CategoryFilter := IsTriangulatedCategory );
 
 # See categories and homological algebra (schapira)
 AddFinalDerivation( IsIsomorphism,
@@ -334,5 +288,3 @@ AddDerivationToCAP( InverseShiftExpandingIsomorphismWithGivenObjects,
  end : CategoryFilter := IsTriangulatedCategory );
 
 ##
-
-
