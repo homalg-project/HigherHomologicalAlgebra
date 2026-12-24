@@ -10,8 +10,8 @@ SetPackageInfo( rec(
 
 PackageName := "TriangulatedCategories",
 Subtitle := "Framework for triangulated categories",
-Version := "2026.12-01",
-Date := "2026-12-13",
+Version := "2026.12-02",
+Date := "2026-12-24",
 License := "GPL-2.0-or-later",
 
 Persons := [

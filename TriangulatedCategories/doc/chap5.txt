@@ -1,0 +1,26 @@
+  
+  [1X5 [33X[0;0YExamples[133X[101X
+  
+  
+  [1X5.1 [33X[0;0YRecognizing exact triangles[133X[101X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "FpLinearCategories", false );;[127X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "HomotopyCategories", false );;[127X[104X
+    [4X[25Xgap>[125X [27Xk := HomalgFieldOfRationals( );;[127X[104X
+    [4X[25Xgap>[125X [27XA := AlgebroidFromDataTables( k[PathCategory( FinQuiver( "q(v)[]" ) )] );;[127X[104X
+    [4X[25Xgap>[125X [27XC := AdditiveClosure( A );;[127X[104X
+    [4X[25Xgap>[125X [27XK := HomotopyCategoryByCochains( C );;[127X[104X
+    [4X[25Xgap>[125X [27Xstalk := CreateComplex( AmbientCategory( K ), [ A.v ] / C, 0 ) / K;;[127X[104X
+    [4X[25Xgap>[125X [27Xzero := ZeroMorphism( stalk, stalk );;[127X[104X
+    [4X[25Xgap>[125X [27Xzero_to_shift := ZeroMorphism( stalk, ShiftOfObject( stalk ) );;[127X[104X
+    [4X[25Xgap>[125X [27XIsExactTriangle( IdentityMorphism( stalk ), zero, zero_to_shift );[127X[104X
+    [4X[28Xfalse[128X[104X
+    [4X[25Xgap>[125X [27XIsExactTriangle( zero, zero, zero_to_shift );[127X[104X
+    [4X[28Xfalse[128X[104X
+    [4X[25Xgap>[125X [27XWitnessIsomorphismIntoStandardConeObject( zero, zero, zero_to_shift ) = fail;[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XIsExactTriangle( zero, -MorphismIntoStandardConeObject( zero ), -MorphismFromStandardConeObject( zero ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+  [4X[32X[104X
+  

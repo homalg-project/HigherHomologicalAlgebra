@@ -6,10 +6,10 @@
                     [1X Framework for triangulated categories [101X
   
   
-                                   2026.12-01
+                                   2026.12-02
   
   
-                                13 December 2026
+                                24 December 2026
   
   
                                   Kamal Saleh
@@ -72,10 +72,11 @@
       2.1-4 InverseOfUnitOfShiftAdjunction
       2.1-5 CounitOfShiftAdjunction
       2.1-6 InverseOfCounitOfShiftAdjunction
-      2.1-7 CommutativityNaturalTransformationWithShiftFunctor
-      2.1-8 ExtendFunctorToCategoryOfTriangles
-      2.1-9 RotationFunctor
-      2.1-10 InverseRotationFunctor
+      2.1-7 SetShiftComparisonByComponents
+      2.1-8 CommutativityNaturalTransformationWithShiftFunctor
+      2.1-9 ExtendFunctorToCategoryOfTriangles
+      2.1-10 RotationFunctor
+      2.1-11 InverseRotationFunctor
   3 [33X[0;0YTriangulated Categories[133X
     3.1 [33X[0;0YCategorical operations[133X
       3.1-1 StandardConeObject
@@ -168,6 +169,8 @@
       4.1-31 AddWitnessIsomorphismIntoStandardConeObjectByInverseRotationAxiomWithGivenObjects
       4.1-32 AddWitnessIsomorphismIntoStandardConeObjectByOctahedralAxiomWithGivenObjects
       4.1-33 AddWitnessIsomorphismIntoStandardConeObjectByRotationAxiomWithGivenObjects
+  5 [33X[0;0YExamples[133X
+    5.1 [33X[0;0YRecognizing exact triangles[133X
   
   
   [32X

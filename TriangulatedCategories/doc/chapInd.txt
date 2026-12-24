@@ -72,7 +72,7 @@
   [2XAddWitnessIsomorphismIntoStandardConeObjectByRotationAxiomWithGivenObjects[102X, for IsCapCategory, IsFunction 4.1-33 
       for IsCapCategory, IsFunction, IsInt 4.1-33 
   [2XCategoryOfExactTriangles[102X, for IsCapCategory 1.2-1 
-  [2XCommutativityNaturalTransformationWithShiftFunctor[102X, for IsCapFunctor 2.1-7 
+  [2XCommutativityNaturalTransformationWithShiftFunctor[102X, for IsCapFunctor 2.1-8 
   [2XConeObjectByInverseRotationAxiom[102X, for IsCapCategoryMorphism 3.1-40 
   [2XConeObjectByOctahedralAxiom[102X, for IsCapCategoryMorphism, IsCapCategoryMorphism, IsCapCategoryMorphism 3.1-24 
   [2XConeObjectByRotationAxiom[102X, for IsCapCategoryMorphism 3.1-32 
@@ -88,7 +88,7 @@
   [2XExactTriangle[102X, for IsCapCategory, IsCapCategoryMorphism, IsCapCategoryMorphism, IsCapCategoryMorphism 1.2-3 
   [2XExactTriangleByOctahedralAxiom[102X, for IsCapCategoryMorphism, IsCapCategoryMorphism, IsCapCategoryMorphism 1.2-23 
       for IsCategoryOfExactTrianglesObject, IsCategoryOfExactTrianglesObject, IsCategoryOfExactTrianglesObject 1.2-24 
-  [2XExtendFunctorToCategoryOfTriangles[102X, for IsCapFunctor 2.1-8 
+  [2XExtendFunctorToCategoryOfTriangles[102X, for IsCapFunctor 2.1-9 
   [2XInverseOfCounitOfShiftAdjunction[102X, for IsCapCategory 2.1-6 
       for IsCapCategoryObject 3.1-17 
   [2XInverseOfCounitOfShiftAdjunctionWithGivenObject[102X, for IsCapCategoryObject, IsCapCategoryObject 3.1-16 
@@ -96,7 +96,7 @@
       for IsCapCategoryObject 3.1-19 
   [2XInverseOfUnitOfShiftAdjunctionWithGivenObject[102X, for IsCapCategoryObject, IsCapCategoryObject 3.1-18 
   [2XInverseRotation[102X, for IsCategoryOfExactTrianglesObject 1.2-26 
-  [2XInverseRotationFunctor[102X, for IsCategoryOfExactTriangles, IsBool 2.1-10 
+  [2XInverseRotationFunctor[102X, for IsCategoryOfExactTriangles, IsBool 2.1-11 
   [2XInverseShift[102X, for IsCapCategoryCell 3.1-13 
   [2XInverseShiftExpandingIsomorphism[102X, for IsList 3.1-53 
   [2XInverseShiftExpandingIsomorphismWithGivenObjects[102X, for IsCapCategoryObject, IsList, IsCapCategoryObject 3.1-52 
@@ -131,7 +131,8 @@
       for IsCategoryOfExactTrianglesObject, IsCapCategoryMorphism, IsCapCategoryMorphism, IsCategoryOfExactTrianglesObject 1.2-22 
   [2XObjectAt[102X, for IsCategoryOfExactTrianglesObject, IsInt 1.2-7 
   [2XRotation[102X, for IsCategoryOfExactTrianglesObject 1.2-25 
-  [2XRotationFunctor[102X, for IsCategoryOfExactTriangles, IsBool 2.1-9 
+  [2XRotationFunctor[102X, for IsCategoryOfExactTriangles, IsBool 2.1-10 
+  [2XSetShiftComparisonByComponents[102X, for IsCapFunctor, IsFunction 2.1-7 
   [2XShift[102X, for IsCapCategoryCell 3.1-9 
   [2XShiftExpandingIsomorphism[102X, for IsList 3.1-49 
   [2XShiftExpandingIsomorphismWithGivenObjects[102X, for IsCapCategoryObject, IsList, IsCapCategoryObject 3.1-48 
