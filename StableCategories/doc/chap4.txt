@@ -1,7 +1,132 @@
   
-  [1X4 [33X[0;0YBibliography[133X[101X
+  [1X4 [33X[0;0YComputing stable Hom objects[133X[101X
   
-  [33X[0;0YSee the PDF version of this manual.[133X
   
-  [33X[0;0YSee the PDF version of this manual.[133X
+  [1X4.1 [33X[0;0YFrom a zero test to a Hom object[133X[101X
+  
+  [33X[0;0YThe  quotient  construction  decides whether two morphisms agree. To compute
+  with a whole morphism space, one needs a presentation of the subgroup killed
+  by the quotient. A right approximation of the target or a left approximation
+  of the source supplies precisely this data.[133X
+  
+  [33X[0;0YWe  follow Construction 4.20, Theorem 4.23 and Corollary 4.24 in Section 4.3
+  of  the  thesis.  A  Hom structure on [23X\mathcal C[123X consists of a distinguished
+  object    [23XI[123X   in   a   category   [23X\mathcal   D[123X,   a   bifunctor   [23XH:\mathcal
+  C^{\mathrm{op}}\times\mathcal C\to\mathcal D[123X and natural bijections[133X
+  
+  
+  [24X[33X[0;6Y\nu_{X,Y}:\mathrm{Hom}_{\mathcal                      C}(X,Y)\longrightarrow
+  \mathrm{Hom}_{\mathcal D}(I,H(X,Y)).[133X
+  
+  [124X
+  
+  [33X[0;0YHere  [23X\mathcal D[123X is abelian and the structure is additive. The distinguished
+  object  [23XI[123X  must  be  projective  and  [23X\mathrm{Hom}_{\mathcal D}(I,-)[123X must be
+  faithful.   Thus  [23XI[123X  is  a  projective  generator.  The  constructors  check
+  projectivity  and  the availability of the required operations. Faithfulness
+  is a hypothesis on the input and is not tested by the package.[133X
+  
+  [33X[0;0YFor  stable  objects represented by [23XX,Y[123X, the relation map [23Xr_{X,Y}[123X has target
+  [23XH(X,Y)[123X. The two systems give different formulas.[133X
+  
+  [30X    [33X[0;6YFor      a      right      approximation     [23Xp_Y:L_Y\to     Y[123X,     use
+        [23Xr_{X,Y}=H(1_X,p_Y):H(X,L_Y)\to H(X,Y)[123X.[133X
+  
+  [30X    [33X[0;6YFor      a      left      approximation      [23Xi_X:X\to     Q_X[123X,     use
+        [23Xr_{X,Y}=H(i_X,1_Y):H(Q_X,Y)\to H(X,Y)[123X.[133X
+  
+  [33X[0;0YThe  stable  Hom  object [23X\underline H(X,Y)[123X is the cokernel of [23Xr_{X,Y}[123X. Write
+  [23X\pi_{X,Y}[123X  for  its  projection.  Applying [23X\mathrm{Hom}_{\mathcal D}(I,-)[123X to
+  this  cokernel  presentation  preserves exactness by projectivity. Under [23X\nu[123X
+  the  image  of  the  relation  map consists precisely of morphisms factoring
+  through the distinguished class. The resulting quotient therefore represents
+  stable morphisms.[133X
+  
+  
+  [1X4.2 [33X[0;0YFunctoriality of the quotient[133X[101X
+  
+  [33X[0;0YLet [23Xf:A\to X[123X and [23Xg:Y\to B[123X. For the lifting quotient choose [23Xu:L_Y\to L_B[123X with
+  [23Xu  p_B=p_Y g[123X. Applying [23XH[123X gives the left square. The right square defines the
+  map on cokernels.[133X
+  
+  [33X[0;0YThe  lifting relation maps H(1,p_Y) and H(1,p_B) are connected by H(f,u) and
+  H(f,g).  The  projections  induce  the stable map. In the colifting quotient
+  instead  choose  [23Xv:Q_A\to  Q_X[123X  with [23Xi_A v=f i_X[123X. The first argument of [23XH[123X is
+  contravariant, so the left vertical arrow goes from [23XH(Q_X,Y)[123X to [23XH(Q_A,B)[123X.[133X
+  
+  [33X[0;0YFor  colifting use H(v,g) on the relations. The middle arrow and the induced
+  map  on the quotient have the same form as before. The right vertical map is
+  independent of the completion since the top projection is epic. Composing on
+  either  side  preserves the factorization ideal. Changing [23Xf[123X or [23Xg[123X by a map in
+  the  ideal  therefore  leaves  the  induced action on maps from [23XI[123X unchanged.
+  Faithfulness gives equality in [23X\mathcal D[123X.[133X
+  
+  
+  [1X4.3 [33X[0;0YInterpreting a stable morphism[133X[101X
+  
+  [33X[0;0YFor  a  stable  map  [10Xf[110X,  CAP  interprets  its  representative  via  [23X\nu[123X  and
+  postcomposes  with  [23X\pi[123X.  Conversely it lifts a map from [23XI[123X through [23X\pi[123X using
+  [10XProjectiveLift[110X  or [10XLift[110X, then applies the inverse ambient interpretation and
+  takes  the  stable class. Two lifts differ by an element of the image of the
+  relation  map.  In  [11Xexamples/StableHom.g[111X we use the simple module [23XM[123X over the
+  dual numbers and its projective cover [23XP[123X.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "FunctorCategories", false );;[127X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "StableCategories", false );;[127X[104X
+    [4X[25Xgap>[125X [27Xk := HomalgFieldOfRationals( );;[127X[104X
+    [4X[25Xgap>[125X [27XB := k[PathCategory( FinQuiver( "homManual(v)[x:v->v]" ) )];;[127X[104X
+    [4X[25Xgap>[125X [27XA := AlgebroidFromDataTables( B / [ B.x^2 ] );;[127X[104X
+    [4X[25Xgap>[125X [27XC := PreSheaves( A : check_admissibility := true, FinalizeCategory := false );;[127X[104X
+    [4X[25Xgap>[125X [27XAddExactStructureFromAbelianCategory( C );[127X[104X
+    [4X[25Xgap>[125X [27XAddFrobeniusStructure( C, MonomorphismIntoInjectiveEnvelopeObject,[127X[104X
+    [4X[25X>[125X [27X                      EpimorphismFromProjectiveCoverObject );[127X[104X
+    [4X[25Xgap>[125X [27XFinalize( C );;[127X[104X
+    [4X[25Xgap>[125X [27XS := StableCategoryOfFrobeniusCategory( C );;[127X[104X
+    [4X[25Xgap>[125X [27XV := 1 / Target( C );;[127X[104X
+    [4X[25Xgap>[125X [27XM := CreatePreSheafByValues( C, Pair( [ V ], [ ZeroMorphism( V, V ) ] ) );;[127X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YLet  [23Xf[123X be the stable class of the projector onto [23XM[123X in [23XM\oplus P[123X. Compare the
+  dimensions before and after passing to the quotient.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XP := Source( DeflationFromSomeExactProjectiveObject( M ) );;[127X[104X
+    [4X[25Xgap>[125X [27XMP := DirectSum( [ M, P ] );;[127X[104X
+    [4X[25Xgap>[125X [27Xi := InjectionOfCofactorOfDirectSum( [ M, P ], 1 );;[127X[104X
+    [4X[25Xgap>[125X [27Xp := ProjectionInFactorOfDirectSum( [ M, P ], 1 );;[127X[104X
+    [4X[25Xgap>[125X [27Xf := PreCompose( p, i ) / S;;[127X[104X
+    [4X[25Xgap>[125X [27X[ Length( BasisOfExternalHom( MP, MP ) ),[127X[104X
+    [4X[25X>[125X [27X  Length( BasisOfExternalHom( MP / S, MP / S ) ) ];[127X[104X
+    [4X[28X[ 5, 1 ][128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YCheck  that the quotient projection kills the relation and that interpreting
+  the class in both directions recovers [10Xf[110X.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27Xsrc := Source( f );;[127X[104X
+    [4X[25Xgap>[125X [27Xdst := Target( f );;[127X[104X
+    [4X[25Xgap>[125X [27Xr := StableHomRelation( src, dst );;[127X[104X
+    [4X[25Xgap>[125X [27Xq := StableHomProjection( src, dst );;[127X[104X
+    [4X[25Xgap>[125X [27XIsZeroForMorphisms( PreCompose( r, q ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XIsEqualForObjects( Target( q ), HomomorphismStructureOnObjects( src, dst ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xv := InterpretMorphismAsMorphismFromDistinguishedObjectToHomomorphismStructure([127X[104X
+    [4X[25X>[125X [27X         f );;[127X[104X
+    [4X[25Xgap>[125X [27Xg := InterpretMorphismFromDistinguishedObjectToHomomorphismStructureAsMorphism([127X[104X
+    [4X[25X>[125X [27X         src, dst, v );;[127X[104X
+    [4X[25Xgap>[125X [27XIsCongruentForMorphisms( f, g );[127X[104X
+    [4X[28Xtrue[128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YThese  operations  are  installed  automatically  for lifting, colifting and
+  Frobenius  quotients  when  the  required computations are available. A bare
+  ideal membership predicate does not provide the relation map.[133X
+  
+  [33X[0;0YThe  identity and the projector onto [23XM[123X have distinct representatives but the
+  same  image  under  [23X\pi[123X.  The separate script [11Xtst/StableHom.tst[111X verifies the
+  functoriality  square  using  the inclusion and projection of [23XM[123X in all three
+  quotients.[133X
   

@@ -1,0 +1,673 @@
+  
+  [1X6 [33X[0;0YThe triangulated structure[133X[101X
+  
+  
+  [1X6.1 [33X[0;0YSuspension and its quasi-inverse[133X[101X
+  
+  [33X[0;0YWe  follow  the  proof  of  Theorem  5.29  in  Section  5.3  of Kamal Saleh,
+  [13XConstructive Category Theory and Tilting Equivalences via Strong Exceptional
+  Sequences[113X  (Siegen,  2022).  We  write  [23Xgf[123X  for [10XPreCompose( g, f )[110X. Brackets
+  denote  stable  classes.  We  omit  them in diagrams of triangles, where all
+  squares  commute  in  the  stable  category.  Equations  used  to  construct
+  representatives in the ambient Frobenius category are stated separately.[133X
+  
+  
+  [1X6.1-1 [33X[0;0YConstructing both shifts[133X[101X
+  
+  [33X[0;0YLet  [23X\mathcal  C[123X  be  Frobenius. Write [23Xk_X:\Omega X\to P_X[123X for the kernel of
+  [23Xp_X:P_X\to  X[123X and [23X\pi_X:I_X\to\Sigma X[123X for the cokernel of [23Xi_X:X\to I_X[123X. The
+  first three and the last three objects of each row form conflations. The two
+  middle squares are the lifting and colifting squares of Chapter 1.[133X
+  
+  [33X[0;0YThe  central  arrow  f induces a lift G on projectives and an extension F on
+  injectives.  The  outer  arrows  are induced on kernels and cokernels. Start
+  with [23Xf:X\to Y[123X. Projectivity gives [23XG[123X with [23XG p_Y=p_X f[123X. Since [23Xk_X G p_Y=0[123X, the
+  map [23Xk_X G[123X factors through [23Xk_Y[123X, giving [23X\Omega f[123X. Injectivity gives [23XF[123X with [23Xi_X
+  F=f  i_Y[123X.  Since [23Xi_X F\pi_Y=0[123X, descending [23XF\pi_Y[123X along [23X\pi_X[123X gives [23X\Sigma f[123X.
+  Two  choices  of [23XF[123X differ by a map through [23X\pi_X[123X. The induced maps therefore
+  differ  by  a map through [23XI_Y[123X and give the same stable class. If [23Xf=i_X h[123X, we
+  may  take [23XF=h i_Y[123X, giving zero on cokernels. The dual argument applies to [23XG[123X.
+  Composing  two  such  diagrams computes the shifts of a composite. Thus both
+  shifts are functors on the stable category.[133X
+  
+  
+  [1X6.1-2 [33X[0;0YA running example over the truncated polynomial ring[133X[101X
+  
+  [33X[0;0YThe  session  in [11Xexamples/Triangles.g[111X starts here. Work in the category [10XC[110X of
+  finite-dimensional  modules  over  [23XR=\mathbf Q[x]/(x^3)[123X with its usual exact
+  structure. The coefficient of [23Xx^2[123X in a product gives a nondegenerate pairing
+  on  [23XR[123X,  so  [23XR[123X  is  self-injective. Write [10XS[110X for the stable category and [10XM[110X for
+  [23XR/(x)[123X.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "FunctorCategories", false );;[127X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "StableCategories", false );;[127X[104X
+    [4X[25Xgap>[125X [27Xk := HomalgFieldOfRationals( );;[127X[104X
+    [4X[25Xgap>[125X [27XB := k[PathCategory( FinQuiver( "triangleManual(v)[x:v->v]" ) )];;[127X[104X
+    [4X[25Xgap>[125X [27XA := AlgebroidFromDataTables( B / [ B.x^3 ] );;[127X[104X
+    [4X[25Xgap>[125X [27XC := PreSheaves( A : check_admissibility := true, FinalizeCategory := false );;[127X[104X
+    [4X[25Xgap>[125X [27XAddExactStructureFromAbelianCategory( C );[127X[104X
+    [4X[25Xgap>[125X [27XAddFrobeniusStructure( C, MonomorphismIntoInjectiveEnvelopeObject,[127X[104X
+    [4X[25X>[125X [27X                      EpimorphismFromProjectiveCoverObject );[127X[104X
+    [4X[25Xgap>[125X [27XFinalize( C );;[127X[104X
+    [4X[25Xgap>[125X [27XS := StableCategoryOfFrobeniusCategory( C );;[127X[104X
+    [4X[25Xgap>[125X [27XV := 1 / Target( C );;[127X[104X
+    [4X[25Xgap>[125X [27XM := CreatePreSheafByValues( C, Pair( [ V ], [ ZeroMorphism( V, V ) ] ) );;[127X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YIn  [10XS[110X,  write  [10XMs[110X for [23X[M][123X and [10XOmegaM[110X for [23X\Omega[M][123X. The underlying module of
+  [23X\Omega[M][123X is the ideal [23X(x)[123X. Choose the first basis element of the stable Hom
+  space  from  [23X[M][123X to [23X\Omega[M][123X. Its representative [10Xinc[110X embeds [23XM[123X in [23X(x)[123X as the
+  socle.  Compute  its  suspension  first in [10XC[110X and compare the resulting class
+  with the shift in [10XS[110X.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XMs := M / S;;[127X[104X
+    [4X[25Xgap>[125X [27XOmegaM := InverseShiftOfObject( Ms );;[127X[104X
+    [4X[25Xgap>[125X [27Xinc := UnderlyingCell( BasisOfExternalHom( Ms, OmegaM )[1] );;[127X[104X
+    [4X[25Xgap>[125X [27Xa := InflationIntoSomeExactInjectiveObject( Source( inc ) );;[127X[104X
+    [4X[25Xgap>[125X [27Xb := InflationIntoSomeExactInjectiveObject( Target( inc ) );;[127X[104X
+    [4X[25Xgap>[125X [27Xt := ExactInjectiveColift( a, PreCompose( inc, b ) );;[127X[104X
+    [4X[25Xgap>[125X [27Xs := ExactCokernelColift( a,[127X[104X
+    [4X[25X>[125X [27X         PreCompose( t, ExactCokernelProjection( b ) ) );;[127X[104X
+    [4X[25Xgap>[125X [27XIsCongruentForMorphisms( s / S, ShiftOfMorphism( inc / S ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YHere [10Xt[110X represents the extension [23XF[123X and [10Xs[110X represents the shift of [10Xinc[110X.[133X
+  
+  
+  [1X6.1-3 [33X[0;0YThe shift adjunction[133X[101X
+  
+  [33X[0;0YFor  [23Xx:\Omega  R\to A[123X, extend [23Xx i_A[123X along [23Xk_R[123X to [23XH[123X. Descend [23XH\pi_A[123X along [23Xp_R[123X
+  to  obtain [23Xy[123X. In the opposite direction, given [23Xy[123X, lift [23Xp_R y[123X along [23X\pi_A[123X and
+  restrict   the   lift   to   the  kernel.  The  same  diagram  encodes  both
+  constructions.[133X
+  
+  [33X[0;0YThe  middle  arrow  H  satisfies  k_R  H = x i_A and H pi_A = p_R y. Compute
+  either  outer  map  from  the other. Two extensions of [23Xx i_A[123X differ by a map
+  through  [23Xp_R[123X,  so  the resulting [23Xy[123X differ by a map through [23XI_A[123X. If [23Xx[123X factors
+  through  an  injective,  extend that factorization across [23Xk_R[123X to obtain [23Xy=0[123X.
+  The  dual  argument  works  for  lifts.  Using the same [23XH[123X in both directions
+  proves  that  the  two  assignments are inverse on classes. Pasting with the
+  preceding diagram gives naturality. We obtain[133X
+  
+  
+  [24X[33X[0;6Y\underline{\mathrm{Hom}}(\Omega  R,A)\cong \underline{\mathrm{Hom}}(R,\Sigma
+  A).[133X
+  
+  [124X
+  
+  [33X[0;0YFor  [23Xx=1_{\Omega  R}[123X this gives the unit [23X\eta_R[123X. For [23Xy=1_{\Sigma A}[123X it gives
+  the counit [23X\varepsilon_A[123X.[133X
+  
+  [33X[0;0YLeft,  the  common kernel gives the unit from R to Sigma Omega R. Right, the
+  common  cokernel  gives the counit from Omega Sigma A to A. Both comparisons
+  are  invertible  stably.  For  the  unit,  extend [23Xk_R[123X across [23Xi_{\Omega R}[123X to
+  compare the rows in reverse. Each round trip on the middle term differs from
+  the  identity  by  a  map  vanishing  on  the  common kernel, so the induced
+  difference  on  the cokernel factors through the middle term. The dual proof
+  applies to the counit. Hence [23X\Omega[123X and [23X\Sigma[123X are quasi-inverse.[133X
+  
+  
+  [1X6.2 [33X[0;0YStandard cones and exact triangles (TR1)[133X[101X
+  
+  [33X[0;0YA  triangle  is  a  diagram [23XX\to Y\to Z\to\Sigma X[123X in the stable category. A
+  morphism  of  triangles consists of three vertical arrows making the squares
+  commute,  with  the  suspension  of  the  first  arrow as the fourth. We now
+  specify the triangles called [13Xexact[113X. To construct the standard triangle, push
+  out  [23Xi_X[123X  along  [23Xf[123X.  The  left  square  below  is the pushout in the ambient
+  category. The right square determines [23Xq_f[123X together with [23Xj_f q_f=0[123X.[133X
+  
+  [33X[0;0YThe  top row is the chosen injective conflation of X. The pushout row is Y →
+  C(f)  →  ΣX,  with vertical maps f, m_f and the identity. Thus [23Xi_X m_f=f j_f[123X
+  and [23Xm_f q_f=\pi_X[123X. Passing to the quotient gives the standard triangle[133X
+  
+  
+  [24X[33X[0;6YX\stackrel{f}{\longrightarrow}Y\stackrel{j_f}{\longrightarrow}
+  C(f)\stackrel{q_f}{\longrightarrow}\Sigma X.[133X
+  
+  [124X
+  
+  [33X[0;0YIn  particular  [23X[f j_f]=0[123X because the composite factors through [23XI_X[123X. The GAP
+  operations     [10XStandardConeObject[110X,     [10XMorphismIntoStandardConeObject[110X    and
+  [10XMorphismFromStandardConeObject[110X  return  [23XC(f)[123X,  [23Xj_f[123X  and  [23Xq_f[123X  in  the stable
+  category. We declare a triangle exact if it is isomorphic to such a standard
+  triangle.  Thus  every  morphism  starts  an  exact  triangle. For [23Xf=1_X[123X the
+  pushout  is  [23XI_X[123X, which becomes zero. This yields the identity triangle [23XX\to
+  X\to 0\to\Sigma X[123X.[133X
+  
+  
+  [1X6.2-1 [33X[0;0YChanging the injective approximation[133X[101X
+  
+  [33X[0;0YFor  two  choices [23Xi_X[123X and [23Xi'_X[123X, extend [23Xi'_X[123X across [23Xi_X[123X to [23XU[123X. It induces [23XV[123X on
+  the pushouts and [23XW[123X on the cokernels.[133X
+  
+  [33X[0;0YThe  comparison  V maps j_f to the second inclusion and m_f to the new first
+  inclusion after U. The comparison W is induced on cokernels. Here [23Xj_f V=j'_f[123X
+  and  [23Xm_f  V=U  m'_f[123X,  so  [23XV q'_f=q_f W[123X. Extend in reverse to get the inverse
+  comparison  stably.  Indeed,  if  the  composite  on  [23XI_X[123X  is [23X1+\pi_X b[123X, the
+  composite  on  [23XC(f)[123X  is  [23X1+q_f  b  m_f[123X  by  checking  both pushout maps. Its
+  difference  from  the  identity  factors  through  [23XI_X[123X.  This is the pushout
+  comparison of Schanuel's lemma (Lemma 5.26).[133X
+  
+  
+  [1X6.3 [33X[0;0YConflations and exact triangles[133X[101X
+  
+  
+  [1X6.3-1 [33X[0;0YWhat the connecting morphism measures[133X[101X
+  
+  [33X[0;0YLet   [23XX\stackrel{i}{\longrightarrow}Y\stackrel{p}{\longrightarrow}Z[123X   be   a
+  conflation in the Frobenius category [23X(\mathcal C,\mathcal E)[123X. Passing to the
+  stable  category  can  destroy  the  kernel  and  cokernel  properties.  For
+  instance,  the chosen conflation [23XX\to I_X\to\Sigma X[123X becomes [23XX\to 0\to\Sigma
+  X[123X.  Both  arrows  vanish, even when the extension does not split. How can we
+  still detect the extension?[133X
+  
+  [33X[0;0YConsider a map [23Xs:W\to Z[123X. It lifts through [23Xp[123X exactly when the pullback of the
+  conflation  along  [23Xs[123X  splits. We want a single map [23Xd:Z\to\Sigma X[123X that tests
+  this for every [23XW[123X by composition. For [23Xs=1_Z[123X this will say that the conflation
+  splits exactly when [23X[d]=0[123X.[133X
+  
+  [33X[0;0YFirst  compute  the  map  on  cokernels.  Injectivity  gives [23Xu:Y\to I_X[123X with
+  [23Xiu=i_X[123X.  Since [23Xu\pi_X[123X kills [23Xi[123X, it descends uniquely along [23Xp[123X to a map [23X\delta[123X.
+  Both squares commute in [23X\mathcal C[123X.[133X
+  
+  [33X[0;0YThe vertical maps are the identity, u and delta. The equations are i u = i_X
+  and  p  delta = u pi_X. The right square is a pullback. Indeed, pulling back
+  the  lower  conflation  along  [23X\delta[123X  gives  a  comparison  from  the upper
+  conflation  which  is the identity on both ends, hence an isomorphism by the
+  short  five lemma. Thus [23Xs[123X lifts through [23Xp[123X exactly when [23Xs\delta[123X lifts through
+  [23X\pi_X[123X.   This   is   equivalent  to  [23X[s\delta]=0[123X.  One  direction  uses  the
+  factorization  through  [23XI_X[123X. In the other direction, a factorization through
+  any projective-injective lifts along [23X\pi_X[123X by projectivity.[133X
+  
+  [33X[0;0YWrite  [23X\mathrm{Ext}^1_{\mathcal  E}(Z,X)[123X for the group of extension classes,
+  identifying  conflations  by  isomorphisms fixing [23XX[123X and [23XZ[123X. The assignment to
+  [23X[\delta][123X gives the isomorphism[133X
+  
+  
+  [24X[33X[0;6Y\mathrm{Ext}^1_{\mathcal   E}(Z,X)\cong   \underline{\mathrm{Hom}}_{\mathcal
+  C}(Z,\Sigma X)[133X
+  
+  [124X
+  
+  [33X[0;0Ywhose  inverse  pulls  back  the chosen injective conflation. If [23Xu'-u=pb[123X for
+  [23Xb:Z\to  I_X[123X,  then [23X\delta'-\delta=b\pi_X[123X. Such a [23Xb[123X exists because [23Xu'-u[123X kills
+  [23Xi[123X.  Thus  [23X[\delta][123X is independent of the extension [23Xu[123X. The lifting test works
+  equally  well with [23X-\delta[123X. To determine the sign used for triangles we must
+  compare with the standard triangle of [23X[i][123X.[133X
+  
+  
+  [1X6.3-2 [33X[0;0YWhy the triangle ends in the negative of the cokernel map[133X[101X
+  
+  [33X[0;0YWrite  [23Xk=m_i:I_X\to  C(i)[123X  and  [23Xj=j_i:Y\to  C(i)[123X  for  the two maps into the
+  pushout, and put [23Xq=q_i[123X. The pushout square gives [23Xi_X k=ij[123X. The package takes
+  [23X[j][123X  as the second arrow of the standard triangle and chooses the last arrow
+  [23X[q][123X by[133X
+  
+  
+  [24X[33X[0;6Ykq=\pi_X,\qquad jq=0.[133X
+  
+  [124X
+  
+  [33X[0;0YWe  want to replace [23XC(i)[123X by [23XZ[123X while keeping the first two objects fixed. The
+  desired comparison in the stable category is[133X
+  
+  [33X[0;0YThe  top  row  has  arrows  i,  p,  d  and the standard row has i, j, q. The
+  comparison is h from Z to C(i) and the identity elsewhere. [13XMaking the middle
+  square commute.[113X The map [23Xj[123X need not kill [23Xi[123X in [23X\mathcal C[123X, so we cannot simply
+  descend  [23Xj[123X  along  [23Xp[123X. But [23Xuk[123X represents zero stably and has exactly the same
+  restriction to [23XX[123X as [23Xj[123X. Subtract it to get[133X
+  
+  
+  [24X[33X[0;6Yi(j-uk)=ij-i_X k=0,\qquad ph=j-uk.[133X
+  
+  [124X
+  
+  [33X[0;0YThe  second  equation  defines  [23Xh[123X  uniquely since [23Xp[123X is the cokernel of [23Xi[123X. It
+  gives [23X[p][h]=[j][123X.[133X
+  
+  [33X[0;0Y[13XReading off the last arrow.[113X Take [23Xd=hq[123X. In the ambient category we obtain[133X
+  
+  
+  [24X[33X[0;6Ypd=phq=(j-uk)q=jq-u(kq)=-u\pi_X=-p\delta.[133X
+  
+  [124X
+  
+  [33X[0;0YSince  [23Xp[123X is epic in [23X\mathcal C[123X, we get [23Xd=-\delta[123X. The pushout equality alone
+  does  not  determine  this  sign.  For  example,  using [23X-q[123X as the last arrow
+  throughout  the definition of standard triangles would give [23X+\delta[123X with the
+  very same pushout square.[133X
+  
+  [33X[0;0Y[13XWhy  this  is an exact triangle.[113X The pushout gives [23Xv:C(i)\to Z[123X and [23Xt:C(i)\to
+  I_X[123X with[133X
+  
+  
+  [24X[33X[0;6Ykv=0,\quad jv=p,\qquad kt=1_{I_X},\quad jt=u.[133X
+  
+  [124X
+  
+  [33X[0;0YThen  [23Xphv=p[123X,  so  [23Xhv=1_Z[123X. Checking on [23Xk[123X and [23Xj[123X gives [23X1_{C(i)}-vh=tk[123X. Thus [23X[h][123X
+  and [23X[v][123X are inverse, and the upper row is isomorphic to a standard triangle.
+  In  fact  [23XC(i)[123X  is  isomorphic  to  [23XI_X\oplus  Z[123X  already in [23X\mathcal C[123X. The
+  operation [10XExactTriangleFromConflation[110X stores both comparisons.[133X
+  
+  [33X[0;0YThe  lifting  test  gives  the  following  part  of the stable Hom sequence.
+  Writing [23XH(-)=\underline{\mathrm{Hom}}_{\mathcal C}(W,-)[123X, its segment[133X
+  
+  
+  [24X[33X[0;6YH(Y)\stackrel{[p]_*}{\longrightarrow}H(Z)
+  \stackrel{[d]_*}{\longrightarrow}H(\Sigma X)[133X
+  
+  [124X
+  
+  [33X[0;0Yis  exact  at  [23XH(Z)[123X. Indeed a stable lift can be corrected to an actual lift
+  since its defect factors through a projective.[133X
+  
+  [33X[0;0Y[13XTwo  checks.[113X  For  a  split conflation with retraction [23Xl[123X of [23Xi[123X, take [23Xu=l i_X[123X.
+  Then   [23Xu\pi_X=0[123X   and   [23Xd=0[123X.   For  [23X(i,p)=(i_X,\pi_X)[123X  take  [23Xu=1_{I_X}[123X.  Now
+  [23X\delta=1_{\Sigma X}[123X and the triangle is[133X
+  
+  
+  [24X[33X[0;6YX\longrightarrow      0\longrightarrow\Sigma      X     \stackrel{-1_{\Sigma
+  X}}{\longrightarrow}\Sigma X.[133X
+  
+  [124X
+  
+  [33X[0;0YIn particular the last arrow still records the extension when both preceding
+  arrows  vanish.  The example [10XTriangleWitnesses.g[110X also checks the sign on the
+  nonsplit  self-extension  of  the  simple over [23X\mathbf Q[x]/(x^3)[123X, where all
+  three stable arrows are nonzero.[133X
+  
+  
+  [1X6.3-3 [33X[0;0YRecovering a conflation from an exact triangle[133X[101X
+  
+  [33X[0;0YFor an exact triangle with first map [23X[f][123X use the conflation[133X
+  
+  
+  [24X[33X[0;6YX\stackrel{(-i_X,f)^t}{\longrightarrow}              I_X\oplus             Y
+  \stackrel{(m_f,j_f)}{\longrightarrow} C(f).[133X
+  
+  [124X
+  
+  [33X[0;0YThe  following  diagram  compares its stable triangle with the standard one.
+  The  upper  row  starts  with  the  negative of the graph inflation from the
+  pushout construction of Chapter 2.[133X
+  
+  [33X[0;0YProjecting the middle term onto Y makes the first square commute. The middle
+  square  commutes  modulo the injective summand. The difference in the middle
+  square  is  [23X\mathrm{pr}_1  m_f[123X  and  therefore vanishes in the quotient. The
+  second  map is the cokernel by the pushout property. Taking [23Xu=-\mathrm{pr}_1[123X
+  gives  [23Xd=q_f[123X.  Projection  to [23XY[123X and inclusion of [23XY[123X are inverse in the stable
+  category.  Together  with  the  given  triangle's comparison to the standard
+  triangle  they  yield  the  two isomorphisms returned below. This recovers a
+  representative   up  to  stable  isomorphism,  since  the  quotient  forgets
+  injective summands.[133X
+  
+  
+  [1X6.3-4 [33X[0;0YFrom a conflation to a triangle and back in GAP[133X[101X
+  
+  [33X[0;0YContinue  the  example  from [14X6.1-2[114X with the stable category [10XS[110X. The inclusion
+  [10Xinc[110X  and  its  cokernel give a nonsplit extension [23XM\to (x)\to M[123X. First check
+  the  pair  in  [10XC[110X.  Then  construct the exact triangle [10XT[110X in [10XS[110X and compare its
+  third arrow with the connecting morphism.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27Xi := inc;;[127X[104X
+    [4X[25Xgap>[125X [27Xp := ExactCokernelProjection( i );;[127X[104X
+    [4X[25Xgap>[125X [27XIsConflationPair( i, p );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XT := ExactTriangleFromConflation( S, i, p );;[127X[104X
+    [4X[25Xgap>[125X [27XIsCongruentForMorphisms( T^2, ConnectingMorphismOfConflation( S, i, p ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YTo  check  the  sign  independently, extend the chosen injective inflation [10Xa[110X
+  along [10Xi[110X. Descending the composite [23Xu r[123X along [23Xp[123X gives the unsigned map [23X\delta[123X.
+  The two answers distinguish [23X-[\delta][123X from [23X[\delta][123X in this example.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27Xa := InflationIntoSomeExactInjectiveObject( Source( i ) );;[127X[104X
+    [4X[25Xgap>[125X [27Xu := ExactInjectiveColift( i, a );;[127X[104X
+    [4X[25Xgap>[125X [27Xr := ExactCokernelProjection( a );;[127X[104X
+    [4X[25Xgap>[125X [27Xdelta := ColiftAlongDeflation( p, PreCompose( u, r ) ) / S;;[127X[104X
+    [4X[25Xgap>[125X [27X[ IsCongruentForMorphisms( T^2, -delta ),[127X[104X
+    [4X[25X>[125X [27X  IsCongruentForMorphisms( T^2, delta ) ];[127X[104X
+    [4X[28X[ true, false ][128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YApply  the  reverse  construction  to  this  [10XT[110X.  The record [10XD[110X contains a new
+  conflation  and  its triangle [10XD.triangle[110X. The map [10XD.fromOriginal[110X goes from [10XT[110X
+  to [10XD.triangle[110X. Check both composites with [10XD.toOriginal[110X in CAP order.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XD := ConflationFromExactTriangle( T );;[127X[104X
+    [4X[25Xgap>[125X [27XIsConflationPair( D.inflation, D.deflation );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XIsCongruentForMorphisms( PreCompose( D.fromOriginal, D.toOriginal ),[127X[104X
+    [4X[25X>[125X [27X    IdentityMorphism( T ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XIsCongruentForMorphisms( PreCompose( D.toOriginal, D.fromOriginal ),[127X[104X
+    [4X[25X>[125X [27X    IdentityMorphism( D.triangle ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+  [4X[32X[104X
+  
+  
+  [1X6.3-5 [33X[0;0YA morphism of conflations[133X[101X
+  
+  [33X[0;0YSuppose [23X(a,b,c)[123X makes the first two squares commute in the ambient category.
+  In the stable category the last square then commutes as well.[133X
+  
+  [33X[0;0YThe  first  squares  satisfy  i  b  =  a  i  prime  and p c = b p prime. The
+  connecting  maps  obey  c  d  prime  = d (Sigma a) stably. Choose extensions
+  [23Xiu=i_X[123X,  [23Xi'u'=i_{X'}[123X  and  [23Xi_X A=a i_{X'}[123X. The difference [23XuA-bu'[123X kills [23Xi[123X, so
+  write [23XuA-bu'=pr[123X. Using the chosen representative of [23X\Sigma a[123X gives[133X
+  
+  
+  [24X[33X[0;6Yp(cd'-d(\Sigma a))=(uA-bu')\pi_{X'}=pr\pi_{X'}.[133X
+  
+  [124X
+  
+  [33X[0;0YCancel  [23Xp[123X  in  the  ambient category. The difference factors through [23XI_{X'}[123X,
+  proving the last stable equality.[133X
+  
+  [33X[0;0YFor  example,  multiply  all  three terms of the conflation [10Xi, p[110X by [23X-1[123X. This
+  gives an endomorphism of the triangle [10XT[110X just constructed.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27Xa := -IdentityMorphism( Source( i ) );;[127X[104X
+    [4X[25Xgap>[125X [27Xb := -IdentityMorphism( Target( i ) );;[127X[104X
+    [4X[25Xgap>[125X [27Xc := -IdentityMorphism( Target( p ) );;[127X[104X
+    [4X[25Xgap>[125X [27Xm := MorphismOfExactTrianglesFromMorphismOfConflations( T, a, b, c, T );;[127X[104X
+    [4X[25Xgap>[125X [27XIsWellDefined( m );[127X[104X
+    [4X[28Xtrue[128X[104X
+  [4X[32X[104X
+  
+  
+  [1X6.4 [33X[0;0YRotation and inverse rotation (TR2)[133X[101X
+  
+  [33X[0;0YRotating [23XX\to Y\to Z\to\Sigma X[123X moves the first arrow [23Xf[123X to the last position
+  as  [23X-\Sigma  f[123X.  Applied  to  the  identity  triangle this recovers the sign
+  [23X-1_{\Sigma X}[123X computed above.[133X
+  
+  
+  [1X6.4-1 [33X[0;0YComparing the rotated triangle with a standard one[133X[101X
+  
+  [33X[0;0YRead the top row as the rotation of the triangle of [23Xf[123X. The bottom row is the
+  standard triangle on its new first map [23Xj_f[123X. The only comparison to construct
+  is the third vertical arrow.[133X
+  
+  [33X[0;0YThe  rotated  row  ends  in  −Σf.  The  standard  row  ends in q of j_f. The
+  comparison  λ  goes  from  ΣX  to  C(j_f), with identities elsewhere. In the
+  ambient  category,  the  difference  [23Xm_f  j_{j_f}-F m_{j_f}[123X vanishes on [23Xi_X[123X,
+  since  both  restrictions  are  [23Xf  j_f  j_{j_f}[123X. There is therefore a unique
+  [23X\lambda[123X satisfying[133X
+  
+  
+  [24X[33X[0;6Y\pi_X\lambda=m_f j_{j_f}-F m_{j_f}.[133X
+  
+  [124X
+  
+  [33X[0;0YThe minus sign in the rotation now follows by composing with [23Xq_{j_f}[123X. Indeed
+  [23X\pi_X\lambda q_{j_f}=-F\pi_Y[123X, and [23X\pi_X[123X is epic.[133X
+  
+  [33X[0;0YTo  see  why  the  middle  square commutes stably, use the pushout to define
+  [23Xt:C(f)\to  I_Y[123X  by [23Xm_f t=F[123X and [23Xj_f t=i_Y[123X. Then [23Xq_f\lambda-j_{j_f}=-t m_{j_f}[123X
+  factors  through [23XI_Y[123X. For the reverse comparison [23X\rho:C(j_f)\to\Sigma X[123X, use
+  the  pushout  defining  [23XC(j_f)[123X  with  [23Xm_{j_f}\rho=0[123X  and [23Xj_{j_f}\rho=q_f[123X. It
+  follows that [23X\lambda\rho=1[123X. The other composite differs from the identity by
+  a  map  through  [23XI_Y[123X.  Indeed  the  compatible  pair [23X1_{I_Y},t[123X induces a map
+  [23Xk:C(j_f)\to I_Y[123X with [23X1-\rho\lambda=k m_{j_f}[123X.[133X
+  
+  
+  [1X6.4-2 [33X[0;0YInverse rotation[133X[101X
+  
+  [33X[0;0YLet  [23X\eta_R:R\to\Sigma(\Omega  R)[123X and [23X\varepsilon_X:\Omega(\Sigma X)\to X[123X be
+  the  components  of  the  unit  and  counit  of  the  shift  adjunction. Put
+  [23Xd=-\Omega(q_f)\,\varepsilon_X[123X. The rightmost object is [23X\Sigma\Omega C(f)[123X, so
+  the last arrow uses the unit.[133X
+  
+  [33X[0;0YThe standard triangle of d maps to the inverse rotation by θ from C(d) to Y.
+  The  last  map  of  the  lower  row  is  the  unit  at C(f) after j_f. Write
+  [23Xp_{C(f)}=a m_f+b j_f[123X and let [23Xk[123X be its kernel embedding. The representative [23Xd[123X
+  chosen  by  the  adjunction  satisfies  [23X[kb]=[df][123X. Extend [23Xk[123X across [23Xi_{\Omega
+  C(f)}[123X  to  [23XK[123X  and  extend  the  stably zero difference [23Xdf-kb[123X across the same
+  inflation  to  [23XD[123X.  Then  [23Xi_{\Omega C(f)}(Kb+D)=df[123X. The pushout defining [23XC(d)[123X
+  gives  [23X\theta[123X  with [23Xm_d\theta=Kb+D[123X and [23Xj_d\theta=f[123X. The first component of a
+  section of [23X[\theta,p_Y][123X represents the inverse of [23X\theta[123X in the quotient.[133X
+  
+  
+  [1X6.5 [33X[0;0YCompleting a morphism of triangles (TR3)[133X[101X
+  
+  [33X[0;0YSuppose  [23X[fv]=[uf'][123X.  The  first  square  below  is given. The problem is to
+  construct [23Xw[123X making the remaining squares commute.[133X
+  
+  [33X[0;0YThe standard triangles of f and f′ are connected by u, v, the cone map w and
+  Σu. Choose [23XU:I_X\to I_{X'}[123X with [23Xi_X U=u i_{X'}[123X. Since [23Xfv-uf'[123X factors through
+  a projective-injective object, it extends to [23XD:I_X\to Y'[123X along [23Xi_X[123X. Define[133X
+  
+  
+  [24X[33X[0;6Yj_f w=v j_{f'},\qquad m_f w=U m_{f'}+D j_{f'}.[133X
+  
+  [124X
+  
+  [33X[0;0YBoth paths in the following square agree in the ambient category.[133X
+  
+  [33X[0;0YThe  correction  D j(f′) makes both paths equal to f v j(f′). The pushout of
+  the  top  and left maps therefore supplies [23Xw[123X. The correction term disappears
+  after    composition    with   [23Xq_{f'}[123X,   giving   the   last   square.   Use
+  [10XMorphismBetweenStandardConeObjects[110X for this construction.[133X
+  
+  
+  [1X6.6 [33X[0;0YThe octahedron (TR4)[133X[101X
+  
+  [33X[0;0YFor  [23Xf:X\to  Y[123X,  [23Xg:Y\to  Z[123X  and [23Xh:X\to Z[123X with [23X[h]=[fg][123X, arrange the standard
+  triangles  of  [23Xf,h,g[123X  in  that  order.  The two bands below are morphisms of
+  triangles.  Reading  down the third column gives the first two arrows of the
+  fourth triangle.[133X
+  
+  [33X[0;0YThe  three  rows  are  the triangles of f, h and g. The first comparison has
+  components  1,  g, u, 1. The second has components f, 1, v, Σf. The proof in
+  the  thesis  takes  [23Xh=fg[123X  after choosing representatives. The implementation
+  also accepts a specified [23Xh[123X with only stable equality. Choose [23XD:I_X\to Z[123X with
+  [23Xi_X D=fg-h[123X. For the first band use the identity on [23XI_X[123X in TR3. This gives[133X
+  
+  
+  [24X[33X[0;6Yj_f u=g j_h,\qquad m_f u=m_h+D j_h.[133X
+  
+  [124X
+  
+  [33X[0;0YThe  first equation makes the square with [23Xj_f,g,u,j_h[123X commute already in the
+  ambient  category.  The  second  ensures  it  is a pushout. Indeed, for maps
+  [23Xa:C(f)\to  W[123X  and  [23Xb:Z\to  W[123X satisfying [23Xj_f a=gb[123X, the unique map [23Xt:C(h)\to W[123X
+  satisfies [23Xm_h t=m_f a-Db[123X and [23Xj_h t=b[123X.[133X
+  
+  [33X[0;0YThe  ambient pushout used here is the right square below. When [23Xh=fg[123X and [23XD=0[123X,
+  its composite with the left square is the defining pushout for [23XC(h)[123X.[133X
+  
+  [33X[0;0YThe  two  pushouts  share  j_f. The first is for f and the second pushes j_f
+  along  g.  For the second band put [23XJ=i_{C(f)}[123X and extend [23Xi_Y[123X across [23Xj_f J[123X to
+  [23X\mu:I_{C(f)}\to I_Y[123X. Then [23Xj_f J\mu=i_Y[123X. Set[133X
+  
+  
+  [24X[33X[0;6Yj_h v=j_g,\qquad m_h v=m_f J\mu m_g-Dj_g.[133X
+  
+  [124X
+  
+  [33X[0;0YThe same [23XD[123X must be used in both bands. The implementation recovers it from [23XD
+  j_h=m_f u-m_h[123X since [23Xj_h[123X is monic. Substituting gives [23Xuv=J\mu m_g[123X, so [23X[uv]=0[123X.
+  Also [23Xm_f J\mu[123X extends [23Xf i_Y[123X, which gives [23X[v q_g]=[q_h(\Sigma f)][123X.[133X
+  
+  
+  [1X6.6-1 [33X[0;0YWhy the fourth triangle is exact[133X[101X
+  
+  [33X[0;0YThe  connecting  map  is  [23Xw=q_g(\Sigma j_f)[123X. To prove exactness, compare the
+  fourth triangle with the standard triangle of [23Xu[123X.[133X
+  
+  [33X[0;0YThe  fourth  triangle  maps  to the standard triangle of u by α from C(g) to
+  C(u),  with  identities elsewhere. Its connecting map w is Σ(j_f) after q_g.
+  Choose  [23X\lambda:I_Y\to I_{C(f)}[123X with [23Xi_Y\lambda=j_f J[123X. The two pushouts give
+  the following comparison maps.[133X
+  
+  [33X[0;0YThe comparison from C(g) to C(u) takes m_g to lambda m_u and j_g to j_h j_u.
+  The  reverse  takes  m_u  to  mu m_g and j_u to v. The following two pushout
+  squares explain why [23XC(u)[123X is also a pushout along [23Xg[123X. Read the outer rectangle
+  as one square.[133X
+  
+  [33X[0;0YThe  pushouts  of  j_f  along  g and J along u paste to the pushout of j_f J
+  along  g.  The  two  choices  of  inflation of [23XY[123X, namely [23Xi_Y[123X and [23Xj_f J[123X, give
+  stably  isomorphic  pushouts along [23Xg[123X by Schanuel's lemma (Lemma 5.26). These
+  are  [23XC(g)[123X  and  [23XC(u)[123X  respectively.  Thus  [23X[\alpha][123X and [23X[\beta][123X are mutually
+  inverse.  The  last square reads [23X[\alpha q_u]=[q_g(\Sigma j_f)][123X. There is no
+  rotation sign on this connecting map.[133X
+  
+  
+  [1X6.6-2 [33X[0;0YInspecting the witnesses in GAP[133X[101X
+  
+  [33X[0;0YReturn  to  [10XMs[110X,  [10XOmegaM[110X  and  [10Xinc[110X  from  [14X6.1-2[114X.  Take  a  nonzero stable map
+  [23Xf:\Omega[M]\to [M][123X and the inclusion [23Xg:[M]\to \Omega[M][123X. Their composite has
+  a nonzero representative but vanishes in the stable category.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27Xf := BasisOfExternalHom( OmegaM, Ms )[1];;[127X[104X
+    [4X[25Xgap>[125X [27Xg := inc / S;;[127X[104X
+    [4X[25Xgap>[125X [27Xh := PreCompose( f, g );;[127X[104X
+    [4X[25Xgap>[125X [27X[ IsZeroForMorphisms( UnderlyingCell( h ) ), IsZeroForMorphisms( h ) ];[127X[104X
+    [4X[28X[ false, true ][128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YRequest witnesses for both rotations and the fourth triangle.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27Xrot := Rotation( StandardExactTriangle( f ) : compute_witnesses := true );;[127X[104X
+    [4X[25Xgap>[125X [27Xinvrot := InverseRotation( StandardExactTriangle( f )[127X[104X
+    [4X[25X>[125X [27X                           : compute_witnesses := true );;[127X[104X
+    [4X[25Xgap>[125X [27Xoct := ExactTriangleByOctahedralAxiom( f, g, h[127X[104X
+    [4X[25X>[125X [27X                                       : compute_witnesses := true );;[127X[104X
+    [4X[25Xgap>[125X [27Xinto := WitnessIsomorphismIntoStandardExactTriangle( oct );;[127X[104X
+    [4X[25Xgap>[125X [27Xback := WitnessIsomorphismFromStandardExactTriangle( oct );;[127X[104X
+    [4X[25Xgap>[125X [27X[ IsWellDefined( into ), IsWellDefined( back ) ];[127X[104X
+    [4X[28X[ true, true ][128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YThe  components  [10Xinto[2][110X and [10Xback[2][110X represent the inverse maps [23X[\alpha][123X and
+  [23X[\beta][123X between [23XC(g)[123X and [23XC(u)[123X. [11Xtst/TriangleWitnesses.tst[111X checks the squares,
+  inverse identities and signs for both representatives of [23Xfg[123X.[133X
+  
+  
+  [1X6.7 [33X[0;0YChecking the shifts on modules[133X[101X
+  
+  [33X[0;0YFor  the  simple  module  [23XM[123X from [14X6.1-2[114X and [23Xn>0[123X, taking successive kernels of
+  projective deflations gives the first isomorphism below. Iterating the shift
+  adjunction gives the second.[133X
+  
+  
+  [24X[33X[0;6Y\mathrm{Ext}^n(M,M)\cong\underline{\mathrm{Hom}}(\Omega^n               M,M)
+  \cong\underline{\mathrm{Hom}}(M,\Sigma^n M).[133X
+  
+  [124X
+  
+  [33X[0;0YOver [23XR=\mathbf Q[x]/(x^3)[123X the projective resolution of [23XM[123X ends in[133X
+  
+  
+  [24X[33X[0;6Y\cdots\longrightarrow                        R\stackrel{x}{\longrightarrow}R
+  \stackrel{x^2}{\longrightarrow}R\stackrel{x}{\longrightarrow}
+  R\longrightarrow M\longrightarrow 0.[133X
+  
+  [124X
+  
+  [33X[0;0YThe  kernels  of  multiplication by [23Xx[123X and [23Xx^2[123X are [23X(x^2)[123X and [23X(x)[123X, so [23X\Omega^2
+  M\cong  M[123X.  Applying [23X\mathrm{Hom}_R(-,M)[123X makes every differential zero. Both
+  computations  should therefore give dimension one in each degree. Use [10XMs[110X for
+  the stable class of [23XM[123X.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XList( [ 1 .. 4 ], n ->[127X[104X
+    [4X[25X>[125X [27X    Length( BasisOfExternalHom( ShiftOfObjectByInteger( Ms, -n ), Ms ) ) );[127X[104X
+    [4X[28X[ 1, 1, 1, 1 ][128X[104X
+    [4X[25Xgap>[125X [27XList( [ 1 .. 4 ], n ->[127X[104X
+    [4X[25X>[125X [27X    Length( BasisOfExternalHom( Ms, ShiftOfObjectByInteger( Ms, n ) ) ) );[127X[104X
+    [4X[28X[ 1, 1, 1, 1 ][128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0Y[11Xexamples/PeriodicResolution.g[111X   also   checks  periodicity.  Over  the  dual
+  numbers,  [11Xtst/DualNumbers.tst[111X  checks  the  unit,  counit  and  cone  of the
+  identity.[133X
+  
+  
+  [1X6.7-1 [33X[0;0YA resolution of period two[133X[101X
+  
+  [33X[0;0YLet  [23XM[123X  be  the simple module over [23Xk[x]/(x^3)[123X. Its projective cover survives
+  the quotient by the zero ideal and vanishes in the stable category.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "FunctorCategories", false );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "StableCategories", false );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xk := HomalgFieldOfRationals( );;[127X[104X
+    [4X[25Xgap>[125X [27XB := k[PathCategory( FinQuiver( "q(o)[x:o->o]" ) )];;[127X[104X
+    [4X[25Xgap>[125X [27XA := AlgebroidFromDataTables( B / [ B.x^3 ] );;[127X[104X
+    [4X[25Xgap>[125X [27XC := PreSheaves( A : check_admissibility := true );;[127X[104X
+    [4X[25Xgap>[125X [27XU := 1 / Target( C );;[127X[104X
+    [4X[25Xgap>[125X [27XM := CreatePreSheafByValues( C, Pair( [ U ], [ ZeroMorphism( U, U ) ] ) );;[127X[104X
+    [4X[25Xgap>[125X [27Xe := EpimorphismFromProjectiveCoverObject( M );;[127X[104X
+    [4X[25Xgap>[125X [27XQ := StableCategory( C, IsZeroForMorphisms );;[127X[104X
+    [4X[25Xgap>[125X [27XS := StableCategoryOfFrobeniusCategory( C,[127X[104X
+    [4X[25X>[125X [27X    MonomorphismIntoInjectiveEnvelopeObject,[127X[104X
+    [4X[25X>[125X [27X    EpimorphismFromProjectiveCoverObject );;[127X[104X
+    [4X[25Xgap>[125X [27X[ IsZeroForMorphisms( StableCategoryMorphism( Q, e ) ),[127X[104X
+    [4X[25X>[125X [27X  IsZeroForMorphisms( e / S ) ];[127X[104X
+    [4X[28X[ false, true ][128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YThe differentials alternate between multiplication by [23Xx[123X and [23Xx^2[123X. Compare the
+  first two syzygies with the original module.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XMs := M / S;;[127X[104X
+    [4X[25Xgap>[125X [27XIsEqualForObjects( M, UnderlyingCell( InverseShiftOfObject( Ms ) ) );[127X[104X
+    [4X[28Xfalse[128X[104X
+    [4X[25Xgap>[125X [27XIsEqualForObjects( M, UnderlyingCell( ShiftOfObjectByInteger( Ms, -2 ) ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YShifting  the  source  backwards  or  the  target  forwards  gives  the same
+  dimensions for the first four extension groups.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XdimHom := { Y, Z } -> Length( BasisOfExternalHom( Y, Z ) );;[127X[104X
+    [4X[25Xgap>[125X [27XList( [ 1 .. 4 ], n -> dimHom( ShiftOfObjectByInteger( Ms, -n ), Ms ) );[127X[104X
+    [4X[28X[ 1, 1, 1, 1 ][128X[104X
+    [4X[25Xgap>[125X [27XList( [ 1 .. 4 ], n -> dimHom( Ms, ShiftOfObjectByInteger( Ms, n ) ) );[127X[104X
+    [4X[28X[ 1, 1, 1, 1 ][128X[104X
+  [4X[32X[104X
+  
+  
+  [1X6.7-2 [33X[0;0YThe simple module over the dual numbers[133X[101X
+  
+  [33X[0;0YOver  the  dual  numbers,  the simple module survives in the stable category
+  while its projective cover becomes a zero object.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "FunctorCategories", false );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "StableCategories", false );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xk := HomalgFieldOfRationals( );;[127X[104X
+    [4X[25Xgap>[125X [27XB := k[PathCategory( FinQuiver( "dual(o)[x:o->o]" ) )];;[127X[104X
+    [4X[25Xgap>[125X [27XA := AlgebroidFromDataTables( B / [ B.x^2 ] );;[127X[104X
+    [4X[25Xgap>[125X [27XC := PreSheaves( A : check_admissibility := true );;[127X[104X
+    [4X[25Xgap>[125X [27XU := 1 / Target( C );;[127X[104X
+    [4X[25Xgap>[125X [27XM := CreatePreSheafByValues( C, Pair( [ U ], [ ZeroMorphism( U, U ) ] ) );;[127X[104X
+    [4X[25Xgap>[125X [27XP := Source( EpimorphismFromProjectiveCoverObject( M ) );;[127X[104X
+    [4X[25Xgap>[125X [27XS := StableCategoryOfFrobeniusCategory( C,[127X[104X
+    [4X[25X>[125X [27X    MonomorphismIntoInjectiveEnvelopeObject,[127X[104X
+    [4X[25X>[125X [27X    EpimorphismFromProjectiveCoverObject );;[127X[104X
+    [4X[25Xgap>[125X [27X[ IsZeroForObjects( M / S ), IsZeroForObjects( P / S ) ];[127X[104X
+    [4X[28X[ false, true ][128X[104X
+    [4X[25Xgap>[125X [27XLength( BasisOfExternalHom( M / S, M / S ) );[127X[104X
+    [4X[28X1[128X[104X
+  [4X[32X[104X
+  

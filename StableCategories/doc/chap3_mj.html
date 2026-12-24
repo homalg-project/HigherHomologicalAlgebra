@@ -8,7 +8,7 @@
 <script type="text/javascript"
   src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
 </script>
-<title>GAP (StableCategories) - Chapter 3: Stable Categories</title>
+<title>GAP (StableCategories) - Chapter 3: Frobenius categories and their stable quotients</title>
 <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
 <meta name="generator" content="GAPDoc2HTML" />
 <link rel="stylesheet" type="text/css" href="manual.css" />
@@ -18,198 +18,205 @@
 <body class="chap3"  onload="jscontent()">
 
 
-<div class="chlinktop"><span class="chlink1">Goto Chapter: </span><a href="chap0_mj.html">Top</a>  <a href="chap1_mj.html">1</a>  <a href="chap2_mj.html">2</a>  <a href="chap3_mj.html">3</a>  <a href="chap4_mj.html">4</a>  <a href="chapInd_mj.html">Ind</a>  </div>
+<div class="chlinktop"><span class="chlink1">Goto Chapter: </span><a href="chap0_mj.html">Top</a>  <a href="chap1_mj.html">1</a>  <a href="chap2_mj.html">2</a>  <a href="chap3_mj.html">3</a>  <a href="chap4_mj.html">4</a>  <a href="chap5_mj.html">5</a>  <a href="chap6_mj.html">6</a>  <a href="chap7_mj.html">7</a>  <a href="chap8_mj.html">8</a>  <a href="chap9_mj.html">9</a>  <a href="chap10_mj.html">10</a>  <a href="chap11_mj.html">11</a>  <a href="chapInd_mj.html">Ind</a>  </div>
 
 <div class="chlinkprevnexttop">&nbsp;<a href="chap0_mj.html">[Top of Book]</a>&nbsp;  <a href="chap0_mj.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap2_mj.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chap4_mj.html">[Next Chapter]</a>&nbsp;  </div>
 
 <p id="mathjaxlink" class="pcenter"><a href="chap3.html">[MathJax off]</a></p>
-<p><a id="X809397A87BC27640" name="X809397A87BC27640"></a></p>
-<div class="ChapSects"><a href="chap3_mj.html#X809397A87BC27640">3 <span class="Heading">Stable Categories</span></a>
-<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap3_mj.html#X7D03633A7D98026B">3.1 <span class="Heading">GAP categories</span></a>
+<p><a id="X78932E737E9450F3" name="X78932E737E9450F3"></a></p>
+<div class="ChapSects"><a href="chap3_mj.html#X78932E737E9450F3">3 <span class="Heading">Frobenius categories and their stable quotients</span></a>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap3_mj.html#X7C178ED87CB60A3C">3.1 <span class="Heading">Relative projectives and injectives</span></a>
 </span>
 <div class="ContSSBlock">
-<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap3_mj.html#X7D756CBD847FEB15">3.1-1 IsStableCategory</a></span>
-<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap3_mj.html#X84B28E9083B6A421">3.1-2 IsStableCategoryCell</a></span>
-<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap3_mj.html#X7C86A9E57F7BF752">3.1-3 IsStableCategoryObject</a></span>
-<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap3_mj.html#X7A6ED0CA8060B7C1">3.1-4 IsStableCategoryMorphism</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap3_mj.html#X82986CB97DED7691">3.1-1 <span class="Heading">Enough projectives and injectives</span></a>
+</span>
 </div></div>
-<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap3_mj.html#X86EC0F0A78ECBC10">3.2 <span class="Heading">Constructors</span></a>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap3_mj.html#X83270DCD7E463883">3.2 <span class="Heading">When the two ideals agree</span></a>
 </span>
 <div class="ContSSBlock">
-<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap3_mj.html#X7AED4E817E571112">3.2-1 StableCategory</a></span>
-<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap3_mj.html#X78C9371884A2B808">3.2-2 CongruencyTestFunction</a></span>
-<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap3_mj.html#X78D856448454FAD4">3.2-3 ProjectionFunctor</a></span>
-<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap3_mj.html#X7E94877F860BDD4C">3.2-4 StableCategoryObject</a></span>
-<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap3_mj.html#X7BADB9ED7BAFE2A9">3.2-5 UnderlyingCell</a></span>
-<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap3_mj.html#X86054AD0819F5EB5">3.2-6 StableCategoryMorphism</a></span>
-<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap3_mj.html#X80CD314C831D590F">3.2-7 StableCategoryMorphism</a></span>
-<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap3_mj.html#X81F0D8E8784F91AD">3.2-8 UnderlyingCell</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap3_mj.html#X7D5CD13E847C6291">3.2-1 <span class="Heading">Deciding equality and computing witnesses</span></a>
+</span>
 </div></div>
-<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap3_mj.html#X7FDE1D3786C0F649">3.3 <span class="Heading">Stable categories defined by systems of lifting objects</span></a>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap3_mj.html#X8424E33080354E3F">3.3 <span class="Heading">Choosing an exact structure</span></a>
 </span>
 <div class="ContSSBlock">
-<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap3_mj.html#X826BDD34785C535C">3.3-1 StableCategoryByClassOfLiftingObjects</a></span>
-</div></div>
-<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap3_mj.html#X863E2A9081867177">3.4 <span class="Heading">Stable categories defined by systems of colifting objects</span></a>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap3_mj.html#X836A10A57D7287F6">3.3-1 <span class="Heading">Two structures on modules over the dual numbers</span></a>
 </span>
-<div class="ContSSBlock">
-<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap3_mj.html#X78456EE47E46B70A">3.4-1 StableCategoryByClassOfColiftingObjects</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap3_mj.html#X7D3FA5A0808340D5">3.3-2 <span class="Heading">Custom exact structures</span></a>
+</span>
 </div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap3_mj.html#X7D5583408280B990">3.4 <span class="Heading">Comparing the two ideals for a single arrow</span></a>
+</span>
+</div>
 </div>
 
-<h3>3 <span class="Heading">Stable Categories</span></h3>
+<h3>3 <span class="Heading">Frobenius categories and their stable quotients</span></h3>
 
-<p><a id="X7D03633A7D98026B" name="X7D03633A7D98026B"></a></p>
+<p><a id="X7C178ED87CB60A3C" name="X7C178ED87CB60A3C"></a></p>
 
-<h4>3.1 <span class="Heading">GAP categories</span></h4>
+<h4>3.1 <span class="Heading">Relative projectives and injectives</span></h4>
 
-<p><a id="X7D756CBD847FEB15" name="X7D756CBD847FEB15"></a></p>
+<p>Fix an exact category <span class="SimpleMath">\((\mathcal C,\mathcal E)\)</span> as in Chapter 2. In the terminology of Definitions 5.22 and 5.24 of the thesis, an object <span class="SimpleMath">\(P\)</span> is <span class="SimpleMath">\(\mathcal E\)</span>-projective if every map <span class="SimpleMath">\(f:P\to D\)</span> lifts along every deflation <span class="SimpleMath">\(e:B\to D\)</span>. The operation <code class="code">ExactProjectiveLift( f, e )</code> computes <span class="SimpleMath">\(l\)</span> with <span class="SimpleMath">\(le=f\)</span>. Dually, <span class="SimpleMath">\(I\)</span> is <span class="SimpleMath">\(\mathcal E\)</span>-injective if any <span class="SimpleMath">\(f:A\to I\)</span> extends across every inflation <span class="SimpleMath">\(j:A\to B\)</span>. The operation <code class="code">ExactInjectiveColift( j, f )</code> computes <span class="SimpleMath">\(h\)</span> with <span class="SimpleMath">\(jh=f\)</span>.</p>
 
-<h5>3.1-1 IsStableCategory</h5>
+<p class="center">\[
+ \begin{array}{ccc}
+ P &amp; \stackrel{l}{\longrightarrow} &amp; B\\
+ {\scriptstyle 1}\big\downarrow\phantom{{\scriptstyle 1}} &amp;&amp; \phantom{{\scriptstyle e}}\big\downarrow{\scriptstyle e}\\
+ P &amp; \stackrel{f}{\longrightarrow} &amp; D
+ \end{array}\qquad\qquad \begin{array}{ccc}
+ A &amp; \stackrel{f}{\longrightarrow} &amp; I\\
+ {\scriptstyle j}\big\downarrow\phantom{{\scriptstyle j}} &amp;&amp; \phantom{{\scriptstyle 1}}\big\downarrow{\scriptstyle 1}\\
+ B &amp; \stackrel{h}{\longrightarrow} &amp; I
+ \end{array}
+ \]</p>
 
-<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; IsStableCategory</code>( <var class="Arg">seq_obj</var> )</td><td class="tdright">(&nbsp;category&nbsp;)</td></tr></table></div>
-<p>Returns: <code class="keyw">true</code> or <code class="keyw">false</code></p>
+<p>Unlike the kernel and cokernel factorizations, these solutions need not be unique. The left square asks for a lift through a deflation, the right square for an extension across an inflation.</p>
 
-<p>The <strong class="pkg">GAP</strong> category of stable categories</p>
+<p><a id="X82986CB97DED7691" name="X82986CB97DED7691"></a></p>
 
-<p><a id="X84B28E9083B6A421" name="X84B28E9083B6A421"></a></p>
+<h5>3.1-1 <span class="Heading">Enough projectives and injectives</span></h5>
 
-<h5>3.1-2 IsStableCategoryCell</h5>
+<p>Having enough of both means that for each <span class="SimpleMath">\(X\)</span> we can choose a deflation <span class="SimpleMath">\(p_X:P_X\to X\)</span> from a relative projective and an inflation <span class="SimpleMath">\(i_X:X\to I_X\)</span> into a relative injective. The category is <em>Frobenius</em> when it has enough of both and the two classes coincide. Neither minimality nor functorial choices are required.</p>
 
-<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; IsStableCategoryCell</code>( <var class="Arg">seq_obj</var> )</td><td class="tdright">(&nbsp;category&nbsp;)</td></tr></table></div>
-<p>Returns: <code class="keyw">true</code> or <code class="keyw">false</code></p>
+<p>The session in <code class="file">examples/Frobenius.g</code> starts here. Install the operations on a fresh additive category before finalization. A category returned from a cache may already carry a structure. For a concrete example take finite-dimensional modules over the dual numbers <span class="SimpleMath">\(R=\mathbf Q[x]/(x^2)\)</span>. The regular module is injective because the pairing given by the coefficient of <span class="SimpleMath">\(x\)</span> in a product identifies <span class="SimpleMath">\(R\)</span> with its vector space dual. Thus in the usual exact structure the finite projectives and injectives coincide. The loop in the presentation below acts as multiplication by <span class="SimpleMath">\(x\)</span>.</p>
 
-<p>The <strong class="pkg">GAP</strong> category of stable categories cells.</p>
 
-<p><a id="X7C86A9E57F7BF752" name="X7C86A9E57F7BF752"></a></p>
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "FunctorCategories", false );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "StableCategories", false );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">k := HomalgFieldOfRationals( );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">B := k[PathCategory( FinQuiver( "frobManual(v)[x:v-&gt;v]" ) )];;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">A := AlgebroidFromDataTables( B / [ B.x^2 ] );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">C := PreSheaves( A : check_admissibility := true, FinalizeCategory := false );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">AddExactStructureFromAbelianCategory( C );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">AddFrobeniusStructure( C, MonomorphismIntoInjectiveEnvelopeObject,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">                      EpimorphismFromProjectiveCoverObject );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Finalize( C );;</span>
+</pre></div>
 
-<h5>3.1-3 IsStableCategoryObject</h5>
+<p>Let <code class="code">M</code> be the simple module <span class="SimpleMath">\(R/(x)\)</span>. Choose the two approximations and test whether they split.</p>
 
-<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; IsStableCategoryObject</code>( <var class="Arg">seq_obj</var> )</td><td class="tdright">(&nbsp;category&nbsp;)</td></tr></table></div>
-<p>Returns: <code class="keyw">true</code> or <code class="keyw">false</code></p>
 
-<p>The <strong class="pkg">GAP</strong> category of stable categories objects.</p>
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">V := 1 / Target( C );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">M := CreatePreSheafByValues( C, Pair( [ V ], [ ZeroMorphism( V, V ) ] ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">p := DeflationFromSomeExactProjectiveObject( M );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">i := InflationIntoSomeExactInjectiveObject( M );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[ IsSplitEpimorphism( p ), IsSplitMonomorphism( i ) ];</span>
+[ false, false ]
+</pre></div>
 
-<p><a id="X7A6ED0CA8060B7C1" name="X7A6ED0CA8060B7C1"></a></p>
+<p>In general, <span class="SimpleMath">\(X\)</span> is relative projective precisely when <span class="SimpleMath">\(p_X\)</span> splits. One direction lifts the identity of <span class="SimpleMath">\(X\)</span>, and the converse uses that a retract of a projective is projective. The dual test asks whether <span class="SimpleMath">\(i_X\)</span> splits. These are the default tests for <code class="code">IsExactProjectiveObject</code> and <code class="code">IsExactInjectiveObject</code> when the splitting tests are available.</p>
 
-<h5>3.1-4 IsStableCategoryMorphism</h5>
+<p><a id="X83270DCD7E463883" name="X83270DCD7E463883"></a></p>
 
-<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; IsStableCategoryMorphism</code>( <var class="Arg">seq_obj</var> )</td><td class="tdright">(&nbsp;category&nbsp;)</td></tr></table></div>
-<p>Returns: <code class="keyw">true</code> or <code class="keyw">false</code></p>
+<h4>3.2 <span class="Heading">When the two ideals agree</span></h4>
 
-<p>The <strong class="pkg">GAP</strong> category of stable categories morphisms.</p>
+<p>In an exact category, having enough projectives gives the right approximations of Chapter 1. Having enough injectives gives the left ones. For the category of representations of a single arrow these ideals differ. The separate script <code class="file">examples/Arrows.g</code> tests which indecomposables vanish in each quotient.</p>
 
-<p><a id="X86EC0F0A78ECBC10" name="X86EC0F0A78ECBC10"></a></p>
+<p>For a Frobenius category the two classes coincide. We denote their common quotient by <span class="SimpleMath">\(\underline{\mathcal C}\)</span>. Form it for the category <code class="code">C</code> of modules over the dual numbers defined above.</p>
 
-<h4>3.2 <span class="Heading">Constructors</span></h4>
 
-<p><a id="X7AED4E817E571112" name="X7AED4E817E571112"></a></p>
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">S := StableCategoryOfFrobeniusCategory( C );;</span>
+</pre></div>
 
-<h5>3.2-1 StableCategory</h5>
+<p>Both factorizations in the following diagram now decide the same equality, <span class="SimpleMath">\([f]=[g]\)</span> for <span class="SimpleMath">\(d=f-g\)</span>.</p>
 
-<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; StableCategory</code>( <var class="Arg">category</var>, <var class="Arg">f</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
-<p>Returns: an additive category <span class="SimpleMath">\(\CC/I\)</span></p>
+<p class="center">\[
+ \begin{array}{ccc}
+ X &amp; \stackrel{\ell}{\longrightarrow} &amp; P_Y\\
+ {\scriptstyle i_X}\big\downarrow\phantom{{\scriptstyle i_X}} &amp;&amp; \phantom{{\scriptstyle p_Y}}\big\downarrow{\scriptstyle p_Y}\\
+ I_X &amp; \stackrel{h}{\longrightarrow} &amp; Y
+ \end{array}\qquad \ell p_Y=d=i_X h.
+ \]</p>
 
-<p>The arguments are an additive category <span class="SimpleMath">\(\CC\)</span> and a function <span class="SimpleMath">\(f\)</span> which decides whether or a not a morphism <span class="SimpleMath">\(\alpha:A \to B\)</span> in <span class="SimpleMath">\(\CC\)</span> belongs to some two-sided ideal <span class="SimpleMath">\(I\)</span> of morphisms in <span class="SimpleMath">\(\CC\)</span>. The output is the stable category <span class="SimpleMath">\(\CC/I\)</span>.</p>
+<p><a id="X7D5CD13E847C6291" name="X7D5CD13E847C6291"></a></p>
 
-<p><a id="X78C9371884A2B808" name="X78C9371884A2B808"></a></p>
+<h5>3.2-1 <span class="Heading">Deciding equality and computing witnesses</span></h5>
 
-<h5>3.2-2 CongruencyTestFunction</h5>
+<p>In the stable quotient we identify <span class="SimpleMath">\(f,g:X\to Y\)</span> when <span class="SimpleMath">\(f-g\)</span> factors through a projective-injective object. Lemma 5.25 reduces the search over all such objects to a single lifting problem. If <span class="SimpleMath">\(f-g=ab\)</span> through <span class="SimpleMath">\(P\)</span>, lift <span class="SimpleMath">\(b:P\to Y\)</span> along <span class="SimpleMath">\(p_Y\)</span> and precompose the lift with <span class="SimpleMath">\(a\)</span>. Conversely, any lift of <span class="SimpleMath">\(f-g\)</span> along <span class="SimpleMath">\(p_Y\)</span> gives the required factorization through <span class="SimpleMath">\(P_Y\)</span>. The dual argument extends <span class="SimpleMath">\(f-g\)</span> across <span class="SimpleMath">\(i_X\)</span>. For a concrete example take <span class="SimpleMath">\(f=p_M i_M\)</span> and <span class="SimpleMath">\(g=0\)</span>. Although <span class="SimpleMath">\(f\)</span> is nonzero, its class vanishes. Recover both witnesses and check their defining equations.</p>
 
-<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; CongruencyTestFunction</code>( <var class="Arg">stable_category</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
-<p>Returns: a gap function</p>
 
-<p>The argument is a stable category <span class="SimpleMath">\(\CC/I\)</span>. The output is is a gap function <span class="SimpleMath">\(f\)</span> such that for any <span class="SimpleMath">\(\alpha\)</span> in <span class="SimpleMath">\(\CC\)</span>, <span class="SimpleMath">\([\alpha] \sim 0\)</span> if and only if <span class="SimpleMath">\(f(\alpha)=\mathrm{true}\)</span>.</p>
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">f := PreCompose( p, i );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">g := ZeroMorphism( Source( f ), Target( f ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">d := f - g;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[ IsZeroForMorphisms( d ), IsZeroForMorphisms( d / S ) ];</span>
+[ false, true ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">l := LiftAlongDeflationFromSomeExactProjectiveObject( d );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">h := ColiftAlongInflationIntoSomeExactInjectiveObject( d );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">pY := DeflationFromSomeExactProjectiveObject( Target( d ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">iX := InflationIntoSomeExactInjectiveObject( Source( d ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsCongruentForMorphisms( PreCompose( l, pY ), d );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsCongruentForMorphisms( PreCompose( iX, h ), d );</span>
+true
+</pre></div>
 
-<p><a id="X78D856448454FAD4" name="X78D856448454FAD4"></a></p>
+<p>Here <span class="SimpleMath">\(X=P_M\)</span> and <span class="SimpleMath">\(Y=I_M\)</span>. The witnesses satisfy <span class="SimpleMath">\(l p_Y=d=i_X h\)</span> in the ambient category. The stable zero test uses the lift. The extension also lets us correct a square which commutes only in the quotient.</p>
 
-<h5>3.2-3 ProjectionFunctor</h5>
+<p><a id="X8424E33080354E3F" name="X8424E33080354E3F"></a></p>
 
-<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; ProjectionFunctor</code>( <var class="Arg">stable_category</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
-<p>Returns: a functor <span class="SimpleMath">\(\CC \to \CC/I\)</span></p>
+<h4>3.3 <span class="Heading">Choosing an exact structure</span></h4>
 
-<p>The argument is a stable category <span class="SimpleMath">\(\CC/I\)</span>. The output is the natural projection functor <span class="SimpleMath">\(\pi: \CC \to \CC/I\)</span>.</p>
+<p>The caller certifies the axioms. The constructor checks which operations are available. An abelian category need not be Frobenius.</p>
 
-<p><a id="X7E94877F860BDD4C" name="X7E94877F860BDD4C"></a></p>
+<p><a id="X836A10A57D7287F6" name="X836A10A57D7287F6"></a></p>
 
-<h5>3.2-4 StableCategoryObject</h5>
+<h5>3.3-1 <span class="Heading">Two structures on modules over the dual numbers</span></h5>
 
-<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; StableCategoryObject</code>( <var class="Arg">stable_category</var>, <var class="Arg">A</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
-<p>Returns: <span class="SimpleMath">\([A]\)</span> in <span class="SimpleMath">\(\CC/I\)</span></p>
+<p>In the usual structure, <span class="SimpleMath">\(M\to R\to M\)</span> given by <span class="SimpleMath">\(1\mapsto x\)</span> and the quotient map is a conflation. It cannot split since every map <span class="SimpleMath">\(M\to R\)</span> lands in <span class="SimpleMath">\((x)\)</span>. Thus <span class="SimpleMath">\(1_M\)</span> survives. Since all endomorphisms of <span class="SimpleMath">\(M\)</span> are scalars, the stable endomorphism space has dimension one. Compare <span class="SimpleMath">\(M\)</span> with its projective cover <span class="SimpleMath">\(P\)</span>.</p>
 
-<p>The arguments are a stable category <span class="SimpleMath">\(\CC/I\)</span> and an object <span class="SimpleMath">\(A\)</span> in <span class="SimpleMath">\(\CC\)</span>. The output is <span class="SimpleMath">\([A]\)</span> in <span class="SimpleMath">\(\CC/I\)</span>.</p>
 
-<p><a id="X7BADB9ED7BAFE2A9" name="X7BADB9ED7BAFE2A9"></a></p>
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">P := Source( p );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[ IsZeroForObjects( M / S ), IsZeroForObjects( P / S ) ];</span>
+[ false, true ]
+</pre></div>
 
-<h5>3.2-5 UnderlyingCell</h5>
+<p>On a fresh copy of the category, <code class="code">AddSplitExactStructure( C )</code> takes only split conflations and supplies identity approximations. Every object is projective-injective. The same sequence now fails the conflation test and <span class="SimpleMath">\(M\)</span> becomes zero. See <code class="file">tst/ExactStructures.tst</code> for both computations.</p>
 
-<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; UnderlyingCell</code>( <var class="Arg">class_A</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
-<p>Returns: an object in <span class="SimpleMath">\(\CC\)</span></p>
+<p><a id="X7D3FA5A0808340D5" name="X7D3FA5A0808340D5"></a></p>
 
-<p>The argument is an object <span class="SimpleMath">\([A]\)</span> in a stable category <span class="SimpleMath">\(\CC/I\)</span>. The output is <span class="SimpleMath">\(A\)</span>.</p>
+<h5>3.3-2 <span class="Heading">Custom exact structures</span></h5>
 
-<p><a id="X86054AD0819F5EB5" name="X86054AD0819F5EB5"></a></p>
+<p>Set <code class="code">SetIsExactCategory( C, true )</code> and install the admissibility tests, paired kernels and cokernels and factorizations using the Add-methods. CAP derives factorizations from ambient lifts and colifts when possible. On a finalized category, <code class="code">StableCategoryOfFrobeniusCategory( C, i, p )</code> accepts unary functions choosing injective inflations and projective deflations. Ambient operations must compute the exact constructions on these maps.</p>
 
-<h5>3.2-6 StableCategoryMorphism</h5>
+<p><a id="X7D5583408280B990" name="X7D5583408280B990"></a></p>
 
-<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; StableCategoryMorphism</code>( <var class="Arg">class_A</var>, <var class="Arg">alpha</var>, <var class="Arg">class_B</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
-<p>Returns: <span class="SimpleMath">\([\alpha]:[A]\to [B]\)</span> in <span class="SimpleMath">\(\CC/I\)</span></p>
+<h4>3.4 <span class="Heading">Comparing the two ideals for a single arrow</span></h4>
 
-<p>The arguments are an object <span class="SimpleMath">\([A]\)</span> in a stable category <span class="SimpleMath">\(\CC/I\)</span>, a morphism <span class="SimpleMath">\(\alpha:A\to B\)</span> in <span class="SimpleMath">\(\CC\)</span> and an object <span class="SimpleMath">\([B]\)</span> in <span class="SimpleMath">\(\CC/I\)</span>. The output is <span class="SimpleMath">\([\alpha]\)</span> in <span class="SimpleMath">\(\CC/I\)</span>.</p>
+<p>For the quiver with one arrow there are two indecomposable projectives and two indecomposable injectives. Exactly one belongs to both classes.</p>
 
-<p><a id="X80CD314C831D590F" name="X80CD314C831D590F"></a></p>
 
-<h5>3.2-7 StableCategoryMorphism</h5>
-
-<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; StableCategoryMorphism</code>( <var class="Arg">alpha</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
-<p>Returns: <span class="SimpleMath">\([\alpha]:[A]\to [B]\)</span> in <span class="SimpleMath">\(\CC/I\)</span></p>
-
-<p>The arguments are a stable category <span class="SimpleMath">\(\CC/I\)</span> and a morphism <span class="SimpleMath">\(\alpha:A\to B\)</span> in <span class="SimpleMath">\(\CC\)</span>. The output is <span class="SimpleMath">\([\alpha]\)</span> in <span class="SimpleMath">\(\CC/I\)</span>.</p>
-
-<p><a id="X81F0D8E8784F91AD" name="X81F0D8E8784F91AD"></a></p>
-
-<h5>3.2-8 UnderlyingCell</h5>
-
-<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; UnderlyingCell</code>( <var class="Arg">class_alpha</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
-<p>Returns: an object in <span class="SimpleMath">\(\CC\)</span></p>
-
-<p>The argument is a morphism <span class="SimpleMath">\([\alpha]\)</span> in a stable category <span class="SimpleMath">\(\CC/I\)</span>. The output is <span class="SimpleMath">\(\alpha\)</span>.</p>
-
-<p><a id="X7FDE1D3786C0F649" name="X7FDE1D3786C0F649"></a></p>
-
-<h4>3.3 <span class="Heading">Stable categories defined by systems of lifting objects</span></h4>
-
-<p>Let <span class="SimpleMath">\(\CC\)</span> be a category equipped with a system <span class="SimpleMath">\(\LL\)</span> of lifting objects. The set of all morphisms <span class="SimpleMath">\(\alpha:A \to B\)</span> which lift along <span class="SimpleMath">\(\ell_B:L_B \to B\)</span> defines a two-sided ideal <span class="SimpleMath">\(I_{\LL}\)</span> of morphisms in <span class="SimpleMath">\(\CC\)</span>. It can be shown that a morphism <span class="SimpleMath">\(\alpha: A \to B\)</span> belongs to <span class="SimpleMath">\(I_{\LL}\)</span> if and only if it factors through at least on object in <span class="SimpleMath">\(\LL\)</span>. The extra structure which is bundled with the system of lifting objects enables us to lift more than additive structure form <span class="SimpleMath">\(\CC\)</span> to <span class="SimpleMath">\(\CC/I_{\LL}\)</span>. This will be illustrated in the next example. The category <span class="SimpleMath">\(\CC/{I_{\LL}}\)</span> can be constructed by the following operation:</p>
-
-<p><a id="X826BDD34785C535C" name="X826BDD34785C535C"></a></p>
-
-<h5>3.3-1 StableCategoryByClassOfLiftingObjects</h5>
-
-<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; StableCategoryByClassOfLiftingObjects</code>( <var class="Arg">category</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
-<p>Returns: a stable category</p>
-
-<p>The argument is an additive category equipped with a system of lifting objects <span class="SimpleMath">\(\LL\)</span>. The output is the stable category <span class="SimpleMath">\(\CC/I_{\LL}\)</span> where <span class="SimpleMath">\(I_{\LL}\)</span> is the two-sided ideal of morphisms <span class="SimpleMath">\(\alpha: A \to B\)</span> in <span class="SimpleMath">\(\CC\)</span> that lift along <span class="SimpleMath">\(\ell_B:L_B \to B\)</span>.</p>
-
-<p><a id="X863E2A9081867177" name="X863E2A9081867177"></a></p>
-
-<h4>3.4 <span class="Heading">Stable categories defined by systems of colifting objects</span></h4>
-
-<p>Let <span class="SimpleMath">\(\CC\)</span> be a category equipped with a system <span class="SimpleMath">\(\QQ\)</span> of colifting objects. The set of all morphisms <span class="SimpleMath">\(\alpha:A \to B\)</span> which colift along <span class="SimpleMath">\(q_A:A \to Q_A\)</span> defines a two-sided ideal <span class="SimpleMath">\(I_{\QQ}\)</span> of morphisms in <span class="SimpleMath">\(\CC\)</span>. It can be shown that a morphism <span class="SimpleMath">\(\alpha: A \to B\)</span> belongs to <span class="SimpleMath">\(I_{\QQ}\)</span> if and only if it factors through at least on object in <span class="SimpleMath">\(\QQ\)</span>. The extra structure which is bundled with the system of colifting objects enables us to lift more than additive structure form <span class="SimpleMath">\(\CC\)</span> to <span class="SimpleMath">\(\CC/I_{\LL}\)</span>. The category <span class="SimpleMath">\(\CC/{I_{\QQ}}\)</span> can be constructed by the following operation:</p>
-
-<p><a id="X78456EE47E46B70A" name="X78456EE47E46B70A"></a></p>
-
-<h5>3.4-1 StableCategoryByClassOfColiftingObjects</h5>
-
-<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; StableCategoryByClassOfColiftingObjects</code>( <var class="Arg">category</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
-<p>Returns: a stable category</p>
-
-<p>The argument is an additive category equipped with a system of colifting objects <span class="SimpleMath">\(\QQ\)</span>. The output is the stable category <span class="SimpleMath">\(\CC/I_{\QQ}\)</span> where <span class="SimpleMath">\(I_{\QQ}\)</span> is the two-sided ideal of morphisms <span class="SimpleMath">\(\alpha: A \to B\)</span> in <span class="SimpleMath">\(\CC\)</span> that colift along <span class="SimpleMath">\(q_A:A \to Q_A\)</span>.</p>
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "FunctorCategories", false );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "StableCategories", false );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">k := HomalgFieldOfRationals( );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">q := FinQuiver( "q(s,t)[a:s-&gt;t]" );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">A := AlgebroidFromDataTables( k[PathCategory( q )] );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">C := PreSheaves( A : check_admissibility := true );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">L := StableCategoryByClassOfLiftingObjects( C,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    EpimorphismFromProjectiveCoverObject );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">J := StableCategoryByClassOfColiftingObjects( C,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    MonomorphismIntoInjectiveEnvelopeObject );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">projectives := IndecomposableProjectiveObjects( C );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">injectives := IndecomposableInjectiveObjects( C );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">killed := { objects, Q } -&gt; Number( objects, X -&gt; IsZeroForObjects( X / Q ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( [ L, J ], Q -&gt; killed( projectives, Q ) );</span>
+[ 2, 1 ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( [ L, J ], Q -&gt; killed( injectives, Q ) );</span>
+[ 1, 2 ]
+</pre></div>
 
 
 <div class="chlinkprevnextbot">&nbsp;<a href="chap0_mj.html">[Top of Book]</a>&nbsp;  <a href="chap0_mj.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap2_mj.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chap4_mj.html">[Next Chapter]</a>&nbsp;  </div>
 
 
-<div class="chlinkbot"><span class="chlink1">Goto Chapter: </span><a href="chap0_mj.html">Top</a>  <a href="chap1_mj.html">1</a>  <a href="chap2_mj.html">2</a>  <a href="chap3_mj.html">3</a>  <a href="chap4_mj.html">4</a>  <a href="chapInd_mj.html">Ind</a>  </div>
+<div class="chlinkbot"><span class="chlink1">Goto Chapter: </span><a href="chap0_mj.html">Top</a>  <a href="chap1_mj.html">1</a>  <a href="chap2_mj.html">2</a>  <a href="chap3_mj.html">3</a>  <a href="chap4_mj.html">4</a>  <a href="chap5_mj.html">5</a>  <a href="chap6_mj.html">6</a>  <a href="chap7_mj.html">7</a>  <a href="chap8_mj.html">8</a>  <a href="chap9_mj.html">9</a>  <a href="chap10_mj.html">10</a>  <a href="chap11_mj.html">11</a>  <a href="chapInd_mj.html">Ind</a>  </div>
 
 <hr />
 <p class="foot">generated by <a href="https://www.math.rwth-aachen.de/~Frank.Luebeck/GAPDoc">GAPDoc2HTML</a></p>

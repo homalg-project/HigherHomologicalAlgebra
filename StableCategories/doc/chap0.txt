@@ -6,10 +6,10 @@
                    [1X Stable categories of additive categories [101X
   
   
-                                   2026.12-01
+                                   2026.12-02
   
   
-                                13 December 2026
+                                24 December 2026
   
   
                                   Kamal Saleh
@@ -32,105 +32,247 @@
   
   [1XContents (StableCategories)[101X
   
-  1 [33X[0;0YExact and Frobenius Categories[133X
-    1.1 [33X[0;0YGAP categories[133X
-      1.1-1 IsCapCategoryShortSequence
-      1.1-2 IsCapCategoryMorphismOfShortSequences
-      1.1-3 IsCapCategoryShortExactSequence
-      1.1-4 IsCapCategoryConflation
-    1.2 [33X[0;0YExact categories operations[133X
-      1.2-1 IsExactCategory
-      1.2-2 IsInflation
-      1.2-3 IsDeflation
-      1.2-4 IsConflationPair
-      1.2-5 ExactCokernelObject
-      1.2-6 ExactCokernelProjection
-      1.2-7 ExactCokernelProjectionWithGivenExactCokernelObject
-      1.2-8 ExactCokernelColift
-      1.2-9 ExactCokernelObjectFunctorial
-      1.2-10 ExactCokernelObjectFunctorialWithGivenExactCokernelObjects
-      1.2-11 ColiftAlongDeflation
-      1.2-12 ExactKernelObject
-      1.2-13 ExactKernelEmbedding
-      1.2-14 ExactKernelEmbeddingWithGivenExactKernelObject
-      1.2-15 ExactKernelLift
-      1.2-16 ExactKernelObjectFunctorial
-      1.2-17 ExactKernelObjectFunctorialWithGivenExactKernelObjects
-      1.2-18 LiftAlongInflation
-      1.2-19 [33X[0;0YExact Fiber Product[133X
-      1.2-20 ExactFiberProduct
-      1.2-21 ProjectionInFirstFactorOfExactFiberProduct
-      1.2-22 ProjectionInSecondFactorOfExactFiberProduct
-      1.2-23 UniversalMorphismIntoExactFiberProduct
-      1.2-24 [33X[0;0YExact Pushout[133X
-      1.2-25 ExactPushout
-      1.2-26 InjectionOfFirstCofactorOfExactPushout
-      1.2-27 InjectionOfSecondCofactorOfExactPushout
-      1.2-28 UniversalMorphismFromExactPushout
-      1.2-29 UniversalMorphismFromExactPushoutWithGivenExactPushout
-      1.2-30 [33X[0;0YExact Categories With Enough E-projectives[133X
-      1.2-31 IsExactCategoryWithEnoughExactProjectives
-      1.2-32 IsExactProjectiveObject
-      1.2-33 ExactProjectiveLift
-      1.2-34 SomeExactProjectiveObject
-      1.2-35 DeflationFromSomeExactProjectiveObject
-      1.2-36 [33X[0;0YExact Categories With Enough E-injecitves[133X
-      1.2-37 IsExactCategoryWithEnoughExactInjectives
-      1.2-38 IsExactInjectiveObject
-      1.2-39 ExactInjectiveColift
-      1.2-40 SomeExactInjectiveObject
-      1.2-41 InflationIntoSomeExactInjectiveObject
-      1.2-42 IsLiftableAlongDeflationFromSomeExactProjectiveObject
-      1.2-43 LiftAlongDeflationFromSomeExactProjectiveObject
-      1.2-44 IsColiftableAlongInflationIntoSomeExactInjectiveObject
-      1.2-45 ColiftAlongInflationIntoSomeExactInjectiveObject
-      1.2-46 IsFrobeniusCategory
-      1.2-47 SchanuelsIsomorphismByInflationsIntoSomeExactInjectiveObjects
-      1.2-48 SchanuelsIsomorphismByDeflationsFromSomeExactProjectiveObjects
-  2 [33X[0;0YLifting and Colifting systems[133X
-    2.1 [33X[0;0YSystems of lifting objects[133X
-      2.1-1 IsLiftingObject
-      2.1-2 LiftingObject
-      2.1-3 MorphismFromLiftingObject
-      2.1-4 MorphismFromLiftingObjectWithGivenLiftingObject
-      2.1-5 SectionOfMorphismFromLiftingObjectWithGivenLiftingObject
-      2.1-6 SectionOfMorphismFromLiftingObject
-      2.1-7 LiftingMorphismWithGivenLiftingObjects
-      2.1-8 LiftingMorphism
-      2.1-9 IsLiftableAlongMorphismFromLiftingObject
-      2.1-10 WitnessForBeingLiftableAlongMorphismFromLiftingObject
-    2.2 [33X[0;0YSystems of colifting objects[133X
-      2.2-1 IsColiftingObject
-      2.2-2 ColiftingObject
-      2.2-3 MorphismToColiftingObject
-      2.2-4 MorphismToColiftingObjectWithGivenColiftingObject
-      2.2-5 RetractionOfMorphismToColiftingObjectWithGivenColiftingObject
-      2.2-6 RetractionOfMorphismToColiftingObject
-      2.2-7 ColiftingMorphismWithGivenColiftingObjects
-      2.2-8 ColiftingMorphism
-      2.2-9 IsColiftableAlongMorphismToColiftingObject
-      2.2-10 WitnessForBeingColiftableAlongMorphismToColiftingObject
-    2.3 [33X[0;0YExamples for systems of colifting objects[133X
-  3 [33X[0;0YStable Categories[133X
-    3.1 [33X[0;0YGAP categories[133X
-      3.1-1 IsStableCategory
-      3.1-2 IsStableCategoryCell
-      3.1-3 IsStableCategoryObject
-      3.1-4 IsStableCategoryMorphism
-    3.2 [33X[0;0YConstructors[133X
-      3.2-1 StableCategory
-      3.2-2 CongruencyTestFunction
-      3.2-3 ProjectionFunctor
-      3.2-4 StableCategoryObject
-      3.2-5 UnderlyingCell
-      3.2-6 StableCategoryMorphism
-      3.2-7 StableCategoryMorphism
-      3.2-8 UnderlyingCell
-    3.3 [33X[0;0YStable categories defined by systems of lifting objects[133X
-      3.3-1 StableCategoryByClassOfLiftingObjects
-    3.4 [33X[0;0YStable categories defined by systems of colifting objects[133X
-      3.4-1 StableCategoryByClassOfColiftingObjects
-  4 [33X[0;0YBibliography[133X
+  1 [33X[0;0YStable quotients and approximations[133X
+    1.1 [33X[0;0YWhich morphisms become zero?[133X
+      1.1-1 [33X[0;0YQuotients by an ideal[133X
+      1.1-2 [33X[0;0YComputing with representatives[133X
+    1.2 [33X[0;0YLifting and colifting objects[133X
+      1.2-1 [33X[0;0YRight and left approximations[133X
+      1.2-2 [33X[0;0YTesting a stable equality[133X
+    1.3 [33X[0;0YWorking with approximations in GAP[133X
+      1.3-1 [33X[0;0YThe same identity in two quotients[133X
+      1.3-2 [33X[0;0YInstalling the systems[133X
+  2 [33X[0;0YComputable exact categories[133X
+    2.1 [33X[0;0YConflations, inflations and deflations[133X
+    2.2 [33X[0;0YRecognizing and completing a conflation[133X
+      2.2-1 [33X[0;0YUniversal factorizations[133X
+    2.3 [33X[0;0YPullbacks and pushouts[133X
+      2.3-1 [33X[0;0YPulling back a deflation[133X
+      2.3-2 [33X[0;0YPushing out an inflation[133X
+      2.3-3 [33X[0;0YTransporting a conflation[133X
+      2.3-4 [33X[0;0YA lifting problem as a splitting problem[133X
+  3 [33X[0;0YFrobenius categories and their stable quotients[133X
+    3.1 [33X[0;0YRelative projectives and injectives[133X
+      3.1-1 [33X[0;0YEnough projectives and injectives[133X
+    3.2 [33X[0;0YWhen the two ideals agree[133X
+      3.2-1 [33X[0;0YDeciding equality and computing witnesses[133X
+    3.3 [33X[0;0YChoosing an exact structure[133X
+      3.3-1 [33X[0;0YTwo structures on modules over the dual numbers[133X
+      3.3-2 [33X[0;0YCustom exact structures[133X
+    3.4 [33X[0;0YComparing the two ideals for a single arrow[133X
+  4 [33X[0;0YComputing stable Hom objects[133X
+    4.1 [33X[0;0YFrom a zero test to a Hom object[133X
+    4.2 [33X[0;0YFunctoriality of the quotient[133X
+    4.3 [33X[0;0YInterpreting a stable morphism[133X
+  5 [33X[0;0YFreyd and Adelman categories as stable quotients[133X
+    5.1 [33X[0;0YRecovering the Freyd category from squares[133X
+      5.1-1 [33X[0;0YThe colifting construction in the thesis[133X
+      5.1-2 [33X[0;0YA lifting construction using weak kernels[133X
+      5.1-3 [33X[0;0YTwo presentations of the same vector space[133X
+      5.1-4 [33X[0;0YA nonzero square that becomes zero[133X
+      5.1-5 [33X[0;0YComparing the two stable quotients[133X
+      5.1-6 [33X[0;0YAn isomorphism in both stable models[133X
+    5.2 [33X[0;0YRecovering the Adelman category from composable pairs[133X
+      5.2-1 [33X[0;0YLeft approximation[133X
+      5.2-2 [33X[0;0YRight approximation[133X
+      5.2-3 [33X[0;0YWhy the comparison is an equivalence[133X
+      5.2-4 [33X[0;0YUsing the Adelman comparison functors[133X
+      5.2-5 [33X[0;0YA sum of two factorizations[133X
+    5.3 [33X[0;0YTesting the two equivalences with free presentations[133X
+      5.3-1 [33X[0;0YA free Freyd square[133X
+      5.3-2 [33X[0;0YThe Freyd morphism in the three quotients[133X
+      5.3-3 [33X[0;0YA free Adelman diagram[133X
+      5.3-4 [33X[0;0YChecking the two witness terms[133X
+      5.3-5 [33X[0;0YThe Adelman morphism in the three quotients[133X
+    5.4 [33X[0;0YGraded rows over an exterior algebra[133X
+      5.4-1 [33X[0;0YTwo maps between shifted presentations[133X
+      5.4-2 [33X[0;0YThe first syzygy[133X
+      5.4-3 [33X[0;0YThe two squares in the stable models[133X
+  6 [33X[0;0YThe triangulated structure[133X
+    6.1 [33X[0;0YSuspension and its quasi-inverse[133X
+      6.1-1 [33X[0;0YConstructing both shifts[133X
+      6.1-2 [33X[0;0YA running example over the truncated polynomial ring[133X
+      6.1-3 [33X[0;0YThe shift adjunction[133X
+    6.2 [33X[0;0YStandard cones and exact triangles (TR1)[133X
+      6.2-1 [33X[0;0YChanging the injective approximation[133X
+    6.3 [33X[0;0YConflations and exact triangles[133X
+      6.3-1 [33X[0;0YWhat the connecting morphism measures[133X
+      6.3-2 [33X[0;0YWhy the triangle ends in the negative of the cokernel map[133X
+      6.3-3 [33X[0;0YRecovering a conflation from an exact triangle[133X
+      6.3-4 [33X[0;0YFrom a conflation to a triangle and back in GAP[133X
+      6.3-5 [33X[0;0YA morphism of conflations[133X
+    6.4 [33X[0;0YRotation and inverse rotation (TR2)[133X
+      6.4-1 [33X[0;0YComparing the rotated triangle with a standard one[133X
+      6.4-2 [33X[0;0YInverse rotation[133X
+    6.5 [33X[0;0YCompleting a morphism of triangles (TR3)[133X
+    6.6 [33X[0;0YThe octahedron (TR4)[133X
+      6.6-1 [33X[0;0YWhy the fourth triangle is exact[133X
+      6.6-2 [33X[0;0YInspecting the witnesses in GAP[133X
+    6.7 [33X[0;0YChecking the shifts on modules[133X
+      6.7-1 [33X[0;0YA resolution of period two[133X
+      6.7-2 [33X[0;0YThe simple module over the dual numbers[133X
+  7 [33X[0;0YBounded cochain complexes[133X
+    7.1 [33X[0;0YThe degreewise split exact structure[133X
+    7.2 [33X[0;0YContractible approximations[133X
+      7.2-1 [33X[0;0YA map invisible on cohomology[133X
+    7.3 [33X[0;0YFrom the pushout to the mapping cone[133X
+    7.4 [33X[0;0YThe triangulated equivalence[133X
+  8 [33X[0;0YComputing Ext for the preprojective algebra of type A3[133X
+    8.1 [33X[0;0YFrom paths to projective modules[133X
+      8.1-1 [33X[0;0YThe bound quiver[133X
+      8.1-2 [33X[0;0YWhy the module category is Frobenius[133X
+    8.2 [33X[0;0YComputing Ext in the stable module category[133X
+      8.2-1 [33X[0;0YSyzygies of the middle simple[133X
+      8.2-2 [33X[0;0YReading the three Ext matrices[133X
+    8.3 [33X[0;0YVerification in the homotopy category[133X
+    8.4 [33X[0;0YA nonzero map representing the zero extension[133X
+      8.4-1 [33X[0;0YFactoring through a projective[133X
+      8.4-2 [33X[0;0YSeeing the same factorization as a homotopy[133X
+    8.5 [33X[0;0YYoneda products in the stable category[133X
+      8.5-1 [33X[0;0YSplicing two extensions[133X
+      8.5-2 [33X[0;0YFixing the generators and computing the products[133X
+    8.6 [33X[0;0YVerifying the products in the homotopy category[133X
+      8.6-1 [33X[0;0YFrom syzygies to cochain maps[133X
+      8.6-2 [33X[0;0YLifting the first factor[133X
+      8.6-3 [33X[0;0YComparing the individual classes[133X
+      8.6-4 [33X[0;0YWhy degree three needs new generators[133X
+  9 [33X[0;0YOperation reference[133X
+    9.1 [33X[0;0YQuotient constructors[133X
+      9.1-1 StableCategory
+      9.1-2 StableCategoryByClassOfLiftingObjects
+      9.1-3 StableCategoryByClassOfLiftingObjects
+      9.1-4 StableCategoryByClassOfColiftingObjects
+      9.1-5 StableCategoryByClassOfColiftingObjects
+      9.1-6 StableCategoryOfFrobeniusCategory
+      9.1-7 StableCategoryOfFrobeniusCategory
+    9.2 [33X[0;0YOperations for lifting and colifting systems[133X
+      9.2-1 IsLiftingObject
+      9.2-2 IsColiftingObject
+      9.2-3 LiftingObject
+      9.2-4 ColiftingObject
+      9.2-5 MorphismFromLiftingObject
+      9.2-6 MorphismFromLiftingObjectWithGivenLiftingObject
+      9.2-7 MorphismToColiftingObject
+      9.2-8 MorphismToColiftingObjectWithGivenColiftingObject
+      9.2-9 SectionOfMorphismFromLiftingObject
+      9.2-10 SectionOfMorphismFromLiftingObjectWithGivenLiftingObject
+      9.2-11 RetractionOfMorphismToColiftingObject
+      9.2-12 RetractionOfMorphismToColiftingObjectWithGivenColiftingObject
+      9.2-13 LiftingMorphism
+      9.2-14 LiftingMorphismWithGivenLiftingObjects
+      9.2-15 ColiftingMorphism
+      9.2-16 ColiftingMorphismWithGivenColiftingObjects
+      9.2-17 IsLiftableAlongMorphismFromLiftingObject
+      9.2-18 IsColiftableAlongMorphismToColiftingObject
+      9.2-19 WitnessForBeingLiftableAlongMorphismFromLiftingObject
+      9.2-20 WitnessForBeingColiftableAlongMorphismToColiftingObject
+    9.3 [33X[0;0YExact structures[133X
+      9.3-1 IsExactCategory
+      9.3-2 IsInflation
+      9.3-3 IsDeflation
+      9.3-4 IsConflationPair
+      9.3-5 ExactKernelEmbedding
+      9.3-6 ExactCokernelProjection
+      9.3-7 ExactKernelObject
+      9.3-8 ExactCokernelObject
+      9.3-9 LiftAlongInflation
+      9.3-10 ColiftAlongDeflation
+      9.3-11 ExactKernelLift
+      9.3-12 ExactCokernelColift
+    9.4 [33X[0;0YPushouts and pullbacks[133X
+      9.4-1 ExactPushout
+      9.4-2 ExactFiberProduct
+      9.4-3 InjectionOfFirstCofactorOfExactPushout
+      9.4-4 ProjectionInFirstFactorOfExactFiberProduct
+      9.4-5 InjectionOfSecondCofactorOfExactPushout
+      9.4-6 ProjectionInSecondFactorOfExactFiberProduct
+      9.4-7 UniversalMorphismFromExactPushout
+      9.4-8 UniversalMorphismIntoExactFiberProduct
+    9.5 [33X[0;0YRelative projectives and injectives[133X
+      9.5-1 IsExactProjectiveObject
+      9.5-2 IsExactInjectiveObject
+      9.5-3 InflationIntoSomeExactInjectiveObject
+      9.5-4 DeflationFromSomeExactProjectiveObject
+      9.5-5 ExactProjectiveLift
+      9.5-6 ExactInjectiveColift
+      9.5-7 IsLiftableAlongDeflationFromSomeExactProjectiveObject
+      9.5-8 IsColiftableAlongInflationIntoSomeExactInjectiveObject
+      9.5-9 ColiftAlongInflationIntoSomeExactInjectiveObject
+      9.5-10 LiftAlongDeflationFromSomeExactProjectiveObject
+    9.6 [33X[0;0YInstalling exact structures[133X
+      9.6-1 AddExactStructureFromAbelianCategory
+      9.6-2 AddSplitExactStructure
+      9.6-3 AddFrobeniusStructure
+    9.7 [33X[0;0YStable Hom objects[133X
+      9.7-1 StableHomRelation
+      9.7-2 StableHomProjection
+    9.8 [33X[0;0YConflations and exact triangles[133X
+      9.8-1 ConnectingMorphismOfConflation
+      9.8-2 ExactTriangleFromConflation
+      9.8-3 MorphismOfExactTrianglesFromMorphismOfConflations
+      9.8-4 ConflationFromExactTriangle
+  10 [33X[0;0YMethod installation[133X
+    10.1 [33X[0;0YInstalling lifting and colifting operations[133X
+      10.1-1 AddColiftingMorphism
+      10.1-2 AddColiftingMorphismWithGivenColiftingObjects
+      10.1-3 AddColiftingObject
+      10.1-4 AddIsColiftableAlongMorphismToColiftingObject
+      10.1-5 AddIsColiftingObject
+      10.1-6 AddIsLiftableAlongMorphismFromLiftingObject
+      10.1-7 AddIsLiftingObject
+      10.1-8 AddLiftingMorphism
+      10.1-9 AddLiftingMorphismWithGivenLiftingObjects
+      10.1-10 AddLiftingObject
+      10.1-11 AddMorphismFromLiftingObject
+      10.1-12 AddMorphismFromLiftingObjectWithGivenLiftingObject
+      10.1-13 AddMorphismToColiftingObject
+      10.1-14 AddMorphismToColiftingObjectWithGivenColiftingObject
+      10.1-15 AddRetractionOfMorphismToColiftingObject
+      10.1-16 AddRetractionOfMorphismToColiftingObjectWithGivenColiftingObject
+      10.1-17 AddSectionOfMorphismFromLiftingObject
+      10.1-18 AddSectionOfMorphismFromLiftingObjectWithGivenLiftingObject
+      10.1-19 AddWitnessForBeingColiftableAlongMorphismToColiftingObject
+      10.1-20 AddWitnessForBeingLiftableAlongMorphismFromLiftingObject
+    10.2 [33X[0;0YInstalling exact operations[133X
+      10.2-1 AddColiftAlongDeflation
+      10.2-2 AddColiftAlongInflationIntoSomeExactInjectiveObject
+      10.2-3 AddDeflationFromSomeExactProjectiveObject
+      10.2-4 AddExactCokernelColift
+      10.2-5 AddExactCokernelObject
+      10.2-6 AddExactCokernelProjection
+      10.2-7 AddExactFiberProduct
+      10.2-8 AddExactInjectiveColift
+      10.2-9 AddExactKernelEmbedding
+      10.2-10 AddExactKernelLift
+      10.2-11 AddExactKernelObject
+      10.2-12 AddExactProjectiveLift
+      10.2-13 AddExactPushout
+      10.2-14 AddInflationIntoSomeExactInjectiveObject
+      10.2-15 AddInjectionOfFirstCofactorOfExactPushout
+      10.2-16 AddInjectionOfSecondCofactorOfExactPushout
+      10.2-17 AddIsColiftableAlongInflationIntoSomeExactInjectiveObject
+      10.2-18 AddIsConflationPair
+      10.2-19 AddIsDeflation
+      10.2-20 AddIsExactInjectiveObject
+      10.2-21 AddIsExactProjectiveObject
+      10.2-22 AddIsInflation
+      10.2-23 AddIsLiftableAlongDeflationFromSomeExactProjectiveObject
+      10.2-24 AddLiftAlongDeflationFromSomeExactProjectiveObject
+      10.2-25 AddLiftAlongInflation
+      10.2-26 AddProjectionInFirstFactorOfExactFiberProduct
+      10.2-27 AddProjectionInSecondFactorOfExactFiberProduct
+      10.2-28 AddUniversalMorphismFromExactPushout
+      10.2-29 AddUniversalMorphismIntoExactFiberProduct
+  11 [33X[0;0YComputational checks[133X
+    11.1 [33X[0;0YBounded Cochains[133X
+    11.2 [33X[0;0YExact Structures[133X
+    11.3 [33X[0;0YTriangle Witnesses[133X
+    11.4 [33X[0;0YAdelman[133X
+    11.5 [33X[0;0YArrows[133X
+    11.6 [33X[0;0YDual Numbers[133X
+    11.7 [33X[0;0YFree Presentations[133X
+    11.8 [33X[0;0YFreyd[133X
+    11.9 [33X[0;0YHom[133X
   
   
   [32X

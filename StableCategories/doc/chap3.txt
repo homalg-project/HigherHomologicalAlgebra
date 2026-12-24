@@ -1,147 +1,186 @@
   
-  [1X3 [33X[0;0YStable Categories[133X[101X
+  [1X3 [33X[0;0YFrobenius categories and their stable quotients[133X[101X
   
   
-  [1X3.1 [33X[0;0YGAP categories[133X[101X
+  [1X3.1 [33X[0;0YRelative projectives and injectives[133X[101X
   
-  [1X3.1-1 IsStableCategory[101X
+  [33X[0;0YFix  an  exact  category  [23X(\mathcal  C,\mathcal  E)[123X  as in Chapter 2. In the
+  terminology  of  Definitions  5.22  and  5.24  of the thesis, an object [23XP[123X is
+  [23X\mathcal  E[123X-projective  if  every  map  [23Xf:P\to D[123X lifts along every deflation
+  [23Xe:B\to  D[123X.  The  operation [10XExactProjectiveLift( f, e )[110X computes [23Xl[123X with [23Xle=f[123X.
+  Dually,  [23XI[123X  is  [23X\mathcal  E[123X-injective  if  any [23Xf:A\to I[123X extends across every
+  inflation  [23Xj:A\to  B[123X.  The operation [10XExactInjectiveColift( j, f )[110X computes [23Xh[123X
+  with [23Xjh=f[123X.[133X
   
-  [33X[1;0Y[29X[2XIsStableCategory[102X( [3Xseq_obj[103X ) [32X Category[133X
-  [6XReturns:[106X  [33X[0;10Y[9Xtrue[109X or [9Xfalse[109X[133X
-  
-  [33X[0;0YThe [5XGAP[105X category of stable categories[133X
-  
-  [1X3.1-2 IsStableCategoryCell[101X
-  
-  [33X[1;0Y[29X[2XIsStableCategoryCell[102X( [3Xseq_obj[103X ) [32X Category[133X
-  [6XReturns:[106X  [33X[0;10Y[9Xtrue[109X or [9Xfalse[109X[133X
-  
-  [33X[0;0YThe [5XGAP[105X category of stable categories cells.[133X
-  
-  [1X3.1-3 IsStableCategoryObject[101X
-  
-  [33X[1;0Y[29X[2XIsStableCategoryObject[102X( [3Xseq_obj[103X ) [32X Category[133X
-  [6XReturns:[106X  [33X[0;10Y[9Xtrue[109X or [9Xfalse[109X[133X
-  
-  [33X[0;0YThe [5XGAP[105X category of stable categories objects.[133X
-  
-  [1X3.1-4 IsStableCategoryMorphism[101X
-  
-  [33X[1;0Y[29X[2XIsStableCategoryMorphism[102X( [3Xseq_obj[103X ) [32X Category[133X
-  [6XReturns:[106X  [33X[0;10Y[9Xtrue[109X or [9Xfalse[109X[133X
-  
-  [33X[0;0YThe [5XGAP[105X category of stable categories morphisms.[133X
+  [33X[0;0YProjectivity  gives a lift l with l e = f. Injectivity gives a colift h with
+  j h = f. Unlike the kernel and cokernel factorizations, these solutions need
+  not  be  unique.  The  left  square asks for a lift through a deflation, the
+  right square for an extension across an inflation.[133X
   
   
-  [1X3.2 [33X[0;0YConstructors[133X[101X
+  [1X3.1-1 [33X[0;0YEnough projectives and injectives[133X[101X
   
-  [1X3.2-1 StableCategory[101X
+  [33X[0;0YHaving  enough  of  both  means  that  for  each [23XX[123X we can choose a deflation
+  [23Xp_X:P_X\to X[123X from a relative projective and an inflation [23Xi_X:X\to I_X[123X into a
+  relative injective. The category is [13XFrobenius[113X when it has enough of both and
+  the  two  classes  coincide.  Neither  minimality nor functorial choices are
+  required.[133X
   
-  [33X[1;0Y[29X[2XStableCategory[102X( [3Xcategory[103X, [3Xf[103X ) [32X operation[133X
-  [6XReturns:[106X  [33X[0;10Yan additive category [23X\CC/I[123X[133X
+  [33X[0;0YThe session in [11Xexamples/Frobenius.g[111X starts here. Install the operations on a
+  fresh  additive  category  before  finalization.  A category returned from a
+  cache   may   already  carry  a  structure.  For  a  concrete  example  take
+  finite-dimensional  modules  over the dual numbers [23XR=\mathbf Q[x]/(x^2)[123X. The
+  regular  module is injective because the pairing given by the coefficient of
+  [23Xx[123X  in  a  product identifies [23XR[123X with its vector space dual. Thus in the usual
+  exact  structure the finite projectives and injectives coincide. The loop in
+  the presentation below acts as multiplication by [23Xx[123X.[133X
   
-  [33X[0;0YThe  arguments  are  an additive category [23X\CC[123X and a function [23Xf[123X which decides
-  whether  or a not a morphism [23X\alpha:A \to B[123X in [23X\CC[123X belongs to some two-sided
-  ideal [23XI[123X of morphisms in [23X\CC[123X. The output is the stable category [23X\CC/I[123X.[133X
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "FunctorCategories", false );;[127X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "StableCategories", false );;[127X[104X
+    [4X[25Xgap>[125X [27Xk := HomalgFieldOfRationals( );;[127X[104X
+    [4X[25Xgap>[125X [27XB := k[PathCategory( FinQuiver( "frobManual(v)[x:v->v]" ) )];;[127X[104X
+    [4X[25Xgap>[125X [27XA := AlgebroidFromDataTables( B / [ B.x^2 ] );;[127X[104X
+    [4X[25Xgap>[125X [27XC := PreSheaves( A : check_admissibility := true, FinalizeCategory := false );;[127X[104X
+    [4X[25Xgap>[125X [27XAddExactStructureFromAbelianCategory( C );[127X[104X
+    [4X[25Xgap>[125X [27XAddFrobeniusStructure( C, MonomorphismIntoInjectiveEnvelopeObject,[127X[104X
+    [4X[25X>[125X [27X                      EpimorphismFromProjectiveCoverObject );[127X[104X
+    [4X[25Xgap>[125X [27XFinalize( C );;[127X[104X
+  [4X[32X[104X
   
-  [1X3.2-2 CongruencyTestFunction[101X
+  [33X[0;0YLet  [10XM[110X  be  the  simple module [23XR/(x)[123X. Choose the two approximations and test
+  whether they split.[133X
   
-  [33X[1;0Y[29X[2XCongruencyTestFunction[102X( [3Xstable_category[103X ) [32X attribute[133X
-  [6XReturns:[106X  [33X[0;10Ya gap function[133X
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XV := 1 / Target( C );;[127X[104X
+    [4X[25Xgap>[125X [27XM := CreatePreSheafByValues( C, Pair( [ V ], [ ZeroMorphism( V, V ) ] ) );;[127X[104X
+    [4X[25Xgap>[125X [27Xp := DeflationFromSomeExactProjectiveObject( M );;[127X[104X
+    [4X[25Xgap>[125X [27Xi := InflationIntoSomeExactInjectiveObject( M );;[127X[104X
+    [4X[25Xgap>[125X [27X[ IsSplitEpimorphism( p ), IsSplitMonomorphism( i ) ];[127X[104X
+    [4X[28X[ false, false ][128X[104X
+  [4X[32X[104X
   
-  [33X[0;0YThe  argument  is a stable category [23X\CC/I[123X. The output is is a gap function [23Xf[123X
-  such  that  for  any  [23X\alpha[123X  in  [23X\CC[123X,  [23X[\alpha]  \sim  0[123X  if  and  only  if
-  [23Xf(\alpha)=\mathrm{true}[123X.[133X
-  
-  [1X3.2-3 ProjectionFunctor[101X
-  
-  [33X[1;0Y[29X[2XProjectionFunctor[102X( [3Xstable_category[103X ) [32X attribute[133X
-  [6XReturns:[106X  [33X[0;10Ya functor [23X\CC \to \CC/I[123X[133X
-  
-  [33X[0;0YThe  argument  is  a  stable  category  [23X\CC/I[123X.  The  output  is  the natural
-  projection functor [23X\pi: \CC \to \CC/I[123X.[133X
-  
-  [1X3.2-4 StableCategoryObject[101X
-  
-  [33X[1;0Y[29X[2XStableCategoryObject[102X( [3Xstable_category[103X, [3XA[103X ) [32X operation[133X
-  [6XReturns:[106X  [33X[0;10Y[23X[A][123X in [23X\CC/I[123X[133X
-  
-  [33X[0;0YThe arguments are a stable category [23X\CC/I[123X and an object [23XA[123X in [23X\CC[123X. The output
-  is [23X[A][123X in [23X\CC/I[123X.[133X
-  
-  [1X3.2-5 UnderlyingCell[101X
-  
-  [33X[1;0Y[29X[2XUnderlyingCell[102X( [3Xclass_A[103X ) [32X attribute[133X
-  [6XReturns:[106X  [33X[0;10Yan object in [23X\CC[123X[133X
-  
-  [33X[0;0YThe argument is an object [23X[A][123X in a stable category [23X\CC/I[123X. The output is [23XA[123X.[133X
-  
-  [1X3.2-6 StableCategoryMorphism[101X
-  
-  [33X[1;0Y[29X[2XStableCategoryMorphism[102X( [3Xclass_A[103X, [3Xalpha[103X, [3Xclass_B[103X ) [32X operation[133X
-  [6XReturns:[106X  [33X[0;10Y[23X[\alpha]:[A]\to [B][123X in [23X\CC/I[123X[133X
-  
-  [33X[0;0YThe  arguments  are  an  object  [23X[A][123X  in a stable category [23X\CC/I[123X, a morphism
-  [23X\alpha:A\to  B[123X  in [23X\CC[123X and an object [23X[B][123X in [23X\CC/I[123X. The output is [23X[\alpha][123X in
-  [23X\CC/I[123X.[133X
-  
-  [1X3.2-7 StableCategoryMorphism[101X
-  
-  [33X[1;0Y[29X[2XStableCategoryMorphism[102X( [3Xalpha[103X ) [32X operation[133X
-  [6XReturns:[106X  [33X[0;10Y[23X[\alpha]:[A]\to [B][123X in [23X\CC/I[123X[133X
-  
-  [33X[0;0YThe  arguments  are  a stable category [23X\CC/I[123X and a morphism [23X\alpha:A\to B[123X in
-  [23X\CC[123X. The output is [23X[\alpha][123X in [23X\CC/I[123X.[133X
-  
-  [1X3.2-8 UnderlyingCell[101X
-  
-  [33X[1;0Y[29X[2XUnderlyingCell[102X( [3Xclass_alpha[103X ) [32X attribute[133X
-  [6XReturns:[106X  [33X[0;10Yan object in [23X\CC[123X[133X
-  
-  [33X[0;0YThe  argument  is a morphism [23X[\alpha][123X in a stable category [23X\CC/I[123X. The output
-  is [23X\alpha[123X.[133X
+  [33X[0;0YIn  general,  [23XX[123X  is  relative  projective  precisely  when  [23Xp_X[123X  splits. One
+  direction lifts the identity of [23XX[123X, and the converse uses that a retract of a
+  projective  is  projective. The dual test asks whether [23Xi_X[123X splits. These are
+  the  default  tests  for  [10XIsExactProjectiveObject[110X and [10XIsExactInjectiveObject[110X
+  when the splitting tests are available.[133X
   
   
-  [1X3.3 [33X[0;0YStable categories defined by systems of lifting objects[133X[101X
+  [1X3.2 [33X[0;0YWhen the two ideals agree[133X[101X
   
-  [33X[0;0YLet [23X\CC[123X be a category equipped with a system [23X\LL[123X of lifting objects. The set
-  of  all morphisms [23X\alpha:A \to B[123X which lift along [23X\ell_B:L_B \to B[123X defines a
-  two-sided ideal [23XI_{\LL}[123X of morphisms in [23X\CC[123X. It can be shown that a morphism
-  [23X\alpha:  A  \to  B[123X  belongs  to [23XI_{\LL}[123X if and only if it factors through at
-  least on object in [23X\LL[123X. The extra structure which is bundled with the system
-  of  lifting objects enables us to lift more than additive structure form [23X\CC[123X
-  to  [23X\CC/I_{\LL}[123X.  This will be illustrated in the next example. The category
-  [23X\CC/{I_{\LL}}[123X can be constructed by the following operation:[133X
+  [33X[0;0YIn   an   exact   category,   having  enough  projectives  gives  the  right
+  approximations  of  Chapter 1. Having enough injectives gives the left ones.
+  For  the  category of representations of a single arrow these ideals differ.
+  The  separate script [11Xexamples/Arrows.g[111X tests which indecomposables vanish in
+  each quotient.[133X
   
-  [1X3.3-1 StableCategoryByClassOfLiftingObjects[101X
+  [33X[0;0YFor  a  Frobenius  category the two classes coincide. We denote their common
+  quotient  by  [23X\underline{\mathcal  C}[123X. Form it for the category [10XC[110X of modules
+  over the dual numbers defined above.[133X
   
-  [33X[1;0Y[29X[2XStableCategoryByClassOfLiftingObjects[102X( [3Xcategory[103X ) [32X attribute[133X
-  [6XReturns:[106X  [33X[0;10Ya stable category[133X
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XS := StableCategoryOfFrobeniusCategory( C );;[127X[104X
+  [4X[32X[104X
   
-  [33X[0;0YThe  argument  is  an  additive  category  equipped with a system of lifting
-  objects  [23X\LL[123X. The output is the stable category [23X\CC/I_{\LL}[123X where [23XI_{\LL}[123X is
-  the  two-sided  ideal  of  morphisms  [23X\alpha: A \to B[123X in [23X\CC[123X that lift along
-  [23X\ell_B:L_B \to B[123X.[133X
+  [33X[0;0YBoth  factorizations  in the following diagram now decide the same equality,
+  [23X[f]=[g][123X for [23Xd=f-g[123X.[133X
+  
+  [33X[0;0YThe  two  paths  from  X  to  Y represent d. One goes through P_Y, the other
+  through I_X.[133X
   
   
-  [1X3.4 [33X[0;0YStable categories defined by systems of colifting objects[133X[101X
+  [1X3.2-1 [33X[0;0YDeciding equality and computing witnesses[133X[101X
   
-  [33X[0;0YLet  [23X\CC[123X  be a category equipped with a system [23X\QQ[123X of colifting objects. The
-  set of all morphisms [23X\alpha:A \to B[123X which colift along [23Xq_A:A \to Q_A[123X defines
-  a  two-sided  ideal  [23XI_{\QQ}[123X  of  morphisms  in  [23X\CC[123X. It can be shown that a
-  morphism  [23X\alpha:  A  \to  B[123X  belongs  to  [23XI_{\QQ}[123X if and only if it factors
-  through at least on object in [23X\QQ[123X. The extra structure which is bundled with
-  the  system  of  colifting  objects  enables  us  to lift more than additive
-  structure  form  [23X\CC[123X  to  [23X\CC/I_{\LL}[123X.  The  category  [23X\CC/{I_{\QQ}}[123X  can be
-  constructed by the following operation:[133X
+  [33X[0;0YIn  the  stable  quotient  we identify [23Xf,g:X\to Y[123X when [23Xf-g[123X factors through a
+  projective-injective  object.  Lemma  5.25  reduces the search over all such
+  objects  to  a  single  lifting  problem. If [23Xf-g=ab[123X through [23XP[123X, lift [23Xb:P\to Y[123X
+  along  [23Xp_Y[123X and precompose the lift with [23Xa[123X. Conversely, any lift of [23Xf-g[123X along
+  [23Xp_Y[123X  gives the required factorization through [23XP_Y[123X. The dual argument extends
+  [23Xf-g[123X across [23Xi_X[123X. For a concrete example take [23Xf=p_M i_M[123X and [23Xg=0[123X. Although [23Xf[123X is
+  nonzero, its class vanishes. Recover both witnesses and check their defining
+  equations.[133X
   
-  [1X3.4-1 StableCategoryByClassOfColiftingObjects[101X
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27Xf := PreCompose( p, i );;[127X[104X
+    [4X[25Xgap>[125X [27Xg := ZeroMorphism( Source( f ), Target( f ) );;[127X[104X
+    [4X[25Xgap>[125X [27Xd := f - g;;[127X[104X
+    [4X[25Xgap>[125X [27X[ IsZeroForMorphisms( d ), IsZeroForMorphisms( d / S ) ];[127X[104X
+    [4X[28X[ false, true ][128X[104X
+    [4X[25Xgap>[125X [27Xl := LiftAlongDeflationFromSomeExactProjectiveObject( d );;[127X[104X
+    [4X[25Xgap>[125X [27Xh := ColiftAlongInflationIntoSomeExactInjectiveObject( d );;[127X[104X
+    [4X[25Xgap>[125X [27XpY := DeflationFromSomeExactProjectiveObject( Target( d ) );;[127X[104X
+    [4X[25Xgap>[125X [27XiX := InflationIntoSomeExactInjectiveObject( Source( d ) );;[127X[104X
+    [4X[25Xgap>[125X [27XIsCongruentForMorphisms( PreCompose( l, pY ), d );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XIsCongruentForMorphisms( PreCompose( iX, h ), d );[127X[104X
+    [4X[28Xtrue[128X[104X
+  [4X[32X[104X
   
-  [33X[1;0Y[29X[2XStableCategoryByClassOfColiftingObjects[102X( [3Xcategory[103X ) [32X attribute[133X
-  [6XReturns:[106X  [33X[0;10Ya stable category[133X
+  [33X[0;0YHere  [23XX=P_M[123X  and  [23XY=I_M[123X.  The witnesses satisfy [23Xl p_Y=d=i_X h[123X in the ambient
+  category.  The  stable  zero  test uses the lift. The extension also lets us
+  correct a square which commutes only in the quotient.[133X
   
-  [33X[0;0YThe  argument  is  an  additive category equipped with a system of colifting
-  objects  [23X\QQ[123X. The output is the stable category [23X\CC/I_{\QQ}[123X where [23XI_{\QQ}[123X is
-  the  two-sided  ideal  of morphisms [23X\alpha: A \to B[123X in [23X\CC[123X that colift along
-  [23Xq_A:A \to Q_A[123X.[133X
+  
+  [1X3.3 [33X[0;0YChoosing an exact structure[133X[101X
+  
+  [33X[0;0YThe caller certifies the axioms. The constructor checks which operations are
+  available. An abelian category need not be Frobenius.[133X
+  
+  
+  [1X3.3-1 [33X[0;0YTwo structures on modules over the dual numbers[133X[101X
+  
+  [33X[0;0YIn the usual structure, [23XM\to R\to M[123X given by [23X1\mapsto x[123X and the quotient map
+  is  a  conflation. It cannot split since every map [23XM\to R[123X lands in [23X(x)[123X. Thus
+  [23X1_M[123X  survives.  Since  all  endomorphisms  of  [23XM[123X  are  scalars,  the  stable
+  endomorphism space has dimension one. Compare [23XM[123X with its projective cover [23XP[123X.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XP := Source( p );;[127X[104X
+    [4X[25Xgap>[125X [27X[ IsZeroForObjects( M / S ), IsZeroForObjects( P / S ) ];[127X[104X
+    [4X[28X[ false, true ][128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YOn  a  fresh  copy  of  the category, [10XAddSplitExactStructure( C )[110X takes only
+  split  conflations  and  supplies  identity  approximations. Every object is
+  projective-injective.  The same sequence now fails the conflation test and [23XM[123X
+  becomes zero. See [11Xtst/ExactStructures.tst[111X for both computations.[133X
+  
+  
+  [1X3.3-2 [33X[0;0YCustom exact structures[133X[101X
+  
+  [33X[0;0YSet  [10XSetIsExactCategory(  C,  true  )[110X  and  install the admissibility tests,
+  paired  kernels  and cokernels and factorizations using the Add-methods. CAP
+  derives  factorizations  from  ambient lifts and colifts when possible. On a
+  finalized  category,  [10XStableCategoryOfFrobeniusCategory(  C,  i, p )[110X accepts
+  unary  functions  choosing  injective  inflations and projective deflations.
+  Ambient operations must compute the exact constructions on these maps.[133X
+  
+  
+  [1X3.4 [33X[0;0YComparing the two ideals for a single arrow[133X[101X
+  
+  [33X[0;0YFor  the  quiver with one arrow there are two indecomposable projectives and
+  two indecomposable injectives. Exactly one belongs to both classes.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "FunctorCategories", false );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "StableCategories", false );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xk := HomalgFieldOfRationals( );;[127X[104X
+    [4X[25Xgap>[125X [27Xq := FinQuiver( "q(s,t)[a:s->t]" );;[127X[104X
+    [4X[25Xgap>[125X [27XA := AlgebroidFromDataTables( k[PathCategory( q )] );;[127X[104X
+    [4X[25Xgap>[125X [27XC := PreSheaves( A : check_admissibility := true );;[127X[104X
+    [4X[25Xgap>[125X [27XL := StableCategoryByClassOfLiftingObjects( C,[127X[104X
+    [4X[25X>[125X [27X    EpimorphismFromProjectiveCoverObject );;[127X[104X
+    [4X[25Xgap>[125X [27XJ := StableCategoryByClassOfColiftingObjects( C,[127X[104X
+    [4X[25X>[125X [27X    MonomorphismIntoInjectiveEnvelopeObject );;[127X[104X
+    [4X[25Xgap>[125X [27Xprojectives := IndecomposableProjectiveObjects( C );;[127X[104X
+    [4X[25Xgap>[125X [27Xinjectives := IndecomposableInjectiveObjects( C );;[127X[104X
+    [4X[25Xgap>[125X [27Xkilled := { objects, Q } -> Number( objects, X -> IsZeroForObjects( X / Q ) );;[127X[104X
+    [4X[25Xgap>[125X [27XList( [ L, J ], Q -> killed( projectives, Q ) );[127X[104X
+    [4X[28X[ 2, 1 ][128X[104X
+    [4X[25Xgap>[125X [27XList( [ L, J ], Q -> killed( injectives, Q ) );[127X[104X
+    [4X[28X[ 1, 2 ][128X[104X
+  [4X[32X[104X
   

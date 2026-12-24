@@ -2,88 +2,170 @@
   
   [1XIndex[101X
   
-  [2XColiftAlongDeflation[102X, for IsCapCategoryMorphism, IsCapCategoryMorphism 1.2-11 
-  [2XColiftAlongInflationIntoSomeExactInjectiveObject[102X, for IsCapCategoryMorphism 1.2-45 
-  [2XColiftingMorphism[102X, for IsCapCategoryMorphism 2.2-8 
-  [2XColiftingMorphismWithGivenColiftingObjects[102X, for IsCapCategoryObject, IsCapCategoryMorphism, IsCapCategoryObject 2.2-7 
-  [2XColiftingObject[102X, for IsCapCategoryObject 2.2-2 
-  [2XCongruencyTestFunction[102X, for IsStableCategory 3.2-2 
-  [2XDeflationFromSomeExactProjectiveObject[102X, for IsCapCategoryObject 1.2-35 
-  [2XExactCokernelColift[102X, for IsCapCategoryMorphism, IsCapCategoryMorphism 1.2-8 
-  [2XExactCokernelObject[102X, for IsCapCategoryMorphism 1.2-5 
-  [2XExactCokernelObjectFunctorial[102X, for IsCapCategoryMorphism, IsCapCategoryMorphism, IsCapCategoryMorphism 1.2-9 
-  [2XExactCokernelObjectFunctorialWithGivenExactCokernelObjects[102X, for IsCapCategoryObject, IsCapCategoryMorphism, IsCapCategoryMorphism, IsCapCategoryMorphism, IsCapCategoryObject 1.2-10 
-  [2XExactCokernelProjection[102X, for IsCapCategoryMorphism 1.2-6 
-  [2XExactCokernelProjectionWithGivenExactCokernelObject[102X, for IsCapCategoryMorphism, IsCapCategoryObject 1.2-7 
-  [2XExactFiberProduct[102X, for IsCapCategoryMorphism, IsCapCategoryMorphism 1.2-20 
-  [2XExactInjectiveColift[102X, for IsCapCategoryMorphism, IsCapCategoryMorphism 1.2-39 
-  [2XExactKernelEmbedding[102X, for IsCapCategoryMorphism 1.2-13 
-  [2XExactKernelEmbeddingWithGivenExactKernelObject[102X, for IsCapCategoryMorphism, IsCapCategoryObject 1.2-14 
-  [2XExactKernelLift[102X, for IsCapCategoryMorphism, IsCapCategoryMorphism 1.2-15 
-  [2XExactKernelObject[102X, for IsCapCategoryMorphism 1.2-12 
-  [2XExactKernelObjectFunctorial[102X, for IsCapCategoryMorphism, IsCapCategoryMorphism, IsCapCategoryMorphism 1.2-16 
-  [2XExactKernelObjectFunctorialWithGivenExactKernelObjects[102X, for IsCapCategoryObject, IsCapCategoryMorphism, IsCapCategoryMorphism, IsCapCategoryMorphism, IsCapCategoryObject 1.2-17 
-  [2XExactProjectiveLift[102X, for IsCapCategoryMorphism, IsCapCategoryMorphism 1.2-33 
-  [2XExactPushout[102X, for IsCapCategoryMorphism, IsCapCategoryMorphism 1.2-25 
-  [2XInflationIntoSomeExactInjectiveObject[102X, for IsCapCategoryObject 1.2-41 
-  [2XInjectionOfFirstCofactorOfExactPushout[102X, for IsCapCategoryMorphism, IsCapCategoryMorphism 1.2-26 
-  [2XInjectionOfSecondCofactorOfExactPushout[102X, for IsCapCategoryMorphism, IsCapCategoryMorphism 1.2-27 
-  [2XIsCapCategoryConflation[102X, for IsCapCategoryShortExactSequence 1.1-4 
-  [2XIsCapCategoryMorphismOfShortSequences[102X, for IsCapCategoryMorphism 1.1-2 
-  [2XIsCapCategoryShortExactSequence[102X, for IsCapCategoryShortSequence 1.1-3 
-  [2XIsCapCategoryShortSequence[102X, for IsCapCategoryObject 1.1-1 
-  [2XIsColiftableAlongInflationIntoSomeExactInjectiveObject[102X, for IsCapCategoryMorphism 1.2-44 
-  [2XIsColiftableAlongMorphismToColiftingObject[102X, for IsCapCategoryMorphism 2.2-9 
-  [2XIsColiftingObject[102X, for IsCapCategoryObject 2.2-1 
-  [2XIsConflationPair[102X, for IsCapCategoryMorphism, IsCapCategoryMorphism 1.2-4 
-  [2XIsDeflation[102X, for IsCapCategoryMorphism 1.2-3 
-  [2XIsExactCategory[102X, for IsCapCategory 1.2-1 
-  [2XIsExactCategoryWithEnoughExactInjectives[102X, for IsCapCategory 1.2-37 
-  [2XIsExactCategoryWithEnoughExactProjectives[102X, for IsCapCategory 1.2-31 
-  [2XIsExactInjectiveObject[102X, for IsCapCategoryObject 1.2-38 
-  [2XIsExactProjectiveObject[102X, for IsCapCategoryObject 1.2-32 
-  [2XIsFrobeniusCategory[102X, for IsCapCategory 1.2-46 
-  [2XIsInflation[102X, for IsCapCategoryMorphism 1.2-2 
-  [2XIsLiftableAlongDeflationFromSomeExactProjectiveObject[102X, for IsCapCategoryMorphism 1.2-42 
-  [2XIsLiftableAlongMorphismFromLiftingObject[102X, for IsCapCategoryMorphism 2.1-9 
-  [2XIsLiftingObject[102X, for IsCapCategoryObject 2.1-1 
-  [2XIsStableCategory[102X, for IsQuotientCategory 3.1-1 
-  [2XIsStableCategoryCell[102X, for IsCapCategoryCell 3.1-2 
-  [2XIsStableCategoryMorphism[102X, for IsStableCategoryCell and IsQuotientCategoryMorphism 3.1-4 
-  [2XIsStableCategoryObject[102X, for IsStableCategoryCell and IsQuotientCategoryObject 3.1-3 
-  [2XLiftAlongDeflationFromSomeExactProjectiveObject[102X, for IsCapCategoryMorphism 1.2-43 
-  [2XLiftAlongInflation[102X, for IsCapCategoryMorphism, IsCapCategoryMorphism 1.2-18 
-  [2XLiftingMorphism[102X, for IsCapCategoryMorphism 2.1-8 
-  [2XLiftingMorphismWithGivenLiftingObjects[102X, for IsCapCategoryObject, IsCapCategoryMorphism, IsCapCategoryObject 2.1-7 
-  [2XLiftingObject[102X, for IsCapCategoryObject 2.1-2 
-  [2XMorphismFromLiftingObject[102X, for IsCapCategoryObject 2.1-3 
-  [2XMorphismFromLiftingObjectWithGivenLiftingObject[102X, for IsCapCategoryObject, IsCapCategoryObject 2.1-4 
-  [2XMorphismToColiftingObject[102X, for IsCapCategoryObject 2.2-3 
-  [2XMorphismToColiftingObjectWithGivenColiftingObject[102X, for IsCapCategoryObject, IsCapCategoryObject 2.2-4 
-  [2XProjectionFunctor[102X, for IsStableCategory 3.2-3 
-  [2XProjectionInFirstFactorOfExactFiberProduct[102X, for IsCapCategoryMorphism, IsCapCategoryMorphism 1.2-21 
-  [2XProjectionInSecondFactorOfExactFiberProduct[102X, for IsCapCategoryMorphism, IsCapCategoryMorphism 1.2-22 
-  [2XRetractionOfMorphismToColiftingObject[102X, for IsCapCategoryObject 2.2-6 
-  [2XRetractionOfMorphismToColiftingObjectWithGivenColiftingObject[102X, for IsCapCategoryObject, IsCapCategoryObject 2.2-5 
-  [2XSchanuelsIsomorphismByDeflationsFromSomeExactProjectiveObjects[102X, for IsCapCategoryMorphism, IsCapCategoryMorphism, IsCapCategoryMorphism, IsCapCategoryMorphism 1.2-48 
-  [2XSchanuelsIsomorphismByInflationsIntoSomeExactInjectiveObjects[102X, for IsCapCategoryMorphism, IsCapCategoryMorphism, IsCapCategoryMorphism, IsCapCategoryMorphism 1.2-47 
-  [2XSectionOfMorphismFromLiftingObject[102X, for IsCapCategoryObject 2.1-6 
-  [2XSectionOfMorphismFromLiftingObjectWithGivenLiftingObject[102X, for IsCapCategoryObject, IsCapCategoryObject 2.1-5 
-  [2XSomeExactInjectiveObject[102X, for IsCapCategoryObject 1.2-40 
-  [2XSomeExactProjectiveObject[102X, for IsCapCategoryObject 1.2-34 
-  [2XStableCategory[102X, for IsCapCategory, IsFunction 3.2-1 
-  [2XStableCategoryByClassOfColiftingObjects[102X, for IsCapCategory 3.4-1 
-  [2XStableCategoryByClassOfLiftingObjects[102X, for IsCapCategory 3.3-1 
-  [2XStableCategoryMorphism[102X, for IsStableCategory, IsCapCategoryMorphism 3.2-7 
-      for IsStableCategoryObject, IsCapCategoryMorphism, IsStableCategoryObject 3.2-6 
-  [2XStableCategoryObject[102X, for IsStableCategory, IsCapCategoryObject 3.2-4 
-  [2XUnderlyingCell[102X, for IsStableCategoryMorphism 3.2-8 
-      for IsStableCategoryObject 3.2-5 
-  [2XUniversalMorphismFromExactPushout[102X, for IsCapCategoryMorphism, IsCapCategoryMorphism, IsCapCategoryMorphism, IsCapCategoryMorphism 1.2-28 
-  [2XUniversalMorphismFromExactPushoutWithGivenExactPushout[102X, for IsCapCategoryMorphism, IsCapCategoryMorphism, IsCapCategoryMorphism, IsCapCategoryMorphism, IsCapCategoryObject 1.2-29 
-  [2XUniversalMorphismIntoExactFiberProduct[102X, for IsCapCategoryMorphism, IsCapCategoryMorphism, IsCapCategoryMorphism, IsCapCategoryMorphism 1.2-23 
-  [2XWitnessForBeingColiftableAlongMorphismToColiftingObject[102X, for IsCapCategoryMorphism 2.2-10 
-  [2XWitnessForBeingLiftableAlongMorphismFromLiftingObject[102X, for IsCapCategoryMorphism 2.1-10 
+  [2XAddColiftAlongDeflation[102X, for IsCapCategory, IsFunction 10.2-1 
+      for IsCapCategory, IsFunction, IsInt 10.2-1 
+  [2XAddColiftAlongInflationIntoSomeExactInjectiveObject[102X, for IsCapCategory, IsFunction 10.2-2 
+      for IsCapCategory, IsFunction, IsInt 10.2-2 
+  [2XAddColiftingMorphism[102X, for IsCapCategory, IsFunction 10.1-1 
+      for IsCapCategory, IsFunction, IsInt 10.1-1 
+  [2XAddColiftingMorphismWithGivenColiftingObjects[102X, for IsCapCategory, IsFunction 10.1-2 
+      for IsCapCategory, IsFunction, IsInt 10.1-2 
+  [2XAddColiftingObject[102X, for IsCapCategory, IsFunction 10.1-3 
+      for IsCapCategory, IsFunction, IsInt 10.1-3 
+  [2XAddDeflationFromSomeExactProjectiveObject[102X, for IsCapCategory, IsFunction 10.2-3 
+      for IsCapCategory, IsFunction, IsInt 10.2-3 
+  [2XAddExactCokernelColift[102X, for IsCapCategory, IsFunction 10.2-4 
+      for IsCapCategory, IsFunction, IsInt 10.2-4 
+  [2XAddExactCokernelObject[102X, for IsCapCategory, IsFunction 10.2-5 
+      for IsCapCategory, IsFunction, IsInt 10.2-5 
+  [2XAddExactCokernelProjection[102X, for IsCapCategory, IsFunction 10.2-6 
+      for IsCapCategory, IsFunction, IsInt 10.2-6 
+  [2XAddExactFiberProduct[102X, for IsCapCategory, IsFunction 10.2-7 
+      for IsCapCategory, IsFunction, IsInt 10.2-7 
+  [2XAddExactInjectiveColift[102X, for IsCapCategory, IsFunction 10.2-8 
+      for IsCapCategory, IsFunction, IsInt 10.2-8 
+  [2XAddExactKernelEmbedding[102X, for IsCapCategory, IsFunction 10.2-9 
+      for IsCapCategory, IsFunction, IsInt 10.2-9 
+  [2XAddExactKernelLift[102X, for IsCapCategory, IsFunction 10.2-10 
+      for IsCapCategory, IsFunction, IsInt 10.2-10 
+  [2XAddExactKernelObject[102X, for IsCapCategory, IsFunction 10.2-11 
+      for IsCapCategory, IsFunction, IsInt 10.2-11 
+  [2XAddExactProjectiveLift[102X, for IsCapCategory, IsFunction 10.2-12 
+      for IsCapCategory, IsFunction, IsInt 10.2-12 
+  [2XAddExactPushout[102X, for IsCapCategory, IsFunction 10.2-13 
+      for IsCapCategory, IsFunction, IsInt 10.2-13 
+  [2XAddExactStructureFromAbelianCategory[102X, for IsCapCategory 9.6-1 
+  [2XAddFrobeniusStructure[102X, for IsCapCategory, IsFunction, IsFunction 9.6-3 
+  [2XAddInflationIntoSomeExactInjectiveObject[102X, for IsCapCategory, IsFunction 10.2-14 
+      for IsCapCategory, IsFunction, IsInt 10.2-14 
+  [2XAddInjectionOfFirstCofactorOfExactPushout[102X, for IsCapCategory, IsFunction 10.2-15 
+      for IsCapCategory, IsFunction, IsInt 10.2-15 
+  [2XAddInjectionOfSecondCofactorOfExactPushout[102X, for IsCapCategory, IsFunction 10.2-16 
+      for IsCapCategory, IsFunction, IsInt 10.2-16 
+  [2XAddIsColiftableAlongInflationIntoSomeExactInjectiveObject[102X, for IsCapCategory, IsFunction 10.2-17 
+      for IsCapCategory, IsFunction, IsInt 10.2-17 
+  [2XAddIsColiftableAlongMorphismToColiftingObject[102X, for IsCapCategory, IsFunction 10.1-4 
+      for IsCapCategory, IsFunction, IsInt 10.1-4 
+  [2XAddIsColiftingObject[102X, for IsCapCategory, IsFunction 10.1-5 
+      for IsCapCategory, IsFunction, IsInt 10.1-5 
+  [2XAddIsConflationPair[102X, for IsCapCategory, IsFunction 10.2-18 
+      for IsCapCategory, IsFunction, IsInt 10.2-18 
+  [2XAddIsDeflation[102X, for IsCapCategory, IsFunction 10.2-19 
+      for IsCapCategory, IsFunction, IsInt 10.2-19 
+  [2XAddIsExactInjectiveObject[102X, for IsCapCategory, IsFunction 10.2-20 
+      for IsCapCategory, IsFunction, IsInt 10.2-20 
+  [2XAddIsExactProjectiveObject[102X, for IsCapCategory, IsFunction 10.2-21 
+      for IsCapCategory, IsFunction, IsInt 10.2-21 
+  [2XAddIsInflation[102X, for IsCapCategory, IsFunction 10.2-22 
+      for IsCapCategory, IsFunction, IsInt 10.2-22 
+  [2XAddIsLiftableAlongDeflationFromSomeExactProjectiveObject[102X, for IsCapCategory, IsFunction 10.2-23 
+      for IsCapCategory, IsFunction, IsInt 10.2-23 
+  [2XAddIsLiftableAlongMorphismFromLiftingObject[102X, for IsCapCategory, IsFunction 10.1-6 
+      for IsCapCategory, IsFunction, IsInt 10.1-6 
+  [2XAddIsLiftingObject[102X, for IsCapCategory, IsFunction 10.1-7 
+      for IsCapCategory, IsFunction, IsInt 10.1-7 
+  [2XAddLiftAlongDeflationFromSomeExactProjectiveObject[102X, for IsCapCategory, IsFunction 10.2-24 
+      for IsCapCategory, IsFunction, IsInt 10.2-24 
+  [2XAddLiftAlongInflation[102X, for IsCapCategory, IsFunction 10.2-25 
+      for IsCapCategory, IsFunction, IsInt 10.2-25 
+  [2XAddLiftingMorphism[102X, for IsCapCategory, IsFunction 10.1-8 
+      for IsCapCategory, IsFunction, IsInt 10.1-8 
+  [2XAddLiftingMorphismWithGivenLiftingObjects[102X, for IsCapCategory, IsFunction 10.1-9 
+      for IsCapCategory, IsFunction, IsInt 10.1-9 
+  [2XAddLiftingObject[102X, for IsCapCategory, IsFunction 10.1-10 
+      for IsCapCategory, IsFunction, IsInt 10.1-10 
+  [2XAddMorphismFromLiftingObject[102X, for IsCapCategory, IsFunction 10.1-11 
+      for IsCapCategory, IsFunction, IsInt 10.1-11 
+  [2XAddMorphismFromLiftingObjectWithGivenLiftingObject[102X, for IsCapCategory, IsFunction 10.1-12 
+      for IsCapCategory, IsFunction, IsInt 10.1-12 
+  [2XAddMorphismToColiftingObject[102X, for IsCapCategory, IsFunction 10.1-13 
+      for IsCapCategory, IsFunction, IsInt 10.1-13 
+  [2XAddMorphismToColiftingObjectWithGivenColiftingObject[102X, for IsCapCategory, IsFunction 10.1-14 
+      for IsCapCategory, IsFunction, IsInt 10.1-14 
+  [2XAddProjectionInFirstFactorOfExactFiberProduct[102X, for IsCapCategory, IsFunction 10.2-26 
+      for IsCapCategory, IsFunction, IsInt 10.2-26 
+  [2XAddProjectionInSecondFactorOfExactFiberProduct[102X, for IsCapCategory, IsFunction 10.2-27 
+      for IsCapCategory, IsFunction, IsInt 10.2-27 
+  [2XAddRetractionOfMorphismToColiftingObject[102X, for IsCapCategory, IsFunction 10.1-15 
+      for IsCapCategory, IsFunction, IsInt 10.1-15 
+  [2XAddRetractionOfMorphismToColiftingObjectWithGivenColiftingObject[102X, for IsCapCategory, IsFunction 10.1-16 
+      for IsCapCategory, IsFunction, IsInt 10.1-16 
+  [2XAddSectionOfMorphismFromLiftingObject[102X, for IsCapCategory, IsFunction 10.1-17 
+      for IsCapCategory, IsFunction, IsInt 10.1-17 
+  [2XAddSectionOfMorphismFromLiftingObjectWithGivenLiftingObject[102X, for IsCapCategory, IsFunction 10.1-18 
+      for IsCapCategory, IsFunction, IsInt 10.1-18 
+  [2XAddSplitExactStructure[102X, for IsCapCategory 9.6-2 
+  [2XAddUniversalMorphismFromExactPushout[102X, for IsCapCategory, IsFunction 10.2-28 
+      for IsCapCategory, IsFunction, IsInt 10.2-28 
+  [2XAddUniversalMorphismIntoExactFiberProduct[102X, for IsCapCategory, IsFunction 10.2-29 
+      for IsCapCategory, IsFunction, IsInt 10.2-29 
+  [2XAddWitnessForBeingColiftableAlongMorphismToColiftingObject[102X, for IsCapCategory, IsFunction 10.1-19 
+      for IsCapCategory, IsFunction, IsInt 10.1-19 
+  [2XAddWitnessForBeingLiftableAlongMorphismFromLiftingObject[102X, for IsCapCategory, IsFunction 10.1-20 
+      for IsCapCategory, IsFunction, IsInt 10.1-20 
+  [2XColiftAlongDeflation[102X, for IsCapCategoryMorphism, IsCapCategoryMorphism 9.3-10 
+  [2XColiftAlongInflationIntoSomeExactInjectiveObject[102X, for IsCapCategoryMorphism 9.5-9 
+  [2XColiftingMorphism[102X, for IsCapCategoryMorphism 9.2-15 
+  [2XColiftingMorphismWithGivenColiftingObjects[102X, for IsCapCategoryObject, IsCapCategoryMorphism, IsCapCategoryObject 9.2-16 
+  [2XColiftingObject[102X, for IsCapCategoryObject 9.2-4 
+  [2XConflationFromExactTriangle[102X, for IsCategoryOfExactTrianglesObject 9.8-4 
+  [2XConnectingMorphismOfConflation[102X, for IsStableCategory, IsCapCategoryMorphism, IsCapCategoryMorphism 9.8-1 
+  [2XDeflationFromSomeExactProjectiveObject[102X, for IsCapCategoryObject 9.5-4 
+  [2XExactCokernelColift[102X, for IsCapCategoryMorphism, IsCapCategoryMorphism 9.3-12 
+  [2XExactCokernelObject[102X, for IsCapCategoryMorphism 9.3-8 
+  [2XExactCokernelProjection[102X, for IsCapCategoryMorphism 9.3-6 
+  [2XExactFiberProduct[102X, for IsCapCategoryMorphism, IsCapCategoryMorphism 9.4-2 
+  [2XExactInjectiveColift[102X, for IsCapCategoryMorphism, IsCapCategoryMorphism 9.5-6 
+  [2XExactKernelEmbedding[102X, for IsCapCategoryMorphism 9.3-5 
+  [2XExactKernelLift[102X, for IsCapCategoryMorphism, IsCapCategoryMorphism 9.3-11 
+  [2XExactKernelObject[102X, for IsCapCategoryMorphism 9.3-7 
+  [2XExactProjectiveLift[102X, for IsCapCategoryMorphism, IsCapCategoryMorphism 9.5-5 
+  [2XExactPushout[102X, for IsCapCategoryMorphism, IsCapCategoryMorphism 9.4-1 
+  [2XExactTriangleFromConflation[102X, for IsStableCategory, IsCapCategoryMorphism, IsCapCategoryMorphism 9.8-2 
+  [2XInflationIntoSomeExactInjectiveObject[102X, for IsCapCategoryObject 9.5-3 
+  [2XInjectionOfFirstCofactorOfExactPushout[102X, for IsCapCategoryMorphism, IsCapCategoryMorphism 9.4-3 
+  [2XInjectionOfSecondCofactorOfExactPushout[102X, for IsCapCategoryMorphism, IsCapCategoryMorphism 9.4-5 
+  [2XIsColiftableAlongInflationIntoSomeExactInjectiveObject[102X, for IsCapCategoryMorphism 9.5-8 
+  [2XIsColiftableAlongMorphismToColiftingObject[102X, for IsCapCategoryMorphism 9.2-18 
+  [2XIsColiftingObject[102X, for IsCapCategoryObject 9.2-2 
+  [2XIsConflationPair[102X, for IsCapCategoryMorphism, IsCapCategoryMorphism 9.3-4 
+  [2XIsDeflation[102X, for IsCapCategoryMorphism 9.3-3 
+  [2XIsExactCategory[102X, for IsCapCategory 9.3-1 
+  [2XIsExactInjectiveObject[102X, for IsCapCategoryObject 9.5-2 
+  [2XIsExactProjectiveObject[102X, for IsCapCategoryObject 9.5-1 
+  [2XIsInflation[102X, for IsCapCategoryMorphism 9.3-2 
+  [2XIsLiftableAlongDeflationFromSomeExactProjectiveObject[102X, for IsCapCategoryMorphism 9.5-7 
+  [2XIsLiftableAlongMorphismFromLiftingObject[102X, for IsCapCategoryMorphism 9.2-17 
+  [2XIsLiftingObject[102X, for IsCapCategoryObject 9.2-1 
+  [2XLiftAlongDeflationFromSomeExactProjectiveObject[102X, for IsCapCategoryMorphism 9.5-10 
+  [2XLiftAlongInflation[102X, for IsCapCategoryMorphism, IsCapCategoryMorphism 9.3-9 
+  [2XLiftingMorphism[102X, for IsCapCategoryMorphism 9.2-13 
+  [2XLiftingMorphismWithGivenLiftingObjects[102X, for IsCapCategoryObject, IsCapCategoryMorphism, IsCapCategoryObject 9.2-14 
+  [2XLiftingObject[102X, for IsCapCategoryObject 9.2-3 
+  [2XMorphismFromLiftingObject[102X, for IsCapCategoryObject 9.2-5 
+  [2XMorphismFromLiftingObjectWithGivenLiftingObject[102X, for IsCapCategoryObject, IsCapCategoryObject 9.2-6 
+  [2XMorphismOfExactTrianglesFromMorphismOfConflations[102X, for IsCategoryOfExactTrianglesObject, IsCapCategoryMorphism, IsCapCategoryMorphism, IsCapCategoryMorphism, IsCategoryOfExactTrianglesObject 9.8-3 
+  [2XMorphismToColiftingObject[102X, for IsCapCategoryObject 9.2-7 
+  [2XMorphismToColiftingObjectWithGivenColiftingObject[102X, for IsCapCategoryObject, IsCapCategoryObject 9.2-8 
+  [2XProjectionInFirstFactorOfExactFiberProduct[102X, for IsCapCategoryMorphism, IsCapCategoryMorphism 9.4-4 
+  [2XProjectionInSecondFactorOfExactFiberProduct[102X, for IsCapCategoryMorphism, IsCapCategoryMorphism 9.4-6 
+  [2XRetractionOfMorphismToColiftingObject[102X, for IsCapCategoryObject 9.2-11 
+  [2XRetractionOfMorphismToColiftingObjectWithGivenColiftingObject[102X, for IsCapCategoryObject, IsCapCategoryObject 9.2-12 
+  [2XSectionOfMorphismFromLiftingObject[102X, for IsCapCategoryObject 9.2-9 
+  [2XSectionOfMorphismFromLiftingObjectWithGivenLiftingObject[102X, for IsCapCategoryObject, IsCapCategoryObject 9.2-10 
+  [2XStableCategory[102X, for IsCapCategory, IsFunction 9.1-1 
+  [2XStableCategoryByClassOfColiftingObjects[102X, for IsCapCategory 9.1-4 
+      for IsCapCategory, IsFunction 9.1-5 
+  [2XStableCategoryByClassOfLiftingObjects[102X, for IsCapCategory 9.1-2 
+      for IsCapCategory, IsFunction 9.1-3 
+  [2XStableCategoryOfFrobeniusCategory[102X, for IsCapCategory 9.1-6 
+      for IsCapCategory, IsFunction, IsFunction 9.1-7 
+  [2XStableHomProjection[102X, for IsStableCategoryObject, IsStableCategoryObject 9.7-2 
+  [2XStableHomRelation[102X, for IsStableCategoryObject, IsStableCategoryObject 9.7-1 
+  [2XUniversalMorphismFromExactPushout[102X, for IsCapCategoryMorphism, IsCapCategoryMorphism, IsCapCategoryMorphism, IsCapCategoryMorphism 9.4-7 
+  [2XUniversalMorphismIntoExactFiberProduct[102X, for IsCapCategoryMorphism, IsCapCategoryMorphism, IsCapCategoryMorphism, IsCapCategoryMorphism 9.4-8 
+  [2XWitnessForBeingColiftableAlongMorphismToColiftingObject[102X, for IsCapCategoryMorphism 9.2-20 
+  [2XWitnessForBeingLiftableAlongMorphismFromLiftingObject[102X, for IsCapCategoryMorphism 9.2-19 
   
   
   -------------------------------------------------------

@@ -1,0 +1,509 @@
+  
+  [1X9 [33X[0;0YOperation reference[133X[101X
+  
+  
+  [1X9.1 [33X[0;0YQuotient constructors[133X[101X
+  
+  [1X9.1-1 StableCategory[101X
+  
+  [33X[1;0Y[29X[2XStableCategory[102X( [3XC[103X, [3Xpredicate[103X ) [32X operation[133X
+  
+  [33X[0;0YQuotient of a finalized additive category by a two-sided additive ideal. The
+  predicate tests membership of an ambient morphism in the ideal.[133X
+  
+  [1X9.1-2 StableCategoryByClassOfLiftingObjects[101X
+  
+  [33X[1;0Y[29X[2XStableCategoryByClassOfLiftingObjects[102X( [3XC[103X ) [32X operation[133X
+  
+  [33X[0;0YUse the lifting system installed on the finalized additive category C.[133X
+  
+  [1X9.1-3 StableCategoryByClassOfLiftingObjects[101X
+  
+  [33X[1;0Y[29X[2XStableCategoryByClassOfLiftingObjects[102X( [3XC[103X, [3Xapproximation[103X ) [32X operation[133X
+  
+  [33X[0;0YSupply  a  function  assigning  to  each  [23XY[123X a right [23X\mathcal L[123X-approximation
+  [23Xp_Y:L_Y\to Y[123X.[133X
+  
+  [1X9.1-4 StableCategoryByClassOfColiftingObjects[101X
+  
+  [33X[1;0Y[29X[2XStableCategoryByClassOfColiftingObjects[102X( [3XC[103X ) [32X operation[133X
+  
+  [33X[0;0YUse the colifting system installed on the finalized additive category C.[133X
+  
+  [1X9.1-5 StableCategoryByClassOfColiftingObjects[101X
+  
+  [33X[1;0Y[29X[2XStableCategoryByClassOfColiftingObjects[102X( [3XC[103X, [3Xapproximation[103X ) [32X operation[133X
+  
+  [33X[0;0YSupply  a  function  assigning  to  each  [23XX[123X  a left [23X\mathcal Q[123X-approximation
+  [23Xi_X:X\to Q_X[123X.[133X
+  
+  [1X9.1-6 StableCategoryOfFrobeniusCategory[101X
+  
+  [33X[1;0Y[29X[2XStableCategoryOfFrobeniusCategory[102X( [3XC[103X ) [32X operation[133X
+  
+  [33X[0;0YUse the exact operations installed on a finalized Frobenius category.[133X
+  
+  [1X9.1-7 StableCategoryOfFrobeniusCategory[101X
+  
+  [33X[1;0Y[29X[2XStableCategoryOfFrobeniusCategory[102X( [3XC[103X, [3Xinflation[103X, [3Xdeflation[103X ) [32X operation[133X
+  
+  [33X[0;0YCompatibility  form  for  finalized  categories  without  an installed exact
+  structure.  The  caller certifies a Frobenius exact structure. Supply stable
+  choices  of  inflations  into  injectives  and  deflations from projectives.
+  Ambient  kernels,  cokernels,  pushouts,  lifts and colifts must compute the
+  corresponding exact constructions on these maps.[133X
+  
+  [33X[0;0YChoose  a  predicate  for  a  general  ideal, an approximation for an object
+  class,  or  the  exact  data of a Frobenius category. All constructors below
+  take a finalized ambient category.[133X
+  
+  
+  [1X9.2 [33X[0;0YOperations for lifting and colifting systems[133X[101X
+  
+  [1X9.2-1 IsLiftingObject[101X
+  
+  [33X[1;0Y[29X[2XIsLiftingObject[102X( [3XA[103X ) [32X property[133X
+  [6XReturns:[106X  [33X[0;10Y[9Xtrue[109X or [9Xfalse[109X[133X
+  
+  [33X[0;0YTest membership in the distinguished class.[133X
+  
+  [1X9.2-2 IsColiftingObject[101X
+  
+  [33X[1;0Y[29X[2XIsColiftingObject[102X( [3XA[103X ) [32X property[133X
+  [6XReturns:[106X  [33X[0;10Y[9Xtrue[109X or [9Xfalse[109X[133X
+  
+  [33X[0;0YTest membership in the distinguished class.[133X
+  
+  [1X9.2-3 LiftingObject[101X
+  
+  [33X[1;0Y[29X[2XLiftingObject[102X( [3XA[103X ) [32X attribute[133X
+  
+  [33X[0;0YReturn the source [23XL_A[123X of the chosen right approximation [23Xp_A:L_A\to A[123X.[133X
+  
+  [1X9.2-4 ColiftingObject[101X
+  
+  [33X[1;0Y[29X[2XColiftingObject[102X( [3XA[103X ) [32X attribute[133X
+  
+  [33X[0;0YReturn the target [23XQ_A[123X of the chosen left approximation [23Xi_A:A\to Q_A[123X.[133X
+  
+  [1X9.2-5 MorphismFromLiftingObject[101X
+  
+  [33X[1;0Y[29X[2XMorphismFromLiftingObject[102X( [3XA[103X ) [32X attribute[133X
+  
+  [33X[0;0YReturn the chosen right approximation [23Xp_A:L_A\to A[123X.[133X
+  
+  [1X9.2-6 MorphismFromLiftingObjectWithGivenLiftingObject[101X
+  
+  [33X[1;0Y[29X[2XMorphismFromLiftingObjectWithGivenLiftingObject[102X( [3XA[103X, [3XU[103X ) [32X operation[133X
+  
+  [33X[0;0YReturn the chosen right approximation [23Xp_A:U\to A[123X with [23XU=L_A[123X.[133X
+  
+  [1X9.2-7 MorphismToColiftingObject[101X
+  
+  [33X[1;0Y[29X[2XMorphismToColiftingObject[102X( [3XA[103X ) [32X attribute[133X
+  
+  [33X[0;0YReturn the chosen left approximation [23Xi_A:A\to Q_A[123X.[133X
+  
+  [1X9.2-8 MorphismToColiftingObjectWithGivenColiftingObject[101X
+  
+  [33X[1;0Y[29X[2XMorphismToColiftingObjectWithGivenColiftingObject[102X( [3XA[103X, [3XU[103X ) [32X operation[133X
+  
+  [33X[0;0YReturn the chosen left approximation [23Xi_A:A\to U[123X with [23XU=Q_A[123X.[133X
+  
+  [1X9.2-9 SectionOfMorphismFromLiftingObject[101X
+  
+  [33X[1;0Y[29X[2XSectionOfMorphismFromLiftingObject[102X( [3XA[103X ) [32X attribute[133X
+  
+  [33X[0;0YFor A in the class, split its approximation.[133X
+  
+  [1X9.2-10 SectionOfMorphismFromLiftingObjectWithGivenLiftingObject[101X
+  
+  [33X[1;0Y[29X[2XSectionOfMorphismFromLiftingObjectWithGivenLiftingObject[102X( [3XA[103X, [3XU[103X ) [32X operation[133X
+  
+  [33X[0;0YFor  A in the class, split its approximation. Use the supplied approximation
+  objects.[133X
+  
+  [1X9.2-11 RetractionOfMorphismToColiftingObject[101X
+  
+  [33X[1;0Y[29X[2XRetractionOfMorphismToColiftingObject[102X( [3XA[103X ) [32X attribute[133X
+  
+  [33X[0;0YFor A in the class, split its approximation.[133X
+  
+  [1X9.2-12 RetractionOfMorphismToColiftingObjectWithGivenColiftingObject[101X
+  
+  [33X[1;0Y[29X[2XRetractionOfMorphismToColiftingObjectWithGivenColiftingObject[102X( [3XA[103X, [3XU[103X ) [32X operation[133X
+  
+  [33X[0;0YFor  A in the class, split its approximation. Use the supplied approximation
+  objects.[133X
+  
+  [1X9.2-13 LiftingMorphism[101X
+  
+  [33X[1;0Y[29X[2XLiftingMorphism[102X( [3Xf[103X ) [32X attribute[133X
+  
+  [33X[0;0YComplete the approximation square of f. The solution need not be unique.[133X
+  
+  [1X9.2-14 LiftingMorphismWithGivenLiftingObjects[101X
+  
+  [33X[1;0Y[29X[2XLiftingMorphismWithGivenLiftingObjects[102X( [3XU[103X, [3Xf[103X, [3XV[103X ) [32X operation[133X
+  
+  [33X[0;0YComplete the approximation square of f. The solution need not be unique. Use
+  the supplied approximation objects.[133X
+  
+  [1X9.2-15 ColiftingMorphism[101X
+  
+  [33X[1;0Y[29X[2XColiftingMorphism[102X( [3Xf[103X ) [32X attribute[133X
+  
+  [33X[0;0YComplete the approximation square of f. The solution need not be unique.[133X
+  
+  [1X9.2-16 ColiftingMorphismWithGivenColiftingObjects[101X
+  
+  [33X[1;0Y[29X[2XColiftingMorphismWithGivenColiftingObjects[102X( [3XU[103X, [3Xf[103X, [3XV[103X ) [32X operation[133X
+  
+  [33X[0;0YComplete the approximation square of f. The solution need not be unique. Use
+  the supplied approximation objects.[133X
+  
+  [1X9.2-17 IsLiftableAlongMorphismFromLiftingObject[101X
+  
+  [33X[1;0Y[29X[2XIsLiftableAlongMorphismFromLiftingObject[102X( [3Xf[103X ) [32X property[133X
+  [6XReturns:[106X  [33X[0;10Y[9Xtrue[109X or [9Xfalse[109X[133X
+  
+  [33X[0;0YDecide whether f factors through an object of the class.[133X
+  
+  [1X9.2-18 IsColiftableAlongMorphismToColiftingObject[101X
+  
+  [33X[1;0Y[29X[2XIsColiftableAlongMorphismToColiftingObject[102X( [3Xf[103X ) [32X property[133X
+  [6XReturns:[106X  [33X[0;10Y[9Xtrue[109X or [9Xfalse[109X[133X
+  
+  [33X[0;0YDecide whether f factors through an object of the class.[133X
+  
+  [1X9.2-19 WitnessForBeingLiftableAlongMorphismFromLiftingObject[101X
+  
+  [33X[1;0Y[29X[2XWitnessForBeingLiftableAlongMorphismFromLiftingObject[102X( [3Xf[103X ) [32X attribute[133X
+  
+  [33X[0;0YFor   a   stably  zero  f,  return  its  factorization  through  the  chosen
+  approximation.[133X
+  
+  [1X9.2-20 WitnessForBeingColiftableAlongMorphismToColiftingObject[101X
+  
+  [33X[1;0Y[29X[2XWitnessForBeingColiftableAlongMorphismToColiftingObject[102X( [3Xf[103X ) [32X attribute[133X
+  
+  [33X[0;0YFor   a   stably  zero  f,  return  its  factorization  through  the  chosen
+  approximation.[133X
+  
+  [33X[0;0YThe  approximation  maps  and  their splittings refer to objects. Completion
+  maps and factorization witnesses refer to morphisms.[133X
+  
+  
+  [1X9.3 [33X[0;0YExact structures[133X[101X
+  
+  [1X9.3-1 IsExactCategory[101X
+  
+  [33X[1;0Y[29X[2XIsExactCategory[102X( [3Xarg[103X ) [32X property[133X
+  [6XReturns:[106X  [33X[0;10Y[9Xtrue[109X or [9Xfalse[109X[133X
+  
+  [1X9.3-2 IsInflation[101X
+  
+  [33X[1;0Y[29X[2XIsInflation[102X( [3Xa[103X ) [32X property[133X
+  [6XReturns:[106X  [33X[0;10Y[9Xtrue[109X or [9Xfalse[109X[133X
+  
+  [33X[0;0YTest whether a is the first map of some conflation.[133X
+  
+  [1X9.3-3 IsDeflation[101X
+  
+  [33X[1;0Y[29X[2XIsDeflation[102X( [3Xa[103X ) [32X property[133X
+  [6XReturns:[106X  [33X[0;10Y[9Xtrue[109X or [9Xfalse[109X[133X
+  
+  [33X[0;0YTest whether a is the second map of some conflation.[133X
+  
+  [1X9.3-4 IsConflationPair[101X
+  
+  [33X[1;0Y[29X[2XIsConflationPair[102X( [3Xa[103X, [3Xb[103X ) [32X operation[133X
+  
+  [33X[0;0YTest  whether  a and b form an admissible kernel-cokernel pair. Vanishing of
+  the composite alone is insufficient.[133X
+  
+  [1X9.3-5 ExactKernelEmbedding[101X
+  
+  [33X[1;0Y[29X[2XExactKernelEmbedding[102X( [3Xa[103X ) [32X attribute[133X
+  
+  [33X[0;0YFor a deflation a, return the inflation paired with a.[133X
+  
+  [1X9.3-6 ExactCokernelProjection[101X
+  
+  [33X[1;0Y[29X[2XExactCokernelProjection[102X( [3Xa[103X ) [32X attribute[133X
+  
+  [33X[0;0YFor an inflation a, return the deflation paired with a.[133X
+  
+  [1X9.3-7 ExactKernelObject[101X
+  
+  [33X[1;0Y[29X[2XExactKernelObject[102X( [3Xa[103X ) [32X attribute[133X
+  
+  [33X[0;0YReturn the source of the exact kernel embedding of the deflation a.[133X
+  
+  [1X9.3-8 ExactCokernelObject[101X
+  
+  [33X[1;0Y[29X[2XExactCokernelObject[102X( [3Xa[103X ) [32X attribute[133X
+  
+  [33X[0;0YReturn the target of the exact cokernel projection of the inflation a.[133X
+  
+  [1X9.3-9 LiftAlongInflation[101X
+  
+  [33X[1;0Y[29X[2XLiftAlongInflation[102X( [3Xa[103X, [3Xb[103X ) [32X operation[133X
+  
+  [33X[0;0YFor an inflation a and a map b factoring through a, return the unique [23Xu[123X with
+  [23Xua=b[123X.[133X
+  
+  [1X9.3-10 ColiftAlongDeflation[101X
+  
+  [33X[1;0Y[29X[2XColiftAlongDeflation[102X( [3Xa[103X, [3Xb[103X ) [32X operation[133X
+  
+  [33X[0;0YFor  a deflation a and a map b factoring through a, return the unique [23Xu[123X with
+  [23Xau=b[123X.[133X
+  
+  [1X9.3-11 ExactKernelLift[101X
+  
+  [33X[1;0Y[29X[2XExactKernelLift[102X( [3Xa[103X, [3Xb[103X ) [32X operation[133X
+  
+  [33X[0;0YGiven  a  deflation a and [23Xba=0[123X, return the unique [23Xu[123X with [23Xuk=b[123X for the chosen
+  kernel [23Xk[123X of a.[133X
+  
+  [1X9.3-12 ExactCokernelColift[101X
+  
+  [33X[1;0Y[29X[2XExactCokernelColift[102X( [3Xa[103X, [3Xb[103X ) [32X operation[133X
+  
+  [33X[0;0YGiven  an inflation a and [23Xab=0[123X, return the unique [23Xu[123X with [23Xqu=b[123X for the chosen
+  cokernel [23Xq[123X of a.[133X
+  
+  [33X[0;0YThese operations use the chosen exact structure on the ambient category.[133X
+  
+  
+  [1X9.4 [33X[0;0YPushouts and pullbacks[133X[101X
+  
+  [1X9.4-1 ExactPushout[101X
+  
+  [33X[1;0Y[29X[2XExactPushout[102X( [3Xa[103X, [3Xb[103X ) [32X operation[133X
+  
+  [33X[0;0YPush  out the inflation a along b with the same source. The second leg is an
+  inflation.[133X
+  
+  [1X9.4-2 ExactFiberProduct[101X
+  
+  [33X[1;0Y[29X[2XExactFiberProduct[102X( [3Xa[103X, [3Xb[103X ) [32X operation[133X
+  
+  [33X[0;0YPull  back  the  deflation  a  along  b  with  the  same  target. The second
+  projection is a deflation.[133X
+  
+  [1X9.4-3 InjectionOfFirstCofactorOfExactPushout[101X
+  
+  [33X[1;0Y[29X[2XInjectionOfFirstCofactorOfExactPushout[102X( [3Xa[103X, [3Xb[103X ) [32X operation[133X
+  
+  [33X[0;0YReturn  the map from the target of a to the pushout of the inflation a along
+  b.[133X
+  
+  [1X9.4-4 ProjectionInFirstFactorOfExactFiberProduct[101X
+  
+  [33X[1;0Y[29X[2XProjectionInFirstFactorOfExactFiberProduct[102X( [3Xa[103X, [3Xb[103X ) [32X operation[133X
+  
+  [33X[0;0YReturn the map from the pullback of the deflation a along b to the source of
+  a.[133X
+  
+  [1X9.4-5 InjectionOfSecondCofactorOfExactPushout[101X
+  
+  [33X[1;0Y[29X[2XInjectionOfSecondCofactorOfExactPushout[102X( [3Xa[103X, [3Xb[103X ) [32X operation[133X
+  
+  [33X[0;0YReturn the induced inflation from the target of b to the pushout.[133X
+  
+  [1X9.4-6 ProjectionInSecondFactorOfExactFiberProduct[101X
+  
+  [33X[1;0Y[29X[2XProjectionInSecondFactorOfExactFiberProduct[102X( [3Xa[103X, [3Xb[103X ) [32X operation[133X
+  
+  [33X[0;0YReturn the induced deflation from the pullback to the source of b.[133X
+  
+  [1X9.4-7 UniversalMorphismFromExactPushout[101X
+  
+  [33X[1;0Y[29X[2XUniversalMorphismFromExactPushout[102X( [3Xa[103X, [3Xb[103X, [3Xc[103X, [3Xd[103X ) [32X operation[133X
+  
+  [33X[0;0YFor  an  inflation  a and [23Xac=bd[123X, return the unique map from the pushout of a
+  and b restricting to c and d.[133X
+  
+  [1X9.4-8 UniversalMorphismIntoExactFiberProduct[101X
+  
+  [33X[1;0Y[29X[2XUniversalMorphismIntoExactFiberProduct[102X( [3Xa[103X, [3Xb[103X, [3Xc[103X, [3Xd[103X ) [32X operation[133X
+  
+  [33X[0;0YFor  a  deflation  a and [23Xca=db[123X, return the unique map into the pullback of a
+  and b with components c and d.[133X
+  
+  [33X[0;0YThe  inflation  is  the  first argument of the pushout. The deflation is the
+  first argument of the pullback.[133X
+  
+  
+  [1X9.5 [33X[0;0YRelative projectives and injectives[133X[101X
+  
+  [1X9.5-1 IsExactProjectiveObject[101X
+  
+  [33X[1;0Y[29X[2XIsExactProjectiveObject[102X( [3XX[103X ) [32X property[133X
+  [6XReturns:[106X  [33X[0;10Y[9Xtrue[109X or [9Xfalse[109X[133X
+  
+  [33X[0;0YTest whether maps from X lift along every deflation.[133X
+  
+  [1X9.5-2 IsExactInjectiveObject[101X
+  
+  [33X[1;0Y[29X[2XIsExactInjectiveObject[102X( [3XX[103X ) [32X property[133X
+  [6XReturns:[106X  [33X[0;10Y[9Xtrue[109X or [9Xfalse[109X[133X
+  
+  [33X[0;0YTest whether maps into X extend across every inflation.[133X
+  
+  [1X9.5-3 InflationIntoSomeExactInjectiveObject[101X
+  
+  [33X[1;0Y[29X[2XInflationIntoSomeExactInjectiveObject[102X( [3XX[103X ) [32X attribute[133X
+  
+  [33X[0;0YReturn a chosen inflation [23Xi_X:X\to I_X[123X into a relative injective.[133X
+  
+  [1X9.5-4 DeflationFromSomeExactProjectiveObject[101X
+  
+  [33X[1;0Y[29X[2XDeflationFromSomeExactProjectiveObject[102X( [3XX[103X ) [32X attribute[133X
+  
+  [33X[0;0YReturn a chosen deflation [23Xp_X:P_X\to X[123X from a relative projective.[133X
+  
+  [1X9.5-5 ExactProjectiveLift[101X
+  
+  [33X[1;0Y[29X[2XExactProjectiveLift[102X( [3Xa[103X, [3Xb[103X ) [32X operation[133X
+  
+  [33X[0;0YGiven  a  from a relative projective and a deflation b with the same target,
+  return a lift [23Xl[123X with [23Xlb=a[123X.[133X
+  
+  [1X9.5-6 ExactInjectiveColift[101X
+  
+  [33X[1;0Y[29X[2XExactInjectiveColift[102X( [3Xa[103X, [3Xb[103X ) [32X operation[133X
+  
+  [33X[0;0YGiven  an  inflation  a  and a map b into a relative injective with the same
+  source, return an extension [23Xh[123X with [23Xah=b[123X.[133X
+  
+  [1X9.5-7 IsLiftableAlongDeflationFromSomeExactProjectiveObject[101X
+  
+  [33X[1;0Y[29X[2XIsLiftableAlongDeflationFromSomeExactProjectiveObject[102X( [3Xa[103X ) [32X property[133X
+  [6XReturns:[106X  [33X[0;10Y[9Xtrue[109X or [9Xfalse[109X[133X
+  
+  [33X[0;0YFor [23Xa:X\to Y[123X, decide whether [23Xl p_Y=a[123X has a solution. In a Frobenius category
+  this tests stable vanishing.[133X
+  
+  [1X9.5-8 IsColiftableAlongInflationIntoSomeExactInjectiveObject[101X
+  
+  [33X[1;0Y[29X[2XIsColiftableAlongInflationIntoSomeExactInjectiveObject[102X( [3Xa[103X ) [32X property[133X
+  [6XReturns:[106X  [33X[0;10Y[9Xtrue[109X or [9Xfalse[109X[133X
+  
+  [33X[0;0YFor [23Xa:X\to Y[123X, decide whether [23Xi_X h=a[123X has a solution. In a Frobenius category
+  this tests stable vanishing.[133X
+  
+  [1X9.5-9 ColiftAlongInflationIntoSomeExactInjectiveObject[101X
+  
+  [33X[1;0Y[29X[2XColiftAlongInflationIntoSomeExactInjectiveObject[102X( [3Xa[103X ) [32X attribute[133X
+  
+  [33X[0;0YFor [23Xa:X\to Y[123X admitting an extension, return [23Xh:I_X\to Y[123X with [23Xi_X h=a[123X.[133X
+  
+  [1X9.5-10 LiftAlongDeflationFromSomeExactProjectiveObject[101X
+  
+  [33X[1;0Y[29X[2XLiftAlongDeflationFromSomeExactProjectiveObject[102X( [3Xa[103X ) [32X attribute[133X
+  
+  [33X[0;0YFor [23Xa:X\to Y[123X admitting a lift, return [23Xl:X\to P_Y[123X with [23Xl p_Y=a[123X.[133X
+  
+  [33X[0;0YAll tests depend on the chosen conflations.[133X
+  
+  
+  [1X9.6 [33X[0;0YInstalling exact structures[133X[101X
+  
+  [1X9.6-1 AddExactStructureFromAbelianCategory[101X
+  
+  [33X[1;0Y[29X[2XAddExactStructureFromAbelianCategory[102X( [3XC[103X ) [32X operation[133X
+  
+  [33X[0;0YUse all short exact sequences of the abelian category C before finalization.[133X
+  
+  [1X9.6-2 AddSplitExactStructure[101X
+  
+  [33X[1;0Y[29X[2XAddSplitExactStructure[102X( [3XC[103X ) [32X operation[133X
+  
+  [33X[0;0YChoose  split  conflations  and identity approximations before finalization.
+  Requires split tests and kernels and cokernels on split maps.[133X
+  
+  [1X9.6-3 AddFrobeniusStructure[101X
+  
+  [33X[1;0Y[29X[2XAddFrobeniusStructure[102X( [3XC[103X, [3Xi[103X, [3Xp[103X ) [32X operation[133X
+  
+  [33X[0;0YSupply an inflation i(X) into a relative injective and a deflation p(X) from
+  a  relative  projective for each X before finalization. The caller certifies
+  the Frobenius axioms.[133X
+  
+  [33X[0;0YInstall the structure before finalization.[133X
+  
+  
+  [1X9.7 [33X[0;0YStable Hom objects[133X[101X
+  
+  [1X9.7-1 StableHomRelation[101X
+  
+  [33X[1;0Y[29X[2XStableHomRelation[102X( [3XX[103X, [3XY[103X ) [32X operation[133X
+  
+  [33X[0;0YReturn  the  morphism  in the range of the ambient Hom structure whose image
+  represents  maps  factoring  through the distinguished class. Both arguments
+  must belong to the same stable category with an induced Hom structure.[133X
+  
+  [1X9.7-2 StableHomProjection[101X
+  
+  [33X[1;0Y[29X[2XStableHomProjection[102X( [3XX[103X, [3XY[103X ) [32X operation[133X
+  
+  [33X[0;0YReturn the cokernel projection from the ambient Hom object to the stable Hom
+  object. Its kernel is the image of [10XStableHomRelation( X, Y )[110X.[133X
+  
+  [33X[0;0YThe  relation  and projection give the cokernel presentation in the range of
+  the Hom structure.[133X
+  
+  
+  [1X9.8 [33X[0;0YConflations and exact triangles[133X[101X
+  
+  [1X9.8-1 ConnectingMorphismOfConflation[101X
+  
+  [33X[1;0Y[29X[2XConnectingMorphismOfConflation[102X( [3XS[103X, [3Xi[103X, [3Xp[103X ) [32X operation[133X
+  
+  [33X[0;0YLet   [23XS[123X   be   the  stable  category  of  a  Frobenius  exact  category  and
+  [23XX\stackrel{i}{\longrightarrow}Y\stackrel{p}{\longrightarrow}Z[123X  a  conflation
+  in its ambient category. Choose [23Xa:X\to I_X[123X with cokernel [23Xr:I_X\to\Sigma X[123X as
+  in the suspension construction. Extend [23Xa[123X to [23Xu:Y\to I_X[123X with [23Xiu=a[123X. Return [23X[d][123X
+  where  [23Xpd=-ur[123X. For any [23Xs:W\to Z[123X, [23X[s][d]=0[123X exactly when [23Xs[123X lifts through [23Xp[123X. In
+  particular [23X[d]=0[123X exactly when the conflation splits.[133X
+  
+  [33X[0;0YTo  see  the  sign,  let  [23Xk:I_X\to C(i)[123X and [23Xj:Y\to C(i)[123X be the pushout maps.
+  Since  [23Xak=ij[123X,  the  difference  [23Xj-uk[123X  kills  [23Xi[123X  and defines [23Xh:Z\to C(i)[123X with
+  [23Xph=j-uk[123X.  The  standard  triangle  uses  [23Xj[123X and the map [23Xq[123X with [23Xkq=r[123X and [23Xjq=0[123X.
+  Hence  [23Xd=hq[123X  satisfies [23Xpd=(j-uk)q=-ur[123X. The map induced directly on cokernels
+  is [23X-d[123X.[133X
+  
+  [1X9.8-2 ExactTriangleFromConflation[101X
+  
+  [33X[1;0Y[29X[2XExactTriangleFromConflation[102X( [3XS[103X, [3Xi[103X, [3Xp[103X ) [32X operation[133X
+  
+  [33X[0;0YReturn  the  triangle  with  arrows given by the classes of [23Xi,p,d[123X above. The
+  comparison  to  the  standard triangle is [23X(1,1,[h])[123X as above. The inverse is
+  induced by zero on [23XI_X[123X and [23Xp[123X on [23XY[123X. Both witnesses are stored, so no triangle
+  recognition solver is needed.[133X
+  
+  [1X9.8-3 MorphismOfExactTrianglesFromMorphismOfConflations[101X
+  
+  [33X[1;0Y[29X[2XMorphismOfExactTrianglesFromMorphismOfConflations[102X( [3XT[103X, [3Xa[103X, [3Xb[103X, [3Xc[103X, [3XU[103X ) [32X operation[133X
+  
+  [33X[0;0YGiven two triangles obtained from conflations and three ambient maps between
+  their  terms,  check the two ambient squares and return the induced morphism
+  of triangles in the stable category.[133X
+  
+  [1X9.8-4 ConflationFromExactTriangle[101X
+  
+  [33X[1;0Y[29X[2XConflationFromExactTriangle[102X( [3XT[103X ) [32X operation[133X
+  
+  [33X[0;0YFor  an exact triangle [23XT[123X in the stable category with first arrow represented
+  by  [23Xf:X\to  Y[123X,  return  a record with fields [10Xinflation[110X, [10Xdeflation[110X, [10Xtriangle[110X,
+  [10XtoOriginal[110X,  [10XfromOriginal[110X. The conflation has arrows [23X(-a,f)^t:X\to I_X\oplus
+  Y[123X  and  [23X(k,j):I_X\oplus  Y\to C_f[123X. The last two fields identify its triangle
+  with  [23XT[123X in both directions. The middle summand [23XI_X[123X vanishes stably. Requires
+  a comparison with the standard triangle, supplied or computable. Return [9Xfail[109X
+  for a candidate that fails the well-definedness test.[133X
+  
+  [33X[0;0YThese operations take ambient conflations and stable triangles.[133X
+  

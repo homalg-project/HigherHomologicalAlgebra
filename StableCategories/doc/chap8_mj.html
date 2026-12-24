@@ -1,0 +1,567 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+         "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<script type="text/javascript"
+  src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+<title>GAP (StableCategories) - Chapter 8: Computing Ext for the preprojective algebra of type A3</title>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="generator" content="GAPDoc2HTML" />
+<link rel="stylesheet" type="text/css" href="manual.css" />
+<script src="manual.js" type="text/javascript"></script>
+<script type="text/javascript">overwriteStyle();</script>
+</head>
+<body class="chap8"  onload="jscontent()">
+
+
+<div class="chlinktop"><span class="chlink1">Goto Chapter: </span><a href="chap0_mj.html">Top</a>  <a href="chap1_mj.html">1</a>  <a href="chap2_mj.html">2</a>  <a href="chap3_mj.html">3</a>  <a href="chap4_mj.html">4</a>  <a href="chap5_mj.html">5</a>  <a href="chap6_mj.html">6</a>  <a href="chap7_mj.html">7</a>  <a href="chap8_mj.html">8</a>  <a href="chap9_mj.html">9</a>  <a href="chap10_mj.html">10</a>  <a href="chap11_mj.html">11</a>  <a href="chapInd_mj.html">Ind</a>  </div>
+
+<div class="chlinkprevnexttop">&nbsp;<a href="chap0_mj.html">[Top of Book]</a>&nbsp;  <a href="chap0_mj.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap7_mj.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chap9_mj.html">[Next Chapter]</a>&nbsp;  </div>
+
+<p id="mathjaxlink" class="pcenter"><a href="chap8.html">[MathJax off]</a></p>
+<p><a id="X7EFFE27180FA9AF4" name="X7EFFE27180FA9AF4"></a></p>
+<div class="ChapSects"><a href="chap8_mj.html#X7EFFE27180FA9AF4">8 <span class="Heading">Computing Ext for the preprojective algebra of type A3</span></a>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap8_mj.html#X7D11F462867CB57E">8.1 <span class="Heading">From paths to projective modules</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap8_mj.html#X802D099F86C170F8">8.1-1 <span class="Heading">The bound quiver</span></a>
+</span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap8_mj.html#X84CB48DE7B1FCEB7">8.1-2 <span class="Heading">Why the module category is Frobenius</span></a>
+</span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap8_mj.html#X8246245480E7FECF">8.2 <span class="Heading">Computing Ext in the stable module category</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap8_mj.html#X7D3E07D0809EBB78">8.2-1 <span class="Heading">Syzygies of the middle simple</span></a>
+</span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap8_mj.html#X851454F0808CAD1A">8.2-2 <span class="Heading">Reading the three Ext matrices</span></a>
+</span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap8_mj.html#X799A594182E59E4E">8.3 <span class="Heading">Verification in the homotopy category</span></a>
+</span>
+</div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap8_mj.html#X7AB064E67E8B7BD5">8.4 <span class="Heading">A nonzero map representing the zero extension</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap8_mj.html#X7D7919EF856C7370">8.4-1 <span class="Heading">Factoring through a projective</span></a>
+</span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap8_mj.html#X87FF0BFF85B665B1">8.4-2 <span class="Heading">Seeing the same factorization as a homotopy</span></a>
+</span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap8_mj.html#X83424D4585784EC8">8.5 <span class="Heading">Yoneda products in the stable category</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap8_mj.html#X79CBFC257C80B987">8.5-1 <span class="Heading">Splicing two extensions</span></a>
+</span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap8_mj.html#X81B40BD879E41D27">8.5-2 <span class="Heading">Fixing the generators and computing the products</span></a>
+</span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap8_mj.html#X7A425CDC7DA22FC6">8.6 <span class="Heading">Verifying the products in the homotopy category</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap8_mj.html#X83F740A979773C31">8.6-1 <span class="Heading">From syzygies to cochain maps</span></a>
+</span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap8_mj.html#X7EAD1E0A7D3583AF">8.6-2 <span class="Heading">Lifting the first factor</span></a>
+</span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap8_mj.html#X7CE5D16B79397290">8.6-3 <span class="Heading">Comparing the individual classes</span></a>
+</span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap8_mj.html#X84B983FA7BB554E1">8.6-4 <span class="Heading">Why degree three needs new generators</span></a>
+</span>
+</div></div>
+</div>
+
+<h3>8 <span class="Heading">Computing Ext for the preprojective algebra of type A3</span></h3>
+
+<p><a id="X7D11F462867CB57E" name="X7D11F462867CB57E"></a></p>
+
+<h4>8.1 <span class="Heading">From paths to projective modules</span></h4>
+
+<p>Which simple modules admit nonsplit extensions by one another? What do the relations of a quiver tell us about extensions of degree two? We compute the first three Ext groups for every ordered pair of simples in two ways. We follow a nonzero map through both computations to see why it represents zero. Finally we compute all six products of degree-one generators and compare their classes in the stable and homotopy categories.</p>
+
+<p><a id="X802D099F86C170F8" name="X802D099F86C170F8"></a></p>
+
+<h5>8.1-1 <span class="Heading">The bound quiver</span></h5>
+
+<p>Over <span class="SimpleMath">\(k=\mathbf Q\)</span> take the doubled quiver of type <span class="SimpleMath">\(A_3\)</span> with the preprojective relations</p>
+
+<p class="center">\[
+ u\ \mathop{\rightleftarrows}\limits^a_b\ v\
+ \mathop{\rightleftarrows}\limits^c_d\ w,
+ \qquad ab=0,\quad ba=cd,\quad dc=0 .
+ \]</p>
+
+<p>Read paths from left to right. In particular <span class="SimpleMath">\(ba\)</span> and <span class="SimpleMath">\(cd\)</span> are the two paths of length two from <span class="SimpleMath">\(v\)</span> back to <span class="SimpleMath">\(v\)</span>. All paths of length three vanish. Besides the three stationary paths and the four arrows, a basis contains <span class="SimpleMath">\(ac\)</span>, <span class="SimpleMath">\(ba=cd\)</span> and <span class="SimpleMath">\(db\)</span>. This gives the dimension check at the start of <code class="file">examples/ExtPreprojectiveA3.g</code>.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "FunctorCategories", false );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "StableCategories", false );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "HomotopyCategories", false );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">k := HomalgFieldOfRationals( );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Q := FinQuiver( "preproj(u,v,w)[a:u-&gt;v,b:v-&gt;u,c:v-&gt;w,d:w-&gt;v]" );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">B := k[PathCategory( Q )];;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">A := AlgebroidFromDataTables( B / [ B.a * B.b, B.d * B.c,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">                                    B.b * B.a - B.c * B.d ] );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Dimension( A );</span>
+10
+</pre></div>
+
+<p><a id="X84CB48DE7B1FCEB7" name="X84CB48DE7B1FCEB7"></a></p>
+
+<h5>8.1-2 <span class="Heading">Why the module category is Frobenius</span></h5>
+
+<p>A finite-dimensional presheaf on the resulting algebroid <span class="SimpleMath">\(A\)</span> is a representation of the opposite quiver satisfying the reversed relations. For example <span class="SimpleMath">\(a:u\to v\)</span> acts from <span class="SimpleMath">\(M(v)\)</span> to <span class="SimpleMath">\(M(u)\)</span>. Write <span class="SimpleMath">\(L_i\)</span> for the simple supported at <span class="SimpleMath">\(i\)</span> and <span class="SimpleMath">\(P_i=A(-,i)\)</span> for its projective cover. Thus <span class="SimpleMath">\(P_i\)</span> has a basis of paths <em>ending</em> at <span class="SimpleMath">\(i\)</span>. Grouping these paths by length gives the radical layers, from top to socle.</p>
+
+<p class="center">\[
+ \begin{array}{c|ccc}
+  &amp; P_u &amp; P_v &amp; P_w\\ \hline
+ \mathrm{top} &amp; L_u &amp; L_v &amp; L_w\\
+ \mathrm{rad}/\mathrm{rad}^2 &amp; L_v &amp; L_u\oplus L_w &amp; L_v\\
+ \mathrm{soc} &amp; L_w &amp; L_v &amp; L_u
+ \end{array}
+ \]</p>
+
+<p>For instance, <span class="SimpleMath">\(P_u\)</span> has socle generated by <span class="SimpleMath">\(db\)</span>. The inclusion <span class="SimpleMath">\(L_w\to I_w\)</span> into its injective envelope extends to a map <span class="SimpleMath">\(P_u\to I_w\)</span>. This is a monomorphism since every nonzero submodule of <span class="SimpleMath">\(P_u\)</span> meets the socle. The dimension of <span class="SimpleMath">\(I_w\)</span> counts paths starting at <span class="SimpleMath">\(w\)</span>, so both modules have dimension three. Similarly <span class="SimpleMath">\(P_v\cong I_v\)</span> and <span class="SimpleMath">\(P_w\cong I_u\)</span>. Thus projectives and injectives coincide.</p>
+
+<p>We use the usual short exact sequences. The lists of simples and projectives are ordered by <span class="SimpleMath">\(u,v,w\)</span>. In the last command, row <span class="SimpleMath">\(i\)</span> records the multiplicities of the simples in the socle of <span class="SimpleMath">\(P_i\)</span>.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">C := PreSheaves( A : check_admissibility := true, FinalizeCategory := false );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">AddExactStructureFromAbelianCategory( C );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">AddFrobeniusStructure( C, MonomorphismIntoInjectiveEnvelopeObject,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">                      EpimorphismFromProjectiveCoverObject );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Finalize( C );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">L := SimpleObjects( C );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">proj := IndecomposableProjectiveObjects( C );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">dv := M -&gt; List( [ 1 .. 3 ],</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    i -&gt; RankOfObject( ValuesOfPreSheaf( M )[1][i] ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( L, dv );</span>
+[ [ 1, 0, 0 ], [ 0, 1, 0 ], [ 0, 0, 1 ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( proj, IsInjective );</span>
+[ true, true, true ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">dim := { M, N } -&gt; Length( BasisOfExternalHom( M, N ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( proj, P -&gt; List( L, M -&gt; dim( M, P ) ) );</span>
+[ [ 0, 0, 1 ], [ 0, 1, 0 ], [ 1, 0, 0 ] ]
+</pre></div>
+
+<p><a id="X8246245480E7FECF" name="X8246245480E7FECF"></a></p>
+
+<h4>8.2 <span class="Heading">Computing Ext in the stable module category</span></h4>
+
+<p><a id="X7D3E07D0809EBB78" name="X7D3E07D0809EBB78"></a></p>
+
+<h5>8.2-1 <span class="Heading">Syzygies of the middle simple</span></h5>
+
+<p>Let <span class="SimpleMath">\(\Omega M\)</span> be the kernel of a projective cover of <span class="SimpleMath">\(M\)</span>. In the stable category this is the inverse suspension. For <span class="SimpleMath">\(L_v\)</span> the first steps of a minimal projective resolution are</p>
+
+<p class="center">\[
+ \cdots\longrightarrow P_v
+ \stackrel{ba}{\longrightarrow}P_v
+ \stackrel{(b,-c)}{\longrightarrow}P_u\oplus P_w
+ \stackrel{[a,d]}{\longrightarrow}P_v
+ \longrightarrow L_v\longrightarrow 0 .
+ \]</p>
+
+<p>Here each path acts by postcomposition. The image of <span class="SimpleMath">\([a,d]\)</span> is <span class="SimpleMath">\(\mathrm{rad}\,P_v\)</span>. The next map sends the generator at <span class="SimpleMath">\(v\)</span> to <span class="SimpleMath">\((b,-c)\)</span>, and the composite is <span class="SimpleMath">\(ba-cd=0\)</span>. Its kernel is the socle of <span class="SimpleMath">\(P_v\)</span>, generated by <span class="SimpleMath">\(ba\)</span>. Thus its image has dimension three, exactly the dimension of the kernel of <span class="SimpleMath">\([a,d]\)</span>. We obtain</p>
+
+<p class="center">\[\Omega L_v=\mathrm{rad}\,P_v,\qquad
+ \Omega^2 L_v\cong P_v/\mathrm{soc}\,P_v,\qquad
+ \Omega^3 L_v\cong L_v.\]</p>
+
+<p>The first two syzygies have the same dimension vector but different tops. We also check the third syzygies at the two ends of the quiver.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">S := StableCategoryOfFrobeniusCategory( C );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">U := List( L, M -&gt; M / S );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">sh := ShiftOfObjectByInteger;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">omega := { i, n } -&gt; UnderlyingCell( sh( U[i], -n ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( [ 0 .. 3 ], n -&gt; dv( omega( 2, n ) ) );</span>
+[ [ 0, 1, 0 ], [ 1, 1, 1 ], [ 1, 1, 1 ], [ 0, 1, 0 ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( [ 1 .. 3 ], i -&gt; IsEqualForObjects( omega( i, 3 ), L[4-i] ) );</span>
+[ true, true, true ]
+</pre></div>
+
+<p><a id="X851454F0808CAD1A" name="X851454F0808CAD1A"></a></p>
+
+<h5>8.2-2 <span class="Heading">Reading the three Ext matrices</span></h5>
+
+<p>For <span class="SimpleMath">\(n&gt;0\)</span> define <span class="SimpleMath">\(E_n(i,j)=\dim_k\mathrm{Ext}^n_A(L_i,L_j)\)</span>. The row is the first argument. Applying <span class="SimpleMath">\(\mathrm{Hom}_A(-,L_j)\)</span> to the projective cover sequence for <span class="SimpleMath">\(L_i\)</span> identifies <span class="SimpleMath">\(\mathrm{Ext}^1_A(L_i,L_j)\)</span> with maps <span class="SimpleMath">\(\Omega L_i\to L_j\)</span> modulo those extending across <span class="SimpleMath">\(P_i\)</span>. Any map that extends factors through <span class="SimpleMath">\(P_i\)</span>. Conversely, if it factors through a projective <span class="SimpleMath">\(Q\)</span>, the map to <span class="SimpleMath">\(Q\)</span> extends across <span class="SimpleMath">\(P_i\)</span> because <span class="SimpleMath">\(Q\)</span> is injective. Dimension shifting therefore gives</p>
+
+<p class="center">\[\mathrm{Ext}^n_A(L_i,L_j)\cong
+ \underline{\mathrm{Hom}}_A(\Omega^n L_i,L_j).\]</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">stableExt := n -&gt; List( U, M -&gt; List( U, N -&gt; dim( sh( M, -n ), N ) ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">E1 := stableExt( 1 );</span>
+[ [ 0, 1, 0 ], [ 1, 0, 1 ], [ 0, 1, 0 ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">E2 := stableExt( 2 );</span>
+[ [ 1, 0, 0 ], [ 0, 1, 0 ], [ 0, 0, 1 ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">E3 := stableExt( 3 );</span>
+[ [ 0, 0, 1 ], [ 0, 1, 0 ], [ 1, 0, 0 ] ]
+</pre></div>
+
+<p>The first matrix counts arrows <span class="SimpleMath">\(j\to i\)</span> in the original quiver. For example, the two nonzero entries in the middle row come from the top <span class="SimpleMath">\(L_u\oplus L_w\)</span> of <span class="SimpleMath">\(\mathrm{rad}\,P_v\)</span>. To realize the entry in column <span class="SimpleMath">\(u\)</span>, quotient <span class="SimpleMath">\(P_v\)</span> by the submodule generated by <span class="SimpleMath">\(d\)</span>. The resulting module has top <span class="SimpleMath">\(L_v\)</span> and socle <span class="SimpleMath">\(L_u\)</span>, giving a nonsplit extension of <span class="SimpleMath">\(L_v\)</span> by <span class="SimpleMath">\(L_u\)</span>.</p>
+
+<p>The second matrix counts minimal relations from <span class="SimpleMath">\(j\)</span> to <span class="SimpleMath">\(i\)</span>. At <span class="SimpleMath">\(v\)</span> the two return paths contribute just one relation, <span class="SimpleMath">\(ba-cd\)</span>, so <span class="SimpleMath">\(\dim_k\mathrm{Ext}^2_A(L_v,L_v)=1\)</span>. At the ends the relations are <span class="SimpleMath">\(ab\)</span> and <span class="SimpleMath">\(dc\)</span>. The third matrix interchanges <span class="SimpleMath">\(u\)</span> and <span class="SimpleMath">\(w\)</span>, as predicted by the third syzygies. In particular, applying <span class="SimpleMath">\(\Omega^3\)</span> twice returns each simple to itself.</p>
+
+<p><a id="X799A594182E59E4E" name="X799A594182E59E4E"></a></p>
+
+<h4>8.3 <span class="Heading">Verification in the homotopy category</span></h4>
+
+<p>Regard each simple as a stalk complex in degree zero. Let <span class="SimpleMath">\(R_i^\bullet\to L_i\)</span> be a projective resolution in nonpositive cochain degrees, and write <span class="SimpleMath">\(K\)</span> for the homotopy category of complexes of presheaves. Then</p>
+
+<p class="center">\[\mathrm{Ext}^n_A(L_i,L_j)\cong
+ \mathrm{Hom}_{K}(R_i^\bullet,L_j[n]).\]</p>
+
+<p>Indeed, a cochain map to <span class="SimpleMath">\(L_j[n]\)</span> has just one possibly nonzero component <span class="SimpleMath">\(f:R_i^{-n}\to L_j\)</span>. It satisfies <span class="SimpleMath">\(d^{-n-1}f=0\)</span>. A null-homotopic map has the form <span class="SimpleMath">\(f=d^{-n}h\)</span>. These are exactly the cocycles and coboundaries computing Ext.</p>
+
+<p>These resolutions are infinite. With <code class="code">false</code>, GAP computes terms on demand. Mapping <span class="SimpleMath">\(R_v^{-n}\)</span> to the simples gives the multiplicities of <span class="SimpleMath">\(P_u,P_v,P_w\)</span> in that term. We also check exactness in degrees <span class="SimpleMath">\(-1,-2,-3\)</span>.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">K := HomotopyCategoryByCochains( C );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">stalk := M -&gt; CreateComplex( K, M, 0 );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">T := List( L, stalk );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">R := List( T, M -&gt; ProjectiveResolution( M, false ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Rv := UnderlyingCell( R[2] );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( [ 0 .. 3 ], n -&gt; List( L, M -&gt; dim( Rv[-n], M ) ) );</span>
+[ [ 0, 1, 0 ], [ 1, 0, 1 ], [ 0, 1, 0 ], [ 0, 1, 0 ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( [ 1 .. 3 ], n -&gt; IsZeroForObjects( CohomologyAt( Rv, -n ) ) );</span>
+[ true, true, true ]
+</pre></div>
+
+<p>Now compute Hom in <span class="SimpleMath">\(K\)</span> for all three resolutions and compare the 27 dimensions with the stable calculation.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">homotopyExt := n -&gt; List( R, P -&gt; List( T, M -&gt;</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    RankOfObject( HomomorphismStructureOnObjects( P, sh( M, n ) ) ) ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[ homotopyExt( 1 ) = E1, homotopyExt( 2 ) = E2, homotopyExt( 3 ) = E3 ];</span>
+[ true, true, true ]
+</pre></div>
+
+<p><a id="X7AB064E67E8B7BD5" name="X7AB064E67E8B7BD5"></a></p>
+
+<h4>8.4 <span class="Heading">A nonzero map representing the zero extension</span></h4>
+
+<p><a id="X7D7919EF856C7370" name="X7D7919EF856C7370"></a></p>
+
+<h5>8.4-1 <span class="Heading">Factoring through a projective</span></h5>
+
+<p>Why is ordinary Hom insufficient? Keep <span class="SimpleMath">\(L_v\)</span> as the first argument and compare two targets, <span class="SimpleMath">\(L_v\)</span> and <span class="SimpleMath">\(N=\Omega L_v\)</span>. Write <span class="SimpleMath">\(W=\Omega^2 L_v\)</span> and factor the resolution differential through its image as <span class="SimpleMath">\(d^{-2}=qj\)</span>.</p>
+
+<p class="center">\[
+ R_v^{-2}\ \stackrel{q}{\longrightarrow}\ W\
+ \stackrel{j}{\longrightarrow}\ R_v^{-1},
+ \qquad
+ W\cong P_v/\mathrm{soc}\,P_v,\quad N=\mathrm{rad}\,P_v .
+ \]</p>
+
+<p>Let <span class="SimpleMath">\(x:W\to L_v\)</span> be a nonzero map onto the top. It represents a generator of <span class="SimpleMath">\(\mathrm{Ext}^2_A(L_v,L_v)\)</span>. The corresponding two-extension is obtained by pushing out the leftmost inclusion in</p>
+
+<p class="center">\[0\longrightarrow W\stackrel{j}{\longrightarrow}R_v^{-1}
+ \longrightarrow R_v^0\longrightarrow L_v\longrightarrow 0\]</p>
+
+<p>along <span class="SimpleMath">\(x\)</span>. For the second target, we construct <span class="SimpleMath">\(y=st:W\to P_u\to N\)</span> with image <span class="SimpleMath">\(\mathrm{soc}\,N=L_v\)</span>. Indeed, the path <span class="SimpleMath">\(ba\)</span> generating this socle passes through <span class="SimpleMath">\(u\)</span>.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">N := ImageObject( Rv^(-1) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">d := Rv^(-2);;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">q := CoastrictionToImage( d );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">j := ImageEmbedding( d );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">W := Target( q );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsCongruentForMorphisms( PreCompose( q, j ), d );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">x := BasisOfExternalHom( W, L[2] )[1];;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">s := BasisOfExternalHom( W, proj[1] )[1];;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">t := BasisOfExternalHom( proj[1], N )[1];;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">y := PreCompose( s, t );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[ dim( W, N ), dim( W / S, N / S ) ];</span>
+[ 1, 0 ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( [ x, y ], f -&gt; [ IsZeroForMorphisms( f ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">                        IsZeroForMorphisms( f / S ) ] );</span>
+[ [ false, false ], [ false, true ] ]
+</pre></div>
+
+<p>Every map <span class="SimpleMath">\(W\to N\)</span> is a scalar multiple of <span class="SimpleMath">\(y\)</span>. Consequently <span class="SimpleMath">\(\mathrm{Ext}^2_A(L_v,N)=0\)</span>, even though <span class="SimpleMath">\(\dim_k\mathrm{Hom}_A(W,N)=1\)</span>.</p>
+
+<p><a id="X87FF0BFF85B665B1" name="X87FF0BFF85B665B1"></a></p>
+
+<h5>8.4-2 <span class="Heading">Seeing the same factorization as a homotopy</span></h5>
+
+<p>For <span class="SimpleMath">\(f:W\to M\)</span>, the corresponding cochain map to <span class="SimpleMath">\(M[2]\)</span> has component <span class="SimpleMath">\(qf\)</span> in degree <span class="SimpleMath">\(-2\)</span>. We use the part of <span class="SimpleMath">\(R_v^\bullet\)</span> in degrees <span class="SimpleMath">\(-3\)</span> through <span class="SimpleMath">\(0\)</span> to display the maps explicitly. This retains both <span class="SimpleMath">\(d^{-3}\)</span> for the cochain condition and <span class="SimpleMath">\(d^{-2}\)</span> for homotopies. The dimension comparisons above used the full resolutions.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">D := AmbientCategory( K );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">P := CreateComplex( D, List( [ -3 .. -1 ], i -&gt; Rv^i ), -3 );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">representative := f -&gt; CreateComplexMorphism( D, P,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    [ PreCompose( q, f ) ], -2,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    UnderlyingCell( sh( stalk( Target( f ) ), 2 ) ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">fx := representative( x );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">fy := representative( y );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( [ fx, fy ], IsWellDefined );</span>
+[ true, true ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( [ fx, fy ], f -&gt; [ IsZeroForMorphisms( f ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">                          IsZeroForMorphisms( f / K ) ] );</span>
+[ [ false, false ], [ false, true ] ]
+</pre></div>
+
+<p>To construct a homotopy for <span class="SimpleMath">\(qy\)</span>, extend <span class="SimpleMath">\(s\)</span> across <span class="SimpleMath">\(j\)</span> using the injectivity of <span class="SimpleMath">\(P_u\)</span>. In the diagram <span class="SimpleMath">\(j\widetilde{s}=s\)</span>.</p>
+
+<p class="center">\[
+ \begin{array}{ccccc}
+ R_v^{-2} &amp; \stackrel{q}{\longrightarrow} &amp; W &amp;
+ \stackrel{j}{\longrightarrow} &amp; R_v^{-1}\\
+ &amp;&amp; \big\downarrow{\scriptstyle s} &amp;&amp; \big\downarrow{\scriptstyle \widetilde{s}}\\
+ &amp;&amp; P_u &amp; \stackrel{1}{\longrightarrow} &amp; P_u\\
+ &amp;&amp; \big\downarrow{\scriptstyle t} &amp;&amp; \big\downarrow{\scriptstyle t}\\
+ &amp;&amp; N &amp; \stackrel{1}{\longrightarrow} &amp; N
+ \end{array}
+ \]</p>
+
+<p>Set <span class="SimpleMath">\(h=\widetilde{s}t\)</span>. The only homotopy equation to check is</p>
+
+<p class="center">\[d^{-2}h=qj\widetilde{s}t=qst=qy.\]</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">h := PreCompose( Colift( j, s ), t );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsCongruentForMorphisms( PreCompose( d, h ), fy[-2] );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">V := sh( stalk( N ), 2 );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[ dim( P, UnderlyingCell( V ) ), dim( R[2], V ) ];</span>
+[ 1, 0 ]
+</pre></div>
+
+<p>The last pair gives the dimension of the space of cochain maps before quotienting and the dimension in <span class="SimpleMath">\(K\)</span> after quotienting. The same factorization through <span class="SimpleMath">\(P_u\)</span> explains both vanishing results.</p>
+
+<p><a id="X83424D4585784EC8" name="X83424D4585784EC8"></a></p>
+
+<h4>8.5 <span class="Heading">Yoneda products in the stable category</span></h4>
+
+<p>The entry <span class="SimpleMath">\(E_2(v,v)=1\)</span> leaves a question open. We can go from <span class="SimpleMath">\(L_v\)</span> to <span class="SimpleMath">\(L_u\)</span> and back using two classes of degree one, or we can go through <span class="SimpleMath">\(L_w\)</span>. Does either product vanish? If both survive, what scalar relates them?</p>
+
+<p><a id="X79CBFC257C80B987" name="X79CBFC257C80B987"></a></p>
+
+<h5>8.5-1 <span class="Heading">Splicing two extensions</span></h5>
+
+<p>Write <span class="SimpleMath">\(\alpha_{ij}\in\mathrm{Ext}^1_A(L_i,L_j)\)</span> and <span class="SimpleMath">\(\alpha_{j\ell}\in\mathrm{Ext}^1_A(L_j,L_\ell)\)</span>. We write their Yoneda product in path order, first <span class="SimpleMath">\(\alpha_{ij}\)</span>, then <span class="SimpleMath">\(\alpha_{j\ell}\)</span>. Given representatives</p>
+
+<p class="center">\[0\longrightarrow L_j\longrightarrow B\longrightarrow L_i\longrightarrow 0,
+ \qquad 0\longrightarrow L_\ell\longrightarrow B'\longrightarrow L_j
+ \longrightarrow 0,\]</p>
+
+<p>splice them at <span class="SimpleMath">\(L_j\)</span> to obtain</p>
+
+<p class="center">\[0\longrightarrow L_\ell\longrightarrow B'\longrightarrow B
+ \longrightarrow L_i\longrightarrow 0.\]</p>
+
+<p>The middle map is the composite <span class="SimpleMath">\(B'\to L_j\to B\)</span>.</p>
+
+<p>Suppose <span class="SimpleMath">\(f:\Omega L_i\to L_j\)</span> and <span class="SimpleMath">\(g:\Omega L_j\to L_\ell\)</span> represent the two classes. Lift <span class="SimpleMath">\(f\)</span> to the projective covers and restrict the lift to the kernels.</p>
+
+<p class="center">\[
+ \begin{array}{ccccc}
+ \Omega^2 L_i &amp; \longrightarrow &amp; P(\Omega L_i) &amp; \longrightarrow &amp; \Omega L_i\\
+ {\scriptstyle \Omega f}\big\downarrow\phantom{{\scriptstyle \Omega f}} &amp;&amp;
+ \big\downarrow{\scriptstyle \widetilde f} &amp;&amp; \big\downarrow{\scriptstyle f}\\
+ \Omega L_j &amp; \longrightarrow &amp; P_j &amp; \stackrel{p_j}{\longrightarrow} &amp; L_j
+ \end{array}
+ \]</p>
+
+<p>Pulling the second extension back along <span class="SimpleMath">\(f\)</span> gives an extension of <span class="SimpleMath">\(\Omega L_i\)</span> by <span class="SimpleMath">\(L_\ell\)</span>. Under dimension shifting this is the splice above. The diagram shows that its representative is</p>
+
+<p class="center">\[\Omega^2 L_i\stackrel{\Omega f}{\longrightarrow}\Omega L_j
+ \stackrel{g}{\longrightarrow}L_\ell.\]</p>
+
+<p>Thus <span class="SimpleMath">\(\alpha_{ij}\alpha_{j\ell}=[(\Omega f)g]\)</span>. Changing the lift changes this composite by a map through <span class="SimpleMath">\(P(\Omega L_i)\)</span>.</p>
+
+<p><a id="X81B40BD879E41D27" name="X81B40BD879E41D27"></a></p>
+
+<h5>8.5-2 <span class="Heading">Fixing the generators and computing the products</span></h5>
+
+<p>A choice of basis in each one-dimensional Ext space can change the scalar in a product. We fix the generators using the arrows. For <span class="SimpleMath">\(a:j\to i\)</span> the Yoneda embedding gives <span class="SimpleMath">\(P_j\to P_i\)</span> with image in <span class="SimpleMath">\(\mathrm{rad}\,P_i=\Omega L_i\)</span>. Call the induced map <span class="SimpleMath">\(z:P_j\to\Omega L_i\)</span>. Choose <span class="SimpleMath">\(f:\Omega L_i\to L_j\)</span> with <span class="SimpleMath">\(zf=p_j\)</span>. This selects the summand <span class="SimpleMath">\(L_j\)</span> of the top of <span class="SimpleMath">\(\Omega L_i\)</span>. For instance <code class="code">vu</code> represents <span class="SimpleMath">\(\alpha_{vu}\)</span> and uses the arrow <span class="SimpleMath">\(a:u\to v\)</span> because our modules are presheaves.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">p := List( L, EpimorphismFromProjectiveCoverObject );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">yo := YonedaEmbeddingOfSourceCategory( C );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">intoRadical := { i, a } -&gt; KernelLift( p[i], yo( a ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">edge := { i, j, a } -&gt; rec( src := i, dst := j,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    alpha := Colift( intoRadical( i, a ), p[j] ) / S );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">uv := edge( 1, 2, A.b );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">vu := edge( 2, 1, A.a );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">vw := edge( 2, 3, A.d );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">wv := edge( 3, 2, A.c );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">edges := [ uv, vu, vw, wv ];;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( edges, f -&gt; IsZeroForMorphisms( f.alpha ) );</span>
+[ false, false, false, false ]
+</pre></div>
+
+<p>The six composable pairs occur in the order <span class="SimpleMath">\(uvu,uvw,vuv,vwv,wvu,wvw\)</span>. Here <span class="SimpleMath">\(uvw\)</span> denotes the product <span class="SimpleMath">\(\alpha_{uv}\alpha_{vw}\)</span>.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">pairs := [ [ uv, vu ], [ uv, vw ], [ vu, uv ],</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">           [ vw, wv ], [ wv, vu ], [ wv, vw ] ];;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">stableProduct := { f, g } -&gt;</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    PreCompose( InverseShiftOfMorphism( f.alpha ), g.alpha );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">products := List( pairs, pair -&gt; stableProduct( pair[1], pair[2] ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( products, IsZeroForMorphisms );</span>
+[ false, true, false, false, true, false ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">eq := IsCongruentForMorphisms;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">eq( products[3], -products[4] );</span>
+true
+</pre></div>
+
+<p>The paths <span class="SimpleMath">\(uvw\)</span> and <span class="SimpleMath">\(wvu\)</span> give zero, as their degree-two Ext spaces vanish. All four returns survive. In particular,</p>
+
+<p class="center">\[\alpha_{vu}\alpha_{uv}=-\alpha_{vw}\alpha_{wv}\ne 0.\]</p>
+
+<p>The sign can be read from the resolution of <span class="SimpleMath">\(L_v\)</span>. The two projections from <span class="SimpleMath">\(P_u\oplus P_w\)</span> lift the generators for the first step. Applied after the differential <span class="SimpleMath">\((b,-c)\)</span>, they give <span class="SimpleMath">\(b\)</span> and <span class="SimpleMath">\(-c\)</span>. Our normalization sends <span class="SimpleMath">\(b\)</span> and <span class="SimpleMath">\(c\)</span> to the same top map <span class="SimpleMath">\(p_v\)</span>. Thus the two products pick out the coefficients <span class="SimpleMath">\(1\)</span> and <span class="SimpleMath">\(-1\)</span> of the relation <span class="SimpleMath">\(ba-cd\)</span>.</p>
+
+<p><a id="X7A425CDC7DA22FC6" name="X7A425CDC7DA22FC6"></a></p>
+
+<h4>8.6 <span class="Heading">Verifying the products in the homotopy category</span></h4>
+
+<p><a id="X83F740A979773C31" name="X83F740A979773C31"></a></p>
+
+<h5>8.6-1 <span class="Heading">From syzygies to cochain maps</span></h5>
+
+<p>Continue with the projective resolutions <code class="code">R</code> and the category <code class="code">D</code> of cochain complexes above. Write <span class="SimpleMath">\(q_{i,1}:R_i^{-1}\to \Omega L_i\)</span> and <span class="SimpleMath">\(q_{i,2}:R_i^{-2}\to\Omega^2 L_i\)</span> for the differentials with targets restricted to the successive kernels. We check that the first map is the projective cover used for the second stable syzygy. This lets us use the same representatives in both categories.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ids := [ 1 .. 3 ];;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">res := List( R, UnderlyingCell );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">q1 := List( ids, i -&gt; KernelLift( p[i], res[i]^(-1) ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( ids, i -&gt; eq( q1[i],</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    EpimorphismFromProjectiveCoverObject( omega( i, 1 ) ) ) );</span>
+[ true, true, true ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">q2 := List( ids, i -&gt; KernelLift( q1[i], res[i]^(-2) ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( ids, i -&gt; IsEqualForObjects( Target( q2[i] ), omega( i, 2 ) ) );</span>
+[ true, true, true ]
+</pre></div>
+
+<p>A map <span class="SimpleMath">\(f:\Omega L_i\to L_j\)</span> gives a cochain map <span class="SimpleMath">\(F:R_i^\bullet\to L_j[1]\)</span> with component <span class="SimpleMath">\(q_{i,1}f\)</span> in degree <span class="SimpleMath">\(-1\)</span>. Similarly <span class="SimpleMath">\(g\)</span> gives <span class="SimpleMath">\(G:R_j^\bullet\to L_\ell[1]\)</span>. To compute in degree two we keep degrees <span class="SimpleMath">\(-3\)</span> through <span class="SimpleMath">\(0\)</span> of the source and <span class="SimpleMath">\(-2\)</span> through <span class="SimpleMath">\(0\)</span> of the intermediate resolution. After shifting the latter by one, both start in degree <span class="SimpleMath">\(-3\)</span>. This retains the cochain condition in degree <span class="SimpleMath">\(-3\)</span> and every component that can enter a homotopy to <span class="SimpleMath">\(L_\ell[2]\)</span>.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">clip := { i, n } -&gt; CreateComplex( D,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    List( [ -n .. -1 ], r -&gt; res[i]^r ), -n );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">long := List( ids, i -&gt; clip( i, 3 ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">short := List( ids, i -&gt; clip( i, 2 ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">eps := List( ids, i -&gt; CreateComplexMorphism( D, short[i], [ p[i] ], 0,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    UnderlyingCell( T[i] ) ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">cocycle := { B, n, z } -&gt; CreateComplexMorphism( D, B, [ z ], -n,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    UnderlyingCell( sh( stalk( Target( z ) ), n ) ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">degreeOne := { B, f } -&gt; cocycle( B, 1,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    PreCompose( q1[f.src], UnderlyingCell( f.alpha ) ) );;</span>
+</pre></div>
+
+<p><a id="X7EAD1E0A7D3583AF" name="X7EAD1E0A7D3583AF"></a></p>
+
+<h5>8.6-2 <span class="Heading">Lifting the first factor</span></h5>
+
+<p>The target of <span class="SimpleMath">\(F\)</span> is a stalk complex. To compose with <span class="SimpleMath">\(G[1]\)</span> we lift <span class="SimpleMath">\(F\)</span> along the shifted augmentation <span class="SimpleMath">\(\varepsilon_j[1]\)</span>.</p>
+
+<p class="center">\[
+ \begin{array}{ccccc}
+ R_i^\bullet &amp; \stackrel{\widetilde F}{\longrightarrow}
+ &amp; R_j^\bullet[1] &amp; \stackrel{G[1]}{\longrightarrow} &amp; L_\ell[2]\\
+ &amp; \searrow{\scriptstyle F} &amp; \big\downarrow{\scriptstyle\varepsilon_j[1]} &amp;&amp;\\
+ &amp;&amp; L_j[1] &amp;&amp;
+ \end{array}
+ \]</p>
+
+<p>Use <code class="code">Lift</code> in <code class="code">D</code> and check the four lifting equations as equalities of cochain maps.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">sm := ShiftOfMorphismByInteger;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">aug := List( eps, e -&gt; UnderlyingCell( sm( e / K, 1 ) ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">liftEdge := f -&gt; Lift( degreeOne( long[f.src], f ), aug[f.dst] );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( edges, f -&gt; IsWellDefined( liftEdge( f ) ) and</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    eq( PreCompose( liftEdge( f ), aug[f.dst] ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        degreeOne( long[f.src], f ) ) );</span>
+[ true, true, true, true ]
+</pre></div>
+
+<p>Now form <span class="SimpleMath">\([\widetilde F][G[1]]\)</span> in <code class="code">K</code> for all six pairs in the same order as before.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">homotopyProduct := { f, g } -&gt; PreCompose( liftEdge( f ) / K,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    sm( degreeOne( short[g.src], g ) / K, 1 ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">composites := List( pairs,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    pair -&gt; homotopyProduct( pair[1], pair[2] ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( composites, IsZeroForMorphisms );</span>
+[ false, true, false, false, true, false ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">eq( composites[3], -composites[4] );</span>
+true
+</pre></div>
+
+<p><a id="X7CE5D16B79397290" name="X7CE5D16B79397290"></a></p>
+
+<h5>8.6-3 <span class="Heading">Comparing the individual classes</span></h5>
+
+<p>There are two signs to distinguish. The relative sign between the returns through <span class="SimpleMath">\(u\)</span> and <span class="SimpleMath">\(w\)</span> comes from <span class="SimpleMath">\(ba-cd\)</span>. A second sign occurs for every pair when comparing with the unsigned cochain representative of a degree-two class.</p>
+
+<p>Indeed, the differential of <span class="SimpleMath">\(R_j^\bullet[1]\)</span> in degree <span class="SimpleMath">\(-2\)</span> is <span class="SimpleMath">\(-d_j^{-1}\)</span>. The cochain condition gives</p>
+
+<p class="center">\[d_i^{-2}\widetilde F^{-1}=-\widetilde F^{-2}d_j^{-1}.\]</p>
+
+<p>Since <span class="SimpleMath">\(\widetilde F^{-1}\)</span> lifts <span class="SimpleMath">\(f\)</span>, its restriction to the kernels represents <span class="SimpleMath">\(\Omega f\)</span>. Factoring both sides through <span class="SimpleMath">\(\Omega L_j\)</span> and postcomposing with <span class="SimpleMath">\(g\)</span> gives</p>
+
+<p class="center">\[\widetilde F^{-2}q_{j,1}g=-q_{i,2}(\Omega f)g\]</p>
+
+<p>for this choice of lift. A different lift gives the same class in <span class="SimpleMath">\(K\)</span>. Thus the product in <span class="SimpleMath">\(K\)</span> is the negative of the unsigned map obtained by precomposing the stable product with <span class="SimpleMath">\(q_{i,2}\)</span>.</p>
+
+<p>We first check both signs on the nonzero product through <span class="SimpleMath">\(u\)</span> at <span class="SimpleMath">\(v\)</span>. Then we compare all six classes in their respective Hom spaces.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">unsigned := { i, z } -&gt; cocycle( long[i], 2,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    PreCompose( q2[i], UnderlyingCell( z ) ) ) / K;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">images := ListN( pairs, products,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    { pair, z } -&gt; unsigned( pair[1].src, z ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[ eq( composites[3], images[3] ), eq( composites[3], -images[3] ) ];</span>
+[ false, true ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ListN( composites, images, { a, b } -&gt; eq( a, -b ) );</span>
+[ true, true, true, true, true, true ]
+</pre></div>
+
+<p><a id="X84B983FA7BB554E1" name="X84B983FA7BB554E1"></a></p>
+
+<h5>8.6-4 <span class="Heading">Why degree three needs new generators</span></h5>
+
+<p>Let <span class="SimpleMath">\(L=L_u\oplus L_v\oplus L_w\)</span>. Choose the three nonzero return products <span class="SimpleMath">\(uvu\)</span>, <span class="SimpleMath">\(vuv\)</span> and <span class="SimpleMath">\(wvw\)</span> as basis elements <span class="SimpleMath">\(z_u,z_v,z_w\)</span> of <span class="SimpleMath">\(\mathrm{Ext}^2_A(L,L)\)</span>. In this basis both computations give</p>
+
+<p class="center">\[
+ \begin{array}{c|cccccc}
+ \mathrm{path} &amp; uvu &amp; uvw &amp; vuv &amp; vwv &amp; wvu &amp; wvw\\ \hline
+ \mathrm{product} &amp; z_u &amp; 0 &amp; z_v &amp; -z_v &amp; 0 &amp; z_w
+ \end{array}
+ \]</p>
+
+<p>Thus products of degree-one classes span degree two. What about degree three? Each step of degree one switches between the middle vertex and an end vertex. After three steps the endpoints lie in opposite parts, where every entry of <span class="SimpleMath">\(E_3\)</span> is zero. Hence every triple product vanishes. Yet <span class="SimpleMath">\(E_3(v,v)=1\)</span> since <span class="SimpleMath">\(\Omega^3 L_v\cong L_v\)</span>. In particular the Ext algebra needs generators in degree three.</p>
+
+
+<div class="chlinkprevnextbot">&nbsp;<a href="chap0_mj.html">[Top of Book]</a>&nbsp;  <a href="chap0_mj.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap7_mj.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chap9_mj.html">[Next Chapter]</a>&nbsp;  </div>
+
+
+<div class="chlinkbot"><span class="chlink1">Goto Chapter: </span><a href="chap0_mj.html">Top</a>  <a href="chap1_mj.html">1</a>  <a href="chap2_mj.html">2</a>  <a href="chap3_mj.html">3</a>  <a href="chap4_mj.html">4</a>  <a href="chap5_mj.html">5</a>  <a href="chap6_mj.html">6</a>  <a href="chap7_mj.html">7</a>  <a href="chap8_mj.html">8</a>  <a href="chap9_mj.html">9</a>  <a href="chap10_mj.html">10</a>  <a href="chap11_mj.html">11</a>  <a href="chapInd_mj.html">Ind</a>  </div>
+
+<hr />
+<p class="foot">generated by <a href="https://www.math.rwth-aachen.de/~Frank.Luebeck/GAPDoc">GAPDoc2HTML</a></p>
+</body>
+</html>

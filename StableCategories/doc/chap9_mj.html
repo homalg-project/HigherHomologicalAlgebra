@@ -1,0 +1,671 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+         "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<script type="text/javascript"
+  src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+<title>GAP (StableCategories) - Chapter 9: Operation reference</title>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="generator" content="GAPDoc2HTML" />
+<link rel="stylesheet" type="text/css" href="manual.css" />
+<script src="manual.js" type="text/javascript"></script>
+<script type="text/javascript">overwriteStyle();</script>
+</head>
+<body class="chap9"  onload="jscontent()">
+
+
+<div class="chlinktop"><span class="chlink1">Goto Chapter: </span><a href="chap0_mj.html">Top</a>  <a href="chap1_mj.html">1</a>  <a href="chap2_mj.html">2</a>  <a href="chap3_mj.html">3</a>  <a href="chap4_mj.html">4</a>  <a href="chap5_mj.html">5</a>  <a href="chap6_mj.html">6</a>  <a href="chap7_mj.html">7</a>  <a href="chap8_mj.html">8</a>  <a href="chap9_mj.html">9</a>  <a href="chap10_mj.html">10</a>  <a href="chap11_mj.html">11</a>  <a href="chapInd_mj.html">Ind</a>  </div>
+
+<div class="chlinkprevnexttop">&nbsp;<a href="chap0_mj.html">[Top of Book]</a>&nbsp;  <a href="chap0_mj.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap8_mj.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chap10_mj.html">[Next Chapter]</a>&nbsp;  </div>
+
+<p id="mathjaxlink" class="pcenter"><a href="chap9.html">[MathJax off]</a></p>
+<p><a id="X820456C78723FAE9" name="X820456C78723FAE9"></a></p>
+<div class="ChapSects"><a href="chap9_mj.html#X820456C78723FAE9">9 <span class="Heading">Operation reference</span></a>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap9_mj.html#X7936F5EF79FEA994">9.1 <span class="Heading">Quotient constructors</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X7AED4E817E571112">9.1-1 StableCategory</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X826BDD34785C535C">9.1-2 StableCategoryByClassOfLiftingObjects</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X7935316D7C252FFC">9.1-3 StableCategoryByClassOfLiftingObjects</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X78456EE47E46B70A">9.1-4 StableCategoryByClassOfColiftingObjects</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X8776EF5184E18A7D">9.1-5 StableCategoryByClassOfColiftingObjects</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X8461A0DA79E34564">9.1-6 StableCategoryOfFrobeniusCategory</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X817FD5F17B126EBD">9.1-7 StableCategoryOfFrobeniusCategory</a></span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap9_mj.html#X7DEC9D187CE6F82B">9.2 <span class="Heading">Operations for lifting and colifting systems</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X7F5E79427F0B733E">9.2-1 IsLiftingObject</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X7D9ABDF987324823">9.2-2 IsColiftingObject</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X83010A6081D0CF64">9.2-3 LiftingObject</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X8284D2047F61587A">9.2-4 ColiftingObject</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X7F9A22EC8404FAD7">9.2-5 MorphismFromLiftingObject</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X86A2476280248CF1">9.2-6 MorphismFromLiftingObjectWithGivenLiftingObject</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X861B2E0A7F608C18">9.2-7 MorphismToColiftingObject</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X84C9595178285765">9.2-8 MorphismToColiftingObjectWithGivenColiftingObject</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X86039B8F7E01B6F1">9.2-9 SectionOfMorphismFromLiftingObject</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X87781E0A86143070">9.2-10 SectionOfMorphismFromLiftingObjectWithGivenLiftingObject</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X7F2F93B27EC37B0B">9.2-11 RetractionOfMorphismToColiftingObject</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X7F794AF47E32AB25">9.2-12 RetractionOfMorphismToColiftingObjectWithGivenColiftingObject</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X83D7411579DD1A24">9.2-13 LiftingMorphism</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X7A336A3081B06CD6">9.2-14 LiftingMorphismWithGivenLiftingObjects</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X8687F652860FC7A1">9.2-15 ColiftingMorphism</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X7EAFD4A987677C52">9.2-16 ColiftingMorphismWithGivenColiftingObjects</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X7B86DA8785162F39">9.2-17 IsLiftableAlongMorphismFromLiftingObject</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X846C71BE7EEF2A1B">9.2-18 IsColiftableAlongMorphismToColiftingObject</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X7B28DE0986A9AF1C">9.2-19 WitnessForBeingLiftableAlongMorphismFromLiftingObject</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X7834AF28855A853F">9.2-20 WitnessForBeingColiftableAlongMorphismToColiftingObject</a></span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap9_mj.html#X857F5C2A82969E65">9.3 <span class="Heading">Exact structures</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X7B52F7A5834F4772">9.3-1 IsExactCategory</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X7811C3CE8142333A">9.3-2 IsInflation</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X79EB8A527CBFA27F">9.3-3 IsDeflation</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X7E737AA87E04F8EA">9.3-4 IsConflationPair</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X857917A17F7D5DE4">9.3-5 ExactKernelEmbedding</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X7EDF6125848C51F5">9.3-6 ExactCokernelProjection</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X82A7834B7BB4C336">9.3-7 ExactKernelObject</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X7BE431ED81B81D8D">9.3-8 ExactCokernelObject</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X8116CB597B2A3970">9.3-9 LiftAlongInflation</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X83755C2686E92DB4">9.3-10 ColiftAlongDeflation</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X8763D19680624B26">9.3-11 ExactKernelLift</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X7CC1AA4D7D5A4564">9.3-12 ExactCokernelColift</a></span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap9_mj.html#X82BD7F847A8500A2">9.4 <span class="Heading">Pushouts and pullbacks</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X7F4025407EBEFCAF">9.4-1 ExactPushout</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X7CDE63067EE0779D">9.4-2 ExactFiberProduct</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X7DF4981F7DD6E37B">9.4-3 InjectionOfFirstCofactorOfExactPushout</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X851EAD8D7C9F259E">9.4-4 ProjectionInFirstFactorOfExactFiberProduct</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X7C25B50381FE72D0">9.4-5 InjectionOfSecondCofactorOfExactPushout</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X802EAF8C784080A2">9.4-6 ProjectionInSecondFactorOfExactFiberProduct</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X854FA6D97D7228C3">9.4-7 UniversalMorphismFromExactPushout</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X7DB5A88F875A92BC">9.4-8 UniversalMorphismIntoExactFiberProduct</a></span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap9_mj.html#X7C178ED87CB60A3C">9.5 <span class="Heading">Relative projectives and injectives</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X7F004F3882294703">9.5-1 IsExactProjectiveObject</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X7CAFD3007E885932">9.5-2 IsExactInjectiveObject</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X7AD566E9805DA937">9.5-3 InflationIntoSomeExactInjectiveObject</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X86313D6E7FB889EC">9.5-4 DeflationFromSomeExactProjectiveObject</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X799EE9F880C76F05">9.5-5 ExactProjectiveLift</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X7F8F3C02820441DC">9.5-6 ExactInjectiveColift</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X85E3864B79AE0B00">9.5-7 IsLiftableAlongDeflationFromSomeExactProjectiveObject</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X87D53EAB8275CCD8">9.5-8 IsColiftableAlongInflationIntoSomeExactInjectiveObject</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X7E1207BA7C66FAFE">9.5-9 ColiftAlongInflationIntoSomeExactInjectiveObject</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X78BDE2BA7950284D">9.5-10 LiftAlongDeflationFromSomeExactProjectiveObject</a></span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap9_mj.html#X8039CBEB7C369A27">9.6 <span class="Heading">Installing exact structures</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X8440FF0D85349775">9.6-1 AddExactStructureFromAbelianCategory</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X8024EE59785237CC">9.6-2 AddSplitExactStructure</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X7C67665F8151CAEC">9.6-3 AddFrobeniusStructure</a></span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap9_mj.html#X7AF068D987644379">9.7 <span class="Heading">Stable Hom objects</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X78763B437AB453B5">9.7-1 StableHomRelation</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X7A6B1D687A0CC535">9.7-2 StableHomProjection</a></span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap9_mj.html#X7BC04695813F3DDB">9.8 <span class="Heading">Conflations and exact triangles</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X7AD40D59808533A6">9.8-1 ConnectingMorphismOfConflation</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X7ACC85A87BC02448">9.8-2 ExactTriangleFromConflation</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X7A8D2CFB798CEBF0">9.8-3 MorphismOfExactTrianglesFromMorphismOfConflations</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap9_mj.html#X79A251EF78BC83FC">9.8-4 ConflationFromExactTriangle</a></span>
+</div></div>
+</div>
+
+<h3>9 <span class="Heading">Operation reference</span></h3>
+
+<p><a id="X7936F5EF79FEA994" name="X7936F5EF79FEA994"></a></p>
+
+<h4>9.1 <span class="Heading">Quotient constructors</span></h4>
+
+<p><a id="X7AED4E817E571112" name="X7AED4E817E571112"></a></p>
+
+<h5>9.1-1 StableCategory</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; StableCategory</code>( <var class="Arg">C</var>, <var class="Arg">predicate</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Quotient of a finalized additive category by a two-sided additive ideal. The predicate tests membership of an ambient morphism in the ideal.</p>
+
+<p><a id="X826BDD34785C535C" name="X826BDD34785C535C"></a></p>
+
+<h5>9.1-2 StableCategoryByClassOfLiftingObjects</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; StableCategoryByClassOfLiftingObjects</code>( <var class="Arg">C</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Use the lifting system installed on the finalized additive category C.</p>
+
+<p><a id="X7935316D7C252FFC" name="X7935316D7C252FFC"></a></p>
+
+<h5>9.1-3 StableCategoryByClassOfLiftingObjects</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; StableCategoryByClassOfLiftingObjects</code>( <var class="Arg">C</var>, <var class="Arg">approximation</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Supply a function assigning to each <span class="SimpleMath">\(Y\)</span> a right <span class="SimpleMath">\(\mathcal L\)</span>-approximation <span class="SimpleMath">\(p_Y:L_Y\to Y\)</span>.</p>
+
+<p><a id="X78456EE47E46B70A" name="X78456EE47E46B70A"></a></p>
+
+<h5>9.1-4 StableCategoryByClassOfColiftingObjects</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; StableCategoryByClassOfColiftingObjects</code>( <var class="Arg">C</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Use the colifting system installed on the finalized additive category C.</p>
+
+<p><a id="X8776EF5184E18A7D" name="X8776EF5184E18A7D"></a></p>
+
+<h5>9.1-5 StableCategoryByClassOfColiftingObjects</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; StableCategoryByClassOfColiftingObjects</code>( <var class="Arg">C</var>, <var class="Arg">approximation</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Supply a function assigning to each <span class="SimpleMath">\(X\)</span> a left <span class="SimpleMath">\(\mathcal Q\)</span>-approximation <span class="SimpleMath">\(i_X:X\to Q_X\)</span>.</p>
+
+<p><a id="X8461A0DA79E34564" name="X8461A0DA79E34564"></a></p>
+
+<h5>9.1-6 StableCategoryOfFrobeniusCategory</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; StableCategoryOfFrobeniusCategory</code>( <var class="Arg">C</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Use the exact operations installed on a finalized Frobenius category.</p>
+
+<p><a id="X817FD5F17B126EBD" name="X817FD5F17B126EBD"></a></p>
+
+<h5>9.1-7 StableCategoryOfFrobeniusCategory</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; StableCategoryOfFrobeniusCategory</code>( <var class="Arg">C</var>, <var class="Arg">inflation</var>, <var class="Arg">deflation</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Compatibility form for finalized categories without an installed exact structure. The caller certifies a Frobenius exact structure. Supply stable choices of inflations into injectives and deflations from projectives. Ambient kernels, cokernels, pushouts, lifts and colifts must compute the corresponding exact constructions on these maps.</p>
+
+<p>Choose a predicate for a general ideal, an approximation for an object class, or the exact data of a Frobenius category. All constructors below take a finalized ambient category.</p>
+
+<p><a id="X7DEC9D187CE6F82B" name="X7DEC9D187CE6F82B"></a></p>
+
+<h4>9.2 <span class="Heading">Operations for lifting and colifting systems</span></h4>
+
+<p><a id="X7F5E79427F0B733E" name="X7F5E79427F0B733E"></a></p>
+
+<h5>9.2-1 IsLiftingObject</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; IsLiftingObject</code>( <var class="Arg">A</var> )</td><td class="tdright">(&nbsp;property&nbsp;)</td></tr></table></div>
+<p>Returns: <code class="keyw">true</code> or <code class="keyw">false</code></p>
+
+<p>Test membership in the distinguished class.</p>
+
+<p><a id="X7D9ABDF987324823" name="X7D9ABDF987324823"></a></p>
+
+<h5>9.2-2 IsColiftingObject</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; IsColiftingObject</code>( <var class="Arg">A</var> )</td><td class="tdright">(&nbsp;property&nbsp;)</td></tr></table></div>
+<p>Returns: <code class="keyw">true</code> or <code class="keyw">false</code></p>
+
+<p>Test membership in the distinguished class.</p>
+
+<p><a id="X83010A6081D0CF64" name="X83010A6081D0CF64"></a></p>
+
+<h5>9.2-3 LiftingObject</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; LiftingObject</code>( <var class="Arg">A</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
+<p>Return the source <span class="SimpleMath">\(L_A\)</span> of the chosen right approximation <span class="SimpleMath">\(p_A:L_A\to A\)</span>.</p>
+
+<p><a id="X8284D2047F61587A" name="X8284D2047F61587A"></a></p>
+
+<h5>9.2-4 ColiftingObject</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; ColiftingObject</code>( <var class="Arg">A</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
+<p>Return the target <span class="SimpleMath">\(Q_A\)</span> of the chosen left approximation <span class="SimpleMath">\(i_A:A\to Q_A\)</span>.</p>
+
+<p><a id="X7F9A22EC8404FAD7" name="X7F9A22EC8404FAD7"></a></p>
+
+<h5>9.2-5 MorphismFromLiftingObject</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; MorphismFromLiftingObject</code>( <var class="Arg">A</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
+<p>Return the chosen right approximation <span class="SimpleMath">\(p_A:L_A\to A\)</span>.</p>
+
+<p><a id="X86A2476280248CF1" name="X86A2476280248CF1"></a></p>
+
+<h5>9.2-6 MorphismFromLiftingObjectWithGivenLiftingObject</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; MorphismFromLiftingObjectWithGivenLiftingObject</code>( <var class="Arg">A</var>, <var class="Arg">U</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Return the chosen right approximation <span class="SimpleMath">\(p_A:U\to A\)</span> with <span class="SimpleMath">\(U=L_A\)</span>.</p>
+
+<p><a id="X861B2E0A7F608C18" name="X861B2E0A7F608C18"></a></p>
+
+<h5>9.2-7 MorphismToColiftingObject</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; MorphismToColiftingObject</code>( <var class="Arg">A</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
+<p>Return the chosen left approximation <span class="SimpleMath">\(i_A:A\to Q_A\)</span>.</p>
+
+<p><a id="X84C9595178285765" name="X84C9595178285765"></a></p>
+
+<h5>9.2-8 MorphismToColiftingObjectWithGivenColiftingObject</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; MorphismToColiftingObjectWithGivenColiftingObject</code>( <var class="Arg">A</var>, <var class="Arg">U</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Return the chosen left approximation <span class="SimpleMath">\(i_A:A\to U\)</span> with <span class="SimpleMath">\(U=Q_A\)</span>.</p>
+
+<p><a id="X86039B8F7E01B6F1" name="X86039B8F7E01B6F1"></a></p>
+
+<h5>9.2-9 SectionOfMorphismFromLiftingObject</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; SectionOfMorphismFromLiftingObject</code>( <var class="Arg">A</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
+<p>For A in the class, split its approximation.</p>
+
+<p><a id="X87781E0A86143070" name="X87781E0A86143070"></a></p>
+
+<h5>9.2-10 SectionOfMorphismFromLiftingObjectWithGivenLiftingObject</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; SectionOfMorphismFromLiftingObjectWithGivenLiftingObject</code>( <var class="Arg">A</var>, <var class="Arg">U</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>For A in the class, split its approximation. Use the supplied approximation objects.</p>
+
+<p><a id="X7F2F93B27EC37B0B" name="X7F2F93B27EC37B0B"></a></p>
+
+<h5>9.2-11 RetractionOfMorphismToColiftingObject</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; RetractionOfMorphismToColiftingObject</code>( <var class="Arg">A</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
+<p>For A in the class, split its approximation.</p>
+
+<p><a id="X7F794AF47E32AB25" name="X7F794AF47E32AB25"></a></p>
+
+<h5>9.2-12 RetractionOfMorphismToColiftingObjectWithGivenColiftingObject</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; RetractionOfMorphismToColiftingObjectWithGivenColiftingObject</code>( <var class="Arg">A</var>, <var class="Arg">U</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>For A in the class, split its approximation. Use the supplied approximation objects.</p>
+
+<p><a id="X83D7411579DD1A24" name="X83D7411579DD1A24"></a></p>
+
+<h5>9.2-13 LiftingMorphism</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; LiftingMorphism</code>( <var class="Arg">f</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
+<p>Complete the approximation square of f. The solution need not be unique.</p>
+
+<p><a id="X7A336A3081B06CD6" name="X7A336A3081B06CD6"></a></p>
+
+<h5>9.2-14 LiftingMorphismWithGivenLiftingObjects</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; LiftingMorphismWithGivenLiftingObjects</code>( <var class="Arg">U</var>, <var class="Arg">f</var>, <var class="Arg">V</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Complete the approximation square of f. The solution need not be unique. Use the supplied approximation objects.</p>
+
+<p><a id="X8687F652860FC7A1" name="X8687F652860FC7A1"></a></p>
+
+<h5>9.2-15 ColiftingMorphism</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; ColiftingMorphism</code>( <var class="Arg">f</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
+<p>Complete the approximation square of f. The solution need not be unique.</p>
+
+<p><a id="X7EAFD4A987677C52" name="X7EAFD4A987677C52"></a></p>
+
+<h5>9.2-16 ColiftingMorphismWithGivenColiftingObjects</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; ColiftingMorphismWithGivenColiftingObjects</code>( <var class="Arg">U</var>, <var class="Arg">f</var>, <var class="Arg">V</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Complete the approximation square of f. The solution need not be unique. Use the supplied approximation objects.</p>
+
+<p><a id="X7B86DA8785162F39" name="X7B86DA8785162F39"></a></p>
+
+<h5>9.2-17 IsLiftableAlongMorphismFromLiftingObject</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; IsLiftableAlongMorphismFromLiftingObject</code>( <var class="Arg">f</var> )</td><td class="tdright">(&nbsp;property&nbsp;)</td></tr></table></div>
+<p>Returns: <code class="keyw">true</code> or <code class="keyw">false</code></p>
+
+<p>Decide whether f factors through an object of the class.</p>
+
+<p><a id="X846C71BE7EEF2A1B" name="X846C71BE7EEF2A1B"></a></p>
+
+<h5>9.2-18 IsColiftableAlongMorphismToColiftingObject</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; IsColiftableAlongMorphismToColiftingObject</code>( <var class="Arg">f</var> )</td><td class="tdright">(&nbsp;property&nbsp;)</td></tr></table></div>
+<p>Returns: <code class="keyw">true</code> or <code class="keyw">false</code></p>
+
+<p>Decide whether f factors through an object of the class.</p>
+
+<p><a id="X7B28DE0986A9AF1C" name="X7B28DE0986A9AF1C"></a></p>
+
+<h5>9.2-19 WitnessForBeingLiftableAlongMorphismFromLiftingObject</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; WitnessForBeingLiftableAlongMorphismFromLiftingObject</code>( <var class="Arg">f</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
+<p>For a stably zero f, return its factorization through the chosen approximation.</p>
+
+<p><a id="X7834AF28855A853F" name="X7834AF28855A853F"></a></p>
+
+<h5>9.2-20 WitnessForBeingColiftableAlongMorphismToColiftingObject</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; WitnessForBeingColiftableAlongMorphismToColiftingObject</code>( <var class="Arg">f</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
+<p>For a stably zero f, return its factorization through the chosen approximation.</p>
+
+<p>The approximation maps and their splittings refer to objects. Completion maps and factorization witnesses refer to morphisms.</p>
+
+<p><a id="X857F5C2A82969E65" name="X857F5C2A82969E65"></a></p>
+
+<h4>9.3 <span class="Heading">Exact structures</span></h4>
+
+<p><a id="X7B52F7A5834F4772" name="X7B52F7A5834F4772"></a></p>
+
+<h5>9.3-1 IsExactCategory</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; IsExactCategory</code>( <var class="Arg">arg</var> )</td><td class="tdright">(&nbsp;property&nbsp;)</td></tr></table></div>
+<p>Returns: <code class="keyw">true</code> or <code class="keyw">false</code></p>
+
+<p><a id="X7811C3CE8142333A" name="X7811C3CE8142333A"></a></p>
+
+<h5>9.3-2 IsInflation</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; IsInflation</code>( <var class="Arg">a</var> )</td><td class="tdright">(&nbsp;property&nbsp;)</td></tr></table></div>
+<p>Returns: <code class="keyw">true</code> or <code class="keyw">false</code></p>
+
+<p>Test whether a is the first map of some conflation.</p>
+
+<p><a id="X79EB8A527CBFA27F" name="X79EB8A527CBFA27F"></a></p>
+
+<h5>9.3-3 IsDeflation</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; IsDeflation</code>( <var class="Arg">a</var> )</td><td class="tdright">(&nbsp;property&nbsp;)</td></tr></table></div>
+<p>Returns: <code class="keyw">true</code> or <code class="keyw">false</code></p>
+
+<p>Test whether a is the second map of some conflation.</p>
+
+<p><a id="X7E737AA87E04F8EA" name="X7E737AA87E04F8EA"></a></p>
+
+<h5>9.3-4 IsConflationPair</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; IsConflationPair</code>( <var class="Arg">a</var>, <var class="Arg">b</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Test whether a and b form an admissible kernel-cokernel pair. Vanishing of the composite alone is insufficient.</p>
+
+<p><a id="X857917A17F7D5DE4" name="X857917A17F7D5DE4"></a></p>
+
+<h5>9.3-5 ExactKernelEmbedding</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; ExactKernelEmbedding</code>( <var class="Arg">a</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
+<p>For a deflation a, return the inflation paired with a.</p>
+
+<p><a id="X7EDF6125848C51F5" name="X7EDF6125848C51F5"></a></p>
+
+<h5>9.3-6 ExactCokernelProjection</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; ExactCokernelProjection</code>( <var class="Arg">a</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
+<p>For an inflation a, return the deflation paired with a.</p>
+
+<p><a id="X82A7834B7BB4C336" name="X82A7834B7BB4C336"></a></p>
+
+<h5>9.3-7 ExactKernelObject</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; ExactKernelObject</code>( <var class="Arg">a</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
+<p>Return the source of the exact kernel embedding of the deflation a.</p>
+
+<p><a id="X7BE431ED81B81D8D" name="X7BE431ED81B81D8D"></a></p>
+
+<h5>9.3-8 ExactCokernelObject</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; ExactCokernelObject</code>( <var class="Arg">a</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
+<p>Return the target of the exact cokernel projection of the inflation a.</p>
+
+<p><a id="X8116CB597B2A3970" name="X8116CB597B2A3970"></a></p>
+
+<h5>9.3-9 LiftAlongInflation</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; LiftAlongInflation</code>( <var class="Arg">a</var>, <var class="Arg">b</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>For an inflation a and a map b factoring through a, return the unique <span class="SimpleMath">\(u\)</span> with <span class="SimpleMath">\(ua=b\)</span>.</p>
+
+<p><a id="X83755C2686E92DB4" name="X83755C2686E92DB4"></a></p>
+
+<h5>9.3-10 ColiftAlongDeflation</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; ColiftAlongDeflation</code>( <var class="Arg">a</var>, <var class="Arg">b</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>For a deflation a and a map b factoring through a, return the unique <span class="SimpleMath">\(u\)</span> with <span class="SimpleMath">\(au=b\)</span>.</p>
+
+<p><a id="X8763D19680624B26" name="X8763D19680624B26"></a></p>
+
+<h5>9.3-11 ExactKernelLift</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; ExactKernelLift</code>( <var class="Arg">a</var>, <var class="Arg">b</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Given a deflation a and <span class="SimpleMath">\(ba=0\)</span>, return the unique <span class="SimpleMath">\(u\)</span> with <span class="SimpleMath">\(uk=b\)</span> for the chosen kernel <span class="SimpleMath">\(k\)</span> of a.</p>
+
+<p><a id="X7CC1AA4D7D5A4564" name="X7CC1AA4D7D5A4564"></a></p>
+
+<h5>9.3-12 ExactCokernelColift</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; ExactCokernelColift</code>( <var class="Arg">a</var>, <var class="Arg">b</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Given an inflation a and <span class="SimpleMath">\(ab=0\)</span>, return the unique <span class="SimpleMath">\(u\)</span> with <span class="SimpleMath">\(qu=b\)</span> for the chosen cokernel <span class="SimpleMath">\(q\)</span> of a.</p>
+
+<p>These operations use the chosen exact structure on the ambient category.</p>
+
+<p><a id="X82BD7F847A8500A2" name="X82BD7F847A8500A2"></a></p>
+
+<h4>9.4 <span class="Heading">Pushouts and pullbacks</span></h4>
+
+<p><a id="X7F4025407EBEFCAF" name="X7F4025407EBEFCAF"></a></p>
+
+<h5>9.4-1 ExactPushout</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; ExactPushout</code>( <var class="Arg">a</var>, <var class="Arg">b</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Push out the inflation a along b with the same source. The second leg is an inflation.</p>
+
+<p><a id="X7CDE63067EE0779D" name="X7CDE63067EE0779D"></a></p>
+
+<h5>9.4-2 ExactFiberProduct</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; ExactFiberProduct</code>( <var class="Arg">a</var>, <var class="Arg">b</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Pull back the deflation a along b with the same target. The second projection is a deflation.</p>
+
+<p><a id="X7DF4981F7DD6E37B" name="X7DF4981F7DD6E37B"></a></p>
+
+<h5>9.4-3 InjectionOfFirstCofactorOfExactPushout</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; InjectionOfFirstCofactorOfExactPushout</code>( <var class="Arg">a</var>, <var class="Arg">b</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Return the map from the target of a to the pushout of the inflation a along b.</p>
+
+<p><a id="X851EAD8D7C9F259E" name="X851EAD8D7C9F259E"></a></p>
+
+<h5>9.4-4 ProjectionInFirstFactorOfExactFiberProduct</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; ProjectionInFirstFactorOfExactFiberProduct</code>( <var class="Arg">a</var>, <var class="Arg">b</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Return the map from the pullback of the deflation a along b to the source of a.</p>
+
+<p><a id="X7C25B50381FE72D0" name="X7C25B50381FE72D0"></a></p>
+
+<h5>9.4-5 InjectionOfSecondCofactorOfExactPushout</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; InjectionOfSecondCofactorOfExactPushout</code>( <var class="Arg">a</var>, <var class="Arg">b</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Return the induced inflation from the target of b to the pushout.</p>
+
+<p><a id="X802EAF8C784080A2" name="X802EAF8C784080A2"></a></p>
+
+<h5>9.4-6 ProjectionInSecondFactorOfExactFiberProduct</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; ProjectionInSecondFactorOfExactFiberProduct</code>( <var class="Arg">a</var>, <var class="Arg">b</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Return the induced deflation from the pullback to the source of b.</p>
+
+<p><a id="X854FA6D97D7228C3" name="X854FA6D97D7228C3"></a></p>
+
+<h5>9.4-7 UniversalMorphismFromExactPushout</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; UniversalMorphismFromExactPushout</code>( <var class="Arg">a</var>, <var class="Arg">b</var>, <var class="Arg">c</var>, <var class="Arg">d</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>For an inflation a and <span class="SimpleMath">\(ac=bd\)</span>, return the unique map from the pushout of a and b restricting to c and d.</p>
+
+<p><a id="X7DB5A88F875A92BC" name="X7DB5A88F875A92BC"></a></p>
+
+<h5>9.4-8 UniversalMorphismIntoExactFiberProduct</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; UniversalMorphismIntoExactFiberProduct</code>( <var class="Arg">a</var>, <var class="Arg">b</var>, <var class="Arg">c</var>, <var class="Arg">d</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>For a deflation a and <span class="SimpleMath">\(ca=db\)</span>, return the unique map into the pullback of a and b with components c and d.</p>
+
+<p>The inflation is the first argument of the pushout. The deflation is the first argument of the pullback.</p>
+
+<p><a id="X7C178ED87CB60A3C" name="X7C178ED87CB60A3C"></a></p>
+
+<h4>9.5 <span class="Heading">Relative projectives and injectives</span></h4>
+
+<p><a id="X7F004F3882294703" name="X7F004F3882294703"></a></p>
+
+<h5>9.5-1 IsExactProjectiveObject</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; IsExactProjectiveObject</code>( <var class="Arg">X</var> )</td><td class="tdright">(&nbsp;property&nbsp;)</td></tr></table></div>
+<p>Returns: <code class="keyw">true</code> or <code class="keyw">false</code></p>
+
+<p>Test whether maps from X lift along every deflation.</p>
+
+<p><a id="X7CAFD3007E885932" name="X7CAFD3007E885932"></a></p>
+
+<h5>9.5-2 IsExactInjectiveObject</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; IsExactInjectiveObject</code>( <var class="Arg">X</var> )</td><td class="tdright">(&nbsp;property&nbsp;)</td></tr></table></div>
+<p>Returns: <code class="keyw">true</code> or <code class="keyw">false</code></p>
+
+<p>Test whether maps into X extend across every inflation.</p>
+
+<p><a id="X7AD566E9805DA937" name="X7AD566E9805DA937"></a></p>
+
+<h5>9.5-3 InflationIntoSomeExactInjectiveObject</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; InflationIntoSomeExactInjectiveObject</code>( <var class="Arg">X</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
+<p>Return a chosen inflation <span class="SimpleMath">\(i_X:X\to I_X\)</span> into a relative injective.</p>
+
+<p><a id="X86313D6E7FB889EC" name="X86313D6E7FB889EC"></a></p>
+
+<h5>9.5-4 DeflationFromSomeExactProjectiveObject</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; DeflationFromSomeExactProjectiveObject</code>( <var class="Arg">X</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
+<p>Return a chosen deflation <span class="SimpleMath">\(p_X:P_X\to X\)</span> from a relative projective.</p>
+
+<p><a id="X799EE9F880C76F05" name="X799EE9F880C76F05"></a></p>
+
+<h5>9.5-5 ExactProjectiveLift</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; ExactProjectiveLift</code>( <var class="Arg">a</var>, <var class="Arg">b</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Given a from a relative projective and a deflation b with the same target, return a lift <span class="SimpleMath">\(l\)</span> with <span class="SimpleMath">\(lb=a\)</span>.</p>
+
+<p><a id="X7F8F3C02820441DC" name="X7F8F3C02820441DC"></a></p>
+
+<h5>9.5-6 ExactInjectiveColift</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; ExactInjectiveColift</code>( <var class="Arg">a</var>, <var class="Arg">b</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Given an inflation a and a map b into a relative injective with the same source, return an extension <span class="SimpleMath">\(h\)</span> with <span class="SimpleMath">\(ah=b\)</span>.</p>
+
+<p><a id="X85E3864B79AE0B00" name="X85E3864B79AE0B00"></a></p>
+
+<h5>9.5-7 IsLiftableAlongDeflationFromSomeExactProjectiveObject</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; IsLiftableAlongDeflationFromSomeExactProjectiveObject</code>( <var class="Arg">a</var> )</td><td class="tdright">(&nbsp;property&nbsp;)</td></tr></table></div>
+<p>Returns: <code class="keyw">true</code> or <code class="keyw">false</code></p>
+
+<p>For <span class="SimpleMath">\(a:X\to Y\)</span>, decide whether <span class="SimpleMath">\(l p_Y=a\)</span> has a solution. In a Frobenius category this tests stable vanishing.</p>
+
+<p><a id="X87D53EAB8275CCD8" name="X87D53EAB8275CCD8"></a></p>
+
+<h5>9.5-8 IsColiftableAlongInflationIntoSomeExactInjectiveObject</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; IsColiftableAlongInflationIntoSomeExactInjectiveObject</code>( <var class="Arg">a</var> )</td><td class="tdright">(&nbsp;property&nbsp;)</td></tr></table></div>
+<p>Returns: <code class="keyw">true</code> or <code class="keyw">false</code></p>
+
+<p>For <span class="SimpleMath">\(a:X\to Y\)</span>, decide whether <span class="SimpleMath">\(i_X h=a\)</span> has a solution. In a Frobenius category this tests stable vanishing.</p>
+
+<p><a id="X7E1207BA7C66FAFE" name="X7E1207BA7C66FAFE"></a></p>
+
+<h5>9.5-9 ColiftAlongInflationIntoSomeExactInjectiveObject</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; ColiftAlongInflationIntoSomeExactInjectiveObject</code>( <var class="Arg">a</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
+<p>For <span class="SimpleMath">\(a:X\to Y\)</span> admitting an extension, return <span class="SimpleMath">\(h:I_X\to Y\)</span> with <span class="SimpleMath">\(i_X h=a\)</span>.</p>
+
+<p><a id="X78BDE2BA7950284D" name="X78BDE2BA7950284D"></a></p>
+
+<h5>9.5-10 LiftAlongDeflationFromSomeExactProjectiveObject</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; LiftAlongDeflationFromSomeExactProjectiveObject</code>( <var class="Arg">a</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
+<p>For <span class="SimpleMath">\(a:X\to Y\)</span> admitting a lift, return <span class="SimpleMath">\(l:X\to P_Y\)</span> with <span class="SimpleMath">\(l p_Y=a\)</span>.</p>
+
+<p>All tests depend on the chosen conflations.</p>
+
+<p><a id="X8039CBEB7C369A27" name="X8039CBEB7C369A27"></a></p>
+
+<h4>9.6 <span class="Heading">Installing exact structures</span></h4>
+
+<p><a id="X8440FF0D85349775" name="X8440FF0D85349775"></a></p>
+
+<h5>9.6-1 AddExactStructureFromAbelianCategory</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; AddExactStructureFromAbelianCategory</code>( <var class="Arg">C</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Use all short exact sequences of the abelian category C before finalization.</p>
+
+<p><a id="X8024EE59785237CC" name="X8024EE59785237CC"></a></p>
+
+<h5>9.6-2 AddSplitExactStructure</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; AddSplitExactStructure</code>( <var class="Arg">C</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Choose split conflations and identity approximations before finalization. Requires split tests and kernels and cokernels on split maps.</p>
+
+<p><a id="X7C67665F8151CAEC" name="X7C67665F8151CAEC"></a></p>
+
+<h5>9.6-3 AddFrobeniusStructure</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; AddFrobeniusStructure</code>( <var class="Arg">C</var>, <var class="Arg">i</var>, <var class="Arg">p</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Supply an inflation i(X) into a relative injective and a deflation p(X) from a relative projective for each X before finalization. The caller certifies the Frobenius axioms.</p>
+
+<p>Install the structure before finalization.</p>
+
+<p><a id="X7AF068D987644379" name="X7AF068D987644379"></a></p>
+
+<h4>9.7 <span class="Heading">Stable Hom objects</span></h4>
+
+<p><a id="X78763B437AB453B5" name="X78763B437AB453B5"></a></p>
+
+<h5>9.7-1 StableHomRelation</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; StableHomRelation</code>( <var class="Arg">X</var>, <var class="Arg">Y</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Return the morphism in the range of the ambient Hom structure whose image represents maps factoring through the distinguished class. Both arguments must belong to the same stable category with an induced Hom structure.</p>
+
+<p><a id="X7A6B1D687A0CC535" name="X7A6B1D687A0CC535"></a></p>
+
+<h5>9.7-2 StableHomProjection</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; StableHomProjection</code>( <var class="Arg">X</var>, <var class="Arg">Y</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Return the cokernel projection from the ambient Hom object to the stable Hom object. Its kernel is the image of <code class="code">StableHomRelation( X, Y )</code>.</p>
+
+<p>The relation and projection give the cokernel presentation in the range of the Hom structure.</p>
+
+<p><a id="X7BC04695813F3DDB" name="X7BC04695813F3DDB"></a></p>
+
+<h4>9.8 <span class="Heading">Conflations and exact triangles</span></h4>
+
+<p><a id="X7AD40D59808533A6" name="X7AD40D59808533A6"></a></p>
+
+<h5>9.8-1 ConnectingMorphismOfConflation</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; ConnectingMorphismOfConflation</code>( <var class="Arg">S</var>, <var class="Arg">i</var>, <var class="Arg">p</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Let <span class="SimpleMath">\(S\)</span> be the stable category of a Frobenius exact category and <span class="SimpleMath">\(X\stackrel{i}{\longrightarrow}Y\stackrel{p}{\longrightarrow}Z\)</span> a conflation in its ambient category. Choose <span class="SimpleMath">\(a:X\to I_X\)</span> with cokernel <span class="SimpleMath">\(r:I_X\to\Sigma X\)</span> as in the suspension construction. Extend <span class="SimpleMath">\(a\)</span> to <span class="SimpleMath">\(u:Y\to I_X\)</span> with <span class="SimpleMath">\(iu=a\)</span>. Return <span class="SimpleMath">\([d]\)</span> where <span class="SimpleMath">\(pd=-ur\)</span>. For any <span class="SimpleMath">\(s:W\to Z\)</span>, <span class="SimpleMath">\([s][d]=0\)</span> exactly when <span class="SimpleMath">\(s\)</span> lifts through <span class="SimpleMath">\(p\)</span>. In particular <span class="SimpleMath">\([d]=0\)</span> exactly when the conflation splits.</p>
+
+<p>To see the sign, let <span class="SimpleMath">\(k:I_X\to C(i)\)</span> and <span class="SimpleMath">\(j:Y\to C(i)\)</span> be the pushout maps. Since <span class="SimpleMath">\(ak=ij\)</span>, the difference <span class="SimpleMath">\(j-uk\)</span> kills <span class="SimpleMath">\(i\)</span> and defines <span class="SimpleMath">\(h:Z\to C(i)\)</span> with <span class="SimpleMath">\(ph=j-uk\)</span>. The standard triangle uses <span class="SimpleMath">\(j\)</span> and the map <span class="SimpleMath">\(q\)</span> with <span class="SimpleMath">\(kq=r\)</span> and <span class="SimpleMath">\(jq=0\)</span>. Hence <span class="SimpleMath">\(d=hq\)</span> satisfies <span class="SimpleMath">\(pd=(j-uk)q=-ur\)</span>. The map induced directly on cokernels is <span class="SimpleMath">\(-d\)</span>.</p>
+
+<p><a id="X7ACC85A87BC02448" name="X7ACC85A87BC02448"></a></p>
+
+<h5>9.8-2 ExactTriangleFromConflation</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; ExactTriangleFromConflation</code>( <var class="Arg">S</var>, <var class="Arg">i</var>, <var class="Arg">p</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Return the triangle with arrows given by the classes of <span class="SimpleMath">\(i,p,d\)</span> above. The comparison to the standard triangle is <span class="SimpleMath">\((1,1,[h])\)</span> as above. The inverse is induced by zero on <span class="SimpleMath">\(I_X\)</span> and <span class="SimpleMath">\(p\)</span> on <span class="SimpleMath">\(Y\)</span>. Both witnesses are stored, so no triangle recognition solver is needed.</p>
+
+<p><a id="X7A8D2CFB798CEBF0" name="X7A8D2CFB798CEBF0"></a></p>
+
+<h5>9.8-3 MorphismOfExactTrianglesFromMorphismOfConflations</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; MorphismOfExactTrianglesFromMorphismOfConflations</code>( <var class="Arg">T</var>, <var class="Arg">a</var>, <var class="Arg">b</var>, <var class="Arg">c</var>, <var class="Arg">U</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Given two triangles obtained from conflations and three ambient maps between their terms, check the two ambient squares and return the induced morphism of triangles in the stable category.</p>
+
+<p><a id="X79A251EF78BC83FC" name="X79A251EF78BC83FC"></a></p>
+
+<h5>9.8-4 ConflationFromExactTriangle</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; ConflationFromExactTriangle</code>( <var class="Arg">T</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>For an exact triangle <span class="SimpleMath">\(T\)</span> in the stable category with first arrow represented by <span class="SimpleMath">\(f:X\to Y\)</span>, return a record with fields <code class="code">inflation</code>, <code class="code">deflation</code>, <code class="code">triangle</code>, <code class="code">toOriginal</code>, <code class="code">fromOriginal</code>. The conflation has arrows <span class="SimpleMath">\((-a,f)^t:X\to I_X\oplus Y\)</span> and <span class="SimpleMath">\((k,j):I_X\oplus Y\to C_f\)</span>. The last two fields identify its triangle with <span class="SimpleMath">\(T\)</span> in both directions. The middle summand <span class="SimpleMath">\(I_X\)</span> vanishes stably. Requires a comparison with the standard triangle, supplied or computable. Return <code class="keyw">fail</code> for a candidate that fails the well-definedness test.</p>
+
+<p>These operations take ambient conflations and stable triangles.</p>
+
+
+<div class="chlinkprevnextbot">&nbsp;<a href="chap0_mj.html">[Top of Book]</a>&nbsp;  <a href="chap0_mj.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap8_mj.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chap10_mj.html">[Next Chapter]</a>&nbsp;  </div>
+
+
+<div class="chlinkbot"><span class="chlink1">Goto Chapter: </span><a href="chap0_mj.html">Top</a>  <a href="chap1_mj.html">1</a>  <a href="chap2_mj.html">2</a>  <a href="chap3_mj.html">3</a>  <a href="chap4_mj.html">4</a>  <a href="chap5_mj.html">5</a>  <a href="chap6_mj.html">6</a>  <a href="chap7_mj.html">7</a>  <a href="chap8_mj.html">8</a>  <a href="chap9_mj.html">9</a>  <a href="chap10_mj.html">10</a>  <a href="chap11_mj.html">11</a>  <a href="chapInd_mj.html">Ind</a>  </div>
+
+<hr />
+<p class="foot">generated by <a href="https://www.math.rwth-aachen.de/~Frank.Luebeck/GAPDoc">GAPDoc2HTML</a></p>
+</body>
+</html>

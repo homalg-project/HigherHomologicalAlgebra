@@ -1,0 +1,724 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+         "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<title>GAP (StableCategories) - Chapter 5: Freyd and Adelman categories as stable quotients</title>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="generator" content="GAPDoc2HTML" />
+<link rel="stylesheet" type="text/css" href="manual.css" />
+<script src="manual.js" type="text/javascript"></script>
+<script type="text/javascript">overwriteStyle();</script>
+</head>
+<body class="chap5"  onload="jscontent()">
+
+
+<div class="chlinktop"><span class="chlink1">Goto Chapter: </span><a href="chap0.html">Top</a>  <a href="chap1.html">1</a>  <a href="chap2.html">2</a>  <a href="chap3.html">3</a>  <a href="chap4.html">4</a>  <a href="chap5.html">5</a>  <a href="chap6.html">6</a>  <a href="chap7.html">7</a>  <a href="chap8.html">8</a>  <a href="chap9.html">9</a>  <a href="chap10.html">10</a>  <a href="chap11.html">11</a>  <a href="chapInd.html">Ind</a>  </div>
+
+<div class="chlinkprevnexttop">&nbsp;<a href="chap0.html">[Top of Book]</a>&nbsp;  <a href="chap0.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap4.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chap6.html">[Next Chapter]</a>&nbsp;  </div>
+
+<p id="mathjaxlink" class="pcenter"><a href="chap5_mj.html">[MathJax on]</a></p>
+<p><a id="X7E55DC5A8425F57C" name="X7E55DC5A8425F57C"></a></p>
+<div class="ChapSects"><a href="chap5.html#X7E55DC5A8425F57C">5 <span class="Heading">Freyd and Adelman categories as stable quotients</span></a>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap5.html#X7BE4331C80A678CB">5.1 <span class="Heading">Recovering the Freyd category from squares</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap5.html#X7C66C7AD7900F4CC">5.1-1 <span class="Heading">The colifting construction in the thesis</span></a>
+</span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap5.html#X8064254E81FF76D2">5.1-2 <span class="Heading">A lifting construction using weak kernels</span></a>
+</span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap5.html#X82E88EB884B63F10">5.1-3 <span class="Heading">Two presentations of the same vector space</span></a>
+</span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap5.html#X85348E0284CB416B">5.1-4 <span class="Heading">A nonzero square that becomes zero</span></a>
+</span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap5.html#X829B294579BB7979">5.1-5 <span class="Heading">Comparing the two stable quotients</span></a>
+</span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap5.html#X7BFE3A3A7948FC03">5.1-6 <span class="Heading">An isomorphism in both stable models</span></a>
+</span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap5.html#X7FCDB4D17F86B387">5.2 <span class="Heading">Recovering the Adelman category from composable pairs</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap5.html#X84FC689E8383AD19">5.2-1 <span class="Heading">Left approximation</span></a>
+</span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap5.html#X8696FC427AEA1922">5.2-2 <span class="Heading">Right approximation</span></a>
+</span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap5.html#X79DE47078505E6D2">5.2-3 <span class="Heading">Why the comparison is an equivalence</span></a>
+</span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap5.html#X838C8D1A833B407C">5.2-4 <span class="Heading">Using the Adelman comparison functors</span></a>
+</span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap5.html#X788C225F7C56D0B9">5.2-5 <span class="Heading">A sum of two factorizations</span></a>
+</span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap5.html#X8048339879B33142">5.3 <span class="Heading">Testing the two equivalences with free presentations</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap5.html#X78A14F8B8277E3E2">5.3-1 <span class="Heading">A free Freyd square</span></a>
+</span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap5.html#X7F1EEB4085A9D993">5.3-2 <span class="Heading">The Freyd morphism in the three quotients</span></a>
+</span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap5.html#X7ECE6FFB8694EB52">5.3-3 <span class="Heading">A free Adelman diagram</span></a>
+</span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap5.html#X82A3CD67831C8CD2">5.3-4 <span class="Heading">Checking the two witness terms</span></a>
+</span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap5.html#X86E3E5A87F442D0E">5.3-5 <span class="Heading">The Adelman morphism in the three quotients</span></a>
+</span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap5.html#X863750AE82F82A76">5.4 <span class="Heading">Graded rows over an exterior algebra</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap5.html#X8133C4DE872C4957">5.4-1 <span class="Heading">Two maps between shifted presentations</span></a>
+</span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap5.html#X84EA7AFF8317502D">5.4-2 <span class="Heading">The first syzygy</span></a>
+</span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap5.html#X79B2DF917FA247D1">5.4-3 <span class="Heading">The two squares in the stable models</span></a>
+</span>
+</div></div>
+</div>
+
+<h3>5 <span class="Heading">Freyd and Adelman categories as stable quotients</span></h3>
+
+<p><a id="X7BE4331C80A678CB" name="X7BE4331C80A678CB"></a></p>
+
+<h4>5.1 <span class="Heading">Recovering the Freyd category from squares</span></h4>
+
+<p>Let <span class="Math">\mathcal C</span> be additive and write <span class="Math">\mathcal S</span> for the split epimorphisms, viewed as objects of the arrow category. We will identify the Freyd category with the quotient</p>
+
+<p class="pcenter">\mathrm{Arr}(\mathcal C)/[\mathcal S]\simeq\mathcal A(\mathcal C).</p>
+
+<p>Here <span class="Math">[\mathcal S]</span> consists of maps factoring through objects of <span class="Math">\mathcal S</span>. A map from <span class="Math">a:R\to M</span> to <span class="Math">b:S\to N</span> is a commutative square. The horizontal arrows are the presentations.</p>
+
+<p>The square has horizontal arrows a and b and vertical arrows u and v, with ub = av. The Freyd category has the same presentations as objects. A morphism is represented by <span class="Math">v</span> admitting such a witness <span class="Math">u</span>. The comparison functor keeps <span class="Math">v</span> and uses <span class="Math">u</span> as a witness. In the Freyd category the class vanishes exactly when <span class="Math">v=wb</span> for some <span class="Math">w:M\to S</span>. If the square factors through a split epimorphism, a section of that epimorphism gives such a <span class="Math">w</span>. The following diagrams prove the converse. In each diagram the composite of the two vertical maps in each column is the corresponding component of the original map.</p>
+
+<p><a id="X7C66C7AD7900F4CC" name="X7C66C7AD7900F4CC"></a></p>
+
+<h5>5.1-1 <span class="Heading">The colifting construction in the thesis</span></h5>
+
+<p>Following Corollary 2.65 of the thesis, insert the split epimorphism <span class="Math">[a,1_M]</span> as the middle row. The upper square is the chosen left approximation of <span class="Math">a</span>.</p>
+
+<p>The vertical pairs are (ι_R, 1_M) and ([u,w], v). The middle row is [a,1_M] from R ⊕ M to M. The lower square commutes exactly when <span class="Math">[ub,wb]=[av,v]</span>. Its first component is given, and the second is the Freyd zero test. When <span class="Math">b</span> splits, a section <span class="Math">s</span> gives <span class="Math">w=vs</span>, proving the approximation property. This construction uses only biproducts.</p>
+
+<p><a id="X8064254E81FF76D2" name="X8064254E81FF76D2"></a></p>
+
+<h5>5.1-2 <span class="Heading">A lifting construction using weak kernels</span></h5>
+
+<p>A weak kernel <span class="Math">k:K\to S</span> of <span class="Math">b</span> satisfies <span class="Math">kb=0</span> and every map annihilated by <span class="Math">b</span> factors through <span class="Math">k</span>, possibly in several ways. The lower square is the right approximation of <span class="Math">b</span>. In block displays, columns index source summands and rows index target summands. Thus <span class="Math">(p,q)</span> denotes a column into a direct sum and <span class="Math">[p,q]</span> a row out of it. Composites of the entries are read in path order, just as for single arrows.</p>
+
+<p>The vertical pairs are ((aw,t), w) and ([1_S,k], b). The middle row is the projection from S ⊕ K to S. Given <span class="Math">wb=v</span>, the equation <span class="Math">(u-aw)b=0</span> yields <span class="Math">t:R\to K</span> with <span class="Math">tk=u-aw</span>. Uniqueness of <span class="Math">t</span> is unnecessary. Thus the left composite is <span class="Math">aw+tk=u</span>. If <span class="Math">a</span> has a section <span class="Math">s</span>, take <span class="Math">w=su</span>. This proves the right approximation property.</p>
+
+<p>Every Freyd morphism admits a square representative by definition. Two choices of <span class="Math">u</span> for the same <span class="Math">v</span> differ by a square with zero right component. More generally the calculation above identifies the kernel ideal of the comparison functor with <span class="Math">[\mathcal S]</span>. Since every presentation is an arrow, this proves the claimed equivalence.</p>
+
+<p><a id="X82E88EB884B63F10" name="X82E88EB884B63F10"></a></p>
+
+<h5>5.1-3 <span class="Heading">Two presentations of the same vector space</span></h5>
+
+<p>Start the session in <code class="file">examples/Freyd.g</code> with the category <code class="code">V</code> of finite-dimensional rational vector spaces. Let <span class="Math">U=\mathbf Q</span> and take</p>
+
+<p class="pcenter">a=\mathrm{diag}(1,0):U^2\to U^2,
+ \qquad z=0:U\to U.</p>
+
+<p>The cokernel of <span class="Math">a</span> is the second coordinate line. The cokernel of <span class="Math">z</span> is <span class="Math">U</span> itself. We will exhibit an isomorphism between the two presentations in the Freyd category and compute it again in each stable model.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "FunctorCategories", false );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "StableCategories", false );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "FreydCategoriesForCAP", false );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">V := MatrixCategory( HomalgFieldOfRationals( ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">U := 1 / V;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">id := IdentityMorphism( U );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">z := ZeroMorphism( U, U );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">a := MorphismBetweenDirectSums( [ [ id, z ], [ z, z ] ] );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">D := FreydCategory( V );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">A := FreydCategoryObject( a );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">B := FreydCategoryObject( z );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[ IsIdenticalObj( CapCategory( A ), D ), IsZeroForObjects( A ) ];</span>
+[ true, false ]
+</pre></div>
+
+<p>Write <span class="Math">\pi_2:U^2\to U</span> and <span class="Math">\iota_2:U\to U^2</span> for the second projection and inclusion. They represent Freyd morphisms <span class="Math">\alpha:A\to B</span> and <span class="Math">\beta:B\to A</span> since <span class="Math">a\pi_2=0</span> and <span class="Math">z\iota_2=0</span>. In our composition order <span class="Math">\iota_2\pi_2=1_U</span> and <span class="Math">1_{U^2}-\pi_2\iota_2=a</span>. The latter difference factors through the relation <span class="Math">a</span> of <span class="Math">A</span>, so <span class="Math">\alpha\beta=1_A</span> in the Freyd category.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">pi2 := ProjectionInFactorOfDirectSum( [ U, U ], 2 );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">in2 := InjectionOfCofactorOfDirectSum( [ U, U ], 2 );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">alpha := FreydCategoryMorphism( A, pi2, B );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">beta := FreydCategoryMorphism( B, in2, A );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[ IsWellDefined( alpha ), IsWellDefined( beta ), IsZeroForMorphisms( alpha ) ];</span>
+[ true, true, false ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">eq := IsCongruentForMorphisms;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[ eq( PreCompose( alpha, beta ), IdentityMorphism( A ) ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">  eq( PreCompose( beta, alpha ), IdentityMorphism( B ) ) ];</span>
+[ true, true ]
+</pre></div>
+
+<p><a id="X85348E0284CB416B" name="X85348E0284CB416B"></a></p>
+
+<h5>5.1-4 <span class="Heading">A nonzero square that becomes zero</span></h5>
+
+<p><code class="code">FreydPresentationCategory( V )</code> constructs the arrow category <span class="Math">\mathrm{Arr}(V)</span> before taking the quotient. Its objects are arrows in <code class="code">V</code> and its morphisms are commutative squares. CAP represents the objects as presheaves on a single generating arrow. The function <code class="code">asArrow</code> below supplies the two vertex values and the arrow value.</p>
+
+<p>Write <code class="code">Xa</code> and <code class="code">Xz</code> for the arrows <span class="Math">a</span> and <span class="Math">z</span>. Compare the endomorphism <span class="Math">f=(1_{U^2},a)</span> of <code class="code">Xa</code> with its identity <span class="Math">g</span>. The square for <span class="Math">f</span> commutes because <span class="Math">a^2=a</span>.</p>
+
+<p>Both squares have a in both rows. Their columns are (1,a) for f and (1,1) for g.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">C := FreydPresentationCategory( V );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">asArrow := r -&gt; CreatePreSheafByValues( C,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Pair( [ Source( r ), Target( r ) ], [ r ] ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Xa := asArrow( a );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Xz := asArrow( z );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">f := CreatePreSheafMorphismByValues( C, Xa,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    [ IdentityMorphism( Source( a ) ), a ], Xa );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">g := IdentityMorphism( Xa );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[ IsWellDefined( f ), IsZeroForMorphisms( f ), IsZeroForMorphisms( g ) ];</span>
+[ true, false, false ]
+</pre></div>
+
+<p>The right component of <span class="Math">f</span> represents zero in the Freyd category because <span class="Math">a=1_{U^2}a</span>. Compute the two factorizations of the whole square in <code class="code">C</code>. For the right approximation <span class="Math">p</span> and the left approximation <span class="Math">i</span>, the witnesses satisfy <span class="Math">lp=f=ih</span>.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">zeroClass := FreydCategoryMorphism( A, a, A );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsZeroForMorphisms( zeroClass );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">p := MorphismFromLiftingObject( Xa );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">i := MorphismToColiftingObject( Xa );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[ IsLiftingObject( Source( p ) ), IsColiftingObject( Target( i ) ) ];</span>
+[ true, true ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">l := WitnessForBeingLiftableAlongMorphismFromLiftingObject( f );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">h := WitnessForBeingColiftableAlongMorphismToColiftingObject( f );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[ eq( PreCompose( l, p ), f ), eq( PreCompose( i, h ), f ) ];</span>
+[ true, true ]
+</pre></div>
+
+<p><a id="X829B294579BB7979" name="X829B294579BB7979"></a></p>
+
+<h5>5.1-5 <span class="Heading">Comparing the two stable quotients</span></h5>
+
+<p>The default construction uses colifting. The lifting construction also requires weak kernels, which are available here. Both quotients have the same ambient category <code class="code">C</code>. In each quotient check that <span class="Math">f</span> vanishes, <span class="Math">g</span> survives and <span class="Math">g+f</span> represents <span class="Math">g</span>. The endomorphism space of the resulting object has dimension one, as expected for a line.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Sc := FreydCategoryAsStableCategory( V, "colifting" );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Sl := FreydCategoryAsStableCategory( V, "lifting" );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">models := [ Sc, Sl ];;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( models, S -&gt; IsIdenticalObj( AmbientCategory( S ), C ) );</span>
+[ true, true ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( models, S -&gt; [ IsZeroForMorphisms( f / S ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    IsZeroForMorphisms( g / S ), eq( (g + f) / S, g / S ) ] );</span>
+[ [ true, false, true ], [ true, false, true ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( models, S -&gt; Length( BasisOfExternalHom( Xa / S, Xa / S ) ) );</span>
+[ 1, 1 ]
+</pre></div>
+
+<p><a id="X7BFE3A3A7948FC03" name="X7BFE3A3A7948FC03"></a></p>
+
+<h5>5.1-6 <span class="Heading">An isomorphism in both stable models</span></h5>
+
+<p>Represent <span class="Math">\alpha</span> and <span class="Math">\beta</span> by the squares <span class="Math">b=(0,\pi_2)</span> and <span class="Math">c=(0,\iota_2)</span>, respectively. Read the diagram from top to bottom.</p>
+
+<p>The three rows are a, z and a. The two squares have components (0,pi_2) and (0,iota_2). The composite <span class="Math">bc</span> differs from <span class="Math">g</span> by exactly the square <span class="Math">f</span> above. In the other order, <span class="Math">cb=(0,1_U)</span> differs from the identity of <code class="code">Xz</code> by <span class="Math">(1_U,0)</span>. Both differences vanish in the quotient.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">b := CreatePreSheafMorphismByValues( C, Xa,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    [ ZeroMorphism( Source( a ), U ), pi2 ], Xz );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">c := CreatePreSheafMorphismByValues( C, Xz,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    [ ZeroMorphism( U, Source( a ) ), in2 ], Xa );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[ IsWellDefined( b ), IsWellDefined( c ), eq( PreCompose( b, c ), g ) ];</span>
+[ true, true, false ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">eq( g - PreCompose( b, c ), f );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( models, S -&gt; [ eq( PreCompose( b / S, c / S ), g / S ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    eq( PreCompose( c / S, b / S ), IdentityMorphism( Xz / S ) ) ] );</span>
+[ [ true, true ], [ true, true ] ]
+</pre></div>
+
+<p>The comparison functor keeps the right component of a square. Compare its values on <span class="Math">b</span> and <span class="Math">c</span> with the independently constructed Freyd morphisms <span class="Math">\alpha</span> and <span class="Math">\beta</span>. The inverse functor <code class="code">G</code> uses <code class="code">MorphismWitness</code> to fill in the left component. Its choice may differ from ours, so we compare the resulting stable classes.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Fc := StableFreydEquivalence( Sc );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Fl := StableFreydEquivalence( Sl );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[ eq( Fc( b / Sc ), alpha ), eq( Fl( b / Sl ), alpha ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">  eq( Fc( c / Sc ), beta ), eq( Fl( c / Sl ), beta ) ];</span>
+[ true, true, true, true ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">G := InverseForMorphisms( Fc );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsEqualForObjects( Fc( G( A ) ), A );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[ eq( G( alpha ), b / Sc ), eq( Fc( G( alpha ) ), alpha ) ];</span>
+[ true, true ]
+</pre></div>
+
+<p>The test <code class="file">tst/Freyd.tst</code> also checks compatibility with composition and with the approximation operations in the opposite category.</p>
+
+<p><a id="X7FCDB4D17F86B387" name="X7FCDB4D17F86B387"></a></p>
+
+<h4>5.2 <span class="Heading">Recovering the Adelman category from composable pairs</span></h4>
+
+<p>Let <span class="Math">\mathcal D</span> be the category of diagrams of shape <span class="Math">1\to 2\to 3</span> in an additive category <span class="Math">\mathcal C</span>. A morphism <span class="Math">f=(u,v,w):X\to Y</span> consists of two commutative squares.</p>
+
+<p>The rows are X = (R → M → N) and Y = (R′ → M′ → N′), with arrows (a,b) and (c,d). The vertical maps satisfy uc = av and vd = bw. The composites <span class="Math">ab</span> and <span class="Math">cd</span> may be nonzero. In the Adelman category these pairs are objects and a morphism is represented by a middle map admitting both witnesses. The comparison functor retains <span class="Math">v</span> and regards <span class="Math">u,w</span> as witnesses. Its zero criterion is</p>
+
+<p class="pcenter">v=xc+by,\qquad x:M\to R',\quad y:N\to M'.</p>
+
+<p>The two terms have different meanings. The first factors through the relation of the target and the second through the corelation of the source. In particular a sum can vanish in the quotient even if neither factorization alone is possible for <span class="Math">v</span>.</p>
+
+<p>Let <span class="Math">\mathcal N</span> consist of diagrams whose identity satisfies this criterion. For <span class="Math">X</span> this means <span class="Math">1_M=\alpha a+b\beta</span> for some <span class="Math">\alpha:M\to R</span> and <span class="Math">\beta:N\to M</span>. The criterion defines an additive ideal by commutativity of the two squares, so every map through <span class="Math">\mathcal N</span> satisfies it. We prove the converse in two ways. Either construction gives</p>
+
+<p class="pcenter">\mathcal D/[\mathcal N]\simeq\mathrm{Adel}(\mathcal C).</p>
+
+<p>Read each diagram from top to bottom. The middle row is an object of <span class="Math">\mathcal N</span> and the vertical composites recover <span class="Math">u,v,w</span>. In the formulas below <span class="Math">(p,q)</span> denotes a column and <span class="Math">[p,q]</span> a row.</p>
+
+<p><a id="X84FC689E8383AD19" name="X84FC689E8383AD19"></a></p>
+
+<h5>5.2-1 <span class="Heading">Left approximation</span></h5>
+
+<p>Choose the middle row <span class="Math">Q_X</span> and the top two squares using only <span class="Math">X</span>. For a decomposition <span class="Math">v=xc+by</span>, the bottom two squares give an extension of <span class="Math">f</span> across the left approximation <span class="Math">X\to Q_X</span>.</p>
+
+<p>The middle row is R ⊕ M → M ⊕ N → N ⊕ N. The upper components are (1,0), (1,b), (1,1). The lower components are [u,x], [xc,y], [w−yd,yd].</p>
+
+<p>The map r sends (h,m) to (a(h)+m,b(a(h))) and s sends (m,n) to (b(m),n). The first summand of <span class="Math">M\oplus N</span> is the image of the second column of <span class="Math">r</span>, while the second summand is preserved by <span class="Math">s</span>. Thus the two summand projections followed by their inclusions express the middle identity as a sum through <span class="Math">r</span> and <span class="Math">s</span>, so <span class="Math">Q_X</span> belongs to <span class="Math">\mathcal N</span>.</p>
+
+<p>For the bottom left square, <span class="Math">r[xc,y]=[av,xc]=[u,x]c</span>. For the bottom right square the key equality is</p>
+
+<p class="pcenter">b(w-yd)=vd-byd=xcd.</p>
+
+<p>This explains the two copies of <span class="Math">N</span>. The first records <span class="Math">w-yd</span> and the second records <span class="Math">yd</span>. Their sum recovers <span class="Math">w</span>, even when <span class="Math">xcd</span> is nonzero. Every map into an object of <span class="Math">\mathcal N</span> satisfies the zero criterion and therefore extends across this approximation.</p>
+
+<p><a id="X8696FC427AEA1922" name="X8696FC427AEA1922"></a></p>
+
+<h5>5.2-2 <span class="Heading">Right approximation</span></h5>
+
+<p>Dually, the bottom two squares depend only on <span class="Math">Y</span>. The upper squares give a lift of <span class="Math">f</span> along the right approximation <span class="Math">P_Y\to Y</span>.</p>
+
+<p>The middle row is R′ ⊕ R′ → R′ ⊕ M′ → N′ ⊕ M′. The upper components are (ax,u−ax), (x,by), (w,y). The lower components are [1,1], [c,1], [1,0].</p>
+
+<p>The map p sends (h,j) to (h,c(j)) and q sends (h,m) to (d(c(h)+m),m). The first column of <span class="Math">p</span> and the second row of <span class="Math">q</span> exhibit the decomposition of the middle identity, so <span class="Math">P_Y</span> belongs to <span class="Math">\mathcal N</span>. The top left square uses <span class="Math">(u-ax)c=aby</span> and the top right uses <span class="Math">(xc+by)d=bw</span>. The vertical composites are <span class="Math">u</span>, <span class="Math">xc+by=v</span> and <span class="Math">w</span>. In particular, every map from an object of <span class="Math">\mathcal N</span> lifts.</p>
+
+<p><a id="X79DE47078505E6D2" name="X79DE47078505E6D2"></a></p>
+
+<h5>5.2-3 <span class="Heading">Why the comparison is an equivalence</span></h5>
+
+<p>Every Adelman object is a composable pair. A representative <span class="Math">v</span> of an Adelman morphism admits witnesses <span class="Math">u,w</span> by definition. Choosing them gives a lift to a diagram morphism. Two choices differ by a map with middle component zero. More generally, the diagrams above show that two representatives give the same stable map exactly when their difference satisfies the Adelman zero criterion. This proves fullness and faithfulness on the quotient. Both constructions use only biproducts.</p>
+
+<p><a id="X838C8D1A833B407C" name="X838C8D1A833B407C"></a></p>
+
+<h5>5.2-4 <span class="Heading">Using the Adelman comparison functors</span></h5>
+
+<p>The analogue of the arrow category here is <code class="code">AdelmanPresentationCategory( V )</code>. Its objects are composable pairs in <code class="code">V</code> and its morphisms are pairs of adjacent commutative squares. The quotient identifies two parallel ladders when their middle maps differ by a sum <span class="Math">xc+by</span>.</p>
+
+<p>The computations in <code class="file">examples/Adelman.g</code> use rational vector spaces. Start with the pair of zero maps on a one-dimensional vector space. Apply the inverse equivalence and recover the original presentation.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "FunctorCategories", false );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "FreydCategoriesForCAP", false );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "StableCategories", false );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">V := MatrixCategory( HomalgFieldOfRationals( ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">U := 1 / V;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">z := ZeroMorphism( U, U );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">T := AdelmanCategoryAsStableCategory( V );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">H := StableAdelmanEquivalence( T );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">J := InverseForMorphisms( H );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">presentation := AdelmanCategoryObject( z, z );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsEqualForObjects( H( J( presentation ) ), presentation );</span>
+true
+</pre></div>
+
+<p>The default is colifting. Pass <code class="code">"lifting"</code> as a second argument for the right approximation. Both use <code class="code">AdelmanPresentationCategory( V )</code>. As for Freyd presentations, the diagram category must support the corresponding factorization tests. The functor <code class="code">H</code> retains the middle map. Its inverse uses <code class="code">RelationWitness</code> and <code class="code">CorelationWitness</code> to fill in the outer components. Different choices give the same stable class because their difference has zero middle map.</p>
+
+<p><a id="X788C225F7C56D0B9" name="X788C225F7C56D0B9"></a></p>
+
+<h5>5.2-5 <span class="Heading">A sum of two factorizations</span></h5>
+
+<p>In the diagram <span class="Math">k \to k^3 \to k</span>, let the first map include the first summand and the second map project onto the second summand. We compare the two stable models of the Adelman category.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">S := AdelmanCategoryAsStableCategory( V, "lifting" );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">C := AmbientCategory( S );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsIdenticalObj( C, AmbientCategory( T ) );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">summands := [ U, U, U ];;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">i := n -&gt; InjectionOfCofactorOfDirectSum( summands, n );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">p := n -&gt; ProjectionInFactorOfDirectSum( summands, n );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">a := i( 1 );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">b := p( 2 );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">diagram := CreatePreSheafByValues( C,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Pair( [ U, Target( a ), U ], [ a, b ] ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsWellDefined( diagram );</span>
+true
+</pre></div>
+
+<p>The projection onto the first two summands has diagonal <span class="Math">(1,1,0)</span>. It neither factors through the inclusion alone nor through the projection alone. Its two summands give the required decomposition.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">m := PreCompose( p( 1 ), a ) + PreCompose( b, i( 2 ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[ IsLiftable( m, a ), IsColiftable( b, m ) ];</span>
+[ false, false ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">id := IdentityMorphism( U );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">f := CreatePreSheafMorphismByValues( C, diagram, [ id, m, id ], diagram );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[ IsWellDefined( f ), IsZeroForMorphisms( f ) ];</span>
+[ true, false ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[ IsZeroForMorphisms( f / S ), IsZeroForMorphisms( f / T ) ];</span>
+[ true, true ]
+</pre></div>
+
+<p>The third summand survives. In fact, the stable endomorphism space is one-dimensional, generated by the class of the identity.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( [ S, T ], Q -&gt; Length( BasisOfExternalHom( diagram / Q, diagram / Q ) ) );</span>
+[ 1, 1 ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">F := StableAdelmanEquivalence( S );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsZeroForMorphisms( F( f / S ) );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsZeroForMorphisms( F( IdentityMorphism( diagram ) / S ) );</span>
+false
+</pre></div>
+
+<p>The tests in <code class="file">tst/Adelman.tst</code> also cover a nonzero composite and a morphism with only its outer components nonzero.</p>
+
+<p>A further test uses the regular module over the dual numbers, with <span class="Math">x</span> acting by multiplication. Both <span class="Math">(1,x)</span> and <span class="Math">(x,1)</span> are zero objects in the quotient because one adjacent map is the identity. Their composite is <span class="Math">x\ne 0</span>. This detects the error of requiring <span class="Math">b(w-yd)=0</span> or <span class="Math">(u-ax)c=0</span> in the two constructions.</p>
+
+<p><a id="X8048339879B33142" name="X8048339879B33142"></a></p>
+
+<h4>5.3 <span class="Heading">Testing the two equivalences with free presentations</span></h4>
+
+<p>We can test the constructions without choosing numerical matrices. For each quiver below, form the rational linear path category modulo the displayed relations, apply <code class="code">AlgebroidFromDataTables</code>, and work in its <code class="code">AdditiveClosure</code>. Both quivers are acyclic. The diagonal arrows are generators, so we know the intended witnesses before invoking a solver. Only the horizontal and vertical arrows form the diagram morphism.</p>
+
+<p><a id="X78A14F8B8277E3E2" name="X78A14F8B8277E3E2"></a></p>
+
+<h5>5.3-1 <span class="Heading">A free Freyd square</span></h5>
+
+<p>The square has rows a and b, columns u and v, and diagonal w from M to S. Impose ub = av and v = wb. The commuting square gives a Freyd morphism, and the diagonal kills it. Crucially, <span class="Math">u-aw</span> is nonzero even though <span class="Math">(u-aw)b=0</span>. This forces the right approximation to account for a nontrivial weak kernel term. Write the paths in traversal order. We now use <code class="code">V</code> for the additive closure of this presentation. First check <span class="Math">v=wb</span> in <code class="code">V</code>.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "FunctorCategories", false );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "StableCategories", false );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "FreydCategoriesForCAP", false );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">k := HomalgFieldOfRationals( );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">B := k[PathCategory( FinQuiver(</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    "fr(r,m,s,n)[a:r-&gt;m,b:s-&gt;n,u:r-&gt;s,v:m-&gt;n,w:m-&gt;s]" ) )];;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">A := AlgebroidFromDataTables( B / [ B.a * B.v - B.u * B.b,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">                                    B.v - B.w * B.b ] );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">V := AdditiveClosure( A );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsCongruentForMorphisms( A.v / V, PreCompose( A.w / V, A.b / V ) );</span>
+true
+</pre></div>
+
+<p><a id="X7F1EEB4085A9D993" name="X7F1EEB4085A9D993"></a></p>
+
+<h5>5.3-2 <span class="Heading">The Freyd morphism in the three quotients</span></h5>
+
+<p>The map <span class="Math">v:M\to N</span> is nonzero in <code class="code">V</code>. As a morphism from the presentation <span class="Math">a</span> to the presentation <span class="Math">b</span>, it represents zero in the Freyd category. Test both statements and recover the diagonal <span class="Math">w</span>.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">a := A.a / V;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">b := A.b / V;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">u := A.u / V;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">v := A.v / V;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">freyd := FreydCategoryMorphism(</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    FreydCategoryObject( a ), v, FreydCategoryObject( b ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[ IsZeroForMorphisms( v ), IsZeroForMorphisms( freyd ) ];</span>
+[ false, true ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsCongruentForMorphisms( WitnessForBeingCongruentToZero( freyd ), A.w / V );</span>
+true
+</pre></div>
+
+<p>For the stable models the input is the entire commutative square <span class="Math">(u,v)</span>. Construct it independently in the arrow category and check that it is well defined and nonzero there.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">C := FreydPresentationCategory( V );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">arrow := r -&gt; CreatePreSheafByValues( C,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Pair( [ Source( r ), Target( r ) ], [ r ] ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">square := CreatePreSheafMorphismByValues( C,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    arrow( a ), [ u, v ], arrow( b ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[ IsWellDefined( square ), IsZeroForMorphisms( square ) ];</span>
+[ true, false ]
+</pre></div>
+
+<p>Pass the square to the colifting quotient <code class="code">Sc</code> and the lifting quotient <code class="code">Sl</code>. The first pair of answers tests vanishing in the two quotients. The second checks that both comparison functors send the stable class to the Freyd morphism constructed above.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Sc := FreydCategoryAsStableCategory( V, "colifting" );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Sl := FreydCategoryAsStableCategory( V, "lifting" );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[ IsZeroForMorphisms( square / Sc ), IsZeroForMorphisms( square / Sl ) ];</span>
+[ true, true ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Fc := StableFreydEquivalence( Sc );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Fl := StableFreydEquivalence( Sl );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[ IsCongruentForMorphisms( Fc( square / Sc ), freyd ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">  IsCongruentForMorphisms( Fl( square / Sl ), freyd ) ];</span>
+[ true, true ]
+</pre></div>
+
+<p><a id="X7ECE6FFB8694EB52" name="X7ECE6FFB8694EB52"></a></p>
+
+<h5>5.3-3 <span class="Heading">A free Adelman diagram</span></h5>
+
+<p>The rows are (a,b) and (c,d), the columns u,v,w and the diagonals x from M to S and y from N to T. Impose the two commutativity relations and one witness equation</p>
+
+<p class="pcenter">uc=av,\qquad vd=bw,\qquad v=xc+by.</p>
+
+<p>The paths <span class="Math">xc</span> and <span class="Math">by</span> remain linearly independent. In particular, <span class="Math">v</span> neither lifts along <span class="Math">c</span> nor extends across <span class="Math">b</span> alone. Both <span class="Math">ab</span> and <span class="Math">cd</span> remain nonzero.</p>
+
+<p><a id="X82A3CD67831C8CD2" name="X82A3CD67831C8CD2"></a></p>
+
+<h5>5.3-4 <span class="Heading">Checking the two witness terms</span></h5>
+
+<p>Using the same field <code class="code">k</code>, construct the second quotient and test the middle map before passing to the Adelman category.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">B := k[PathCategory( FinQuiver( Concatenation(</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    "ad(r,m,n,s,t,p)[a:r-&gt;m,b:m-&gt;n,c:s-&gt;t,d:t-&gt;p,",</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    "u:r-&gt;s,v:m-&gt;t,w:n-&gt;p,x:m-&gt;s,y:n-&gt;t]" ) ) )];;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">A := AlgebroidFromDataTables( B / [ B.a * B.v - B.u * B.c,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    B.b * B.w - B.v * B.d, B.v - B.x * B.c - B.b * B.y ] );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">V := AdditiveClosure( A );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">v := A.v / V;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[ IsLiftable( v, A.c / V ), IsColiftable( A.b / V, v ) ];</span>
+[ false, false ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsCongruentForMorphisms( v, PreCompose( A.x / V, A.c / V )</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    + PreCompose( A.b / V, A.y / V ) );</span>
+true
+</pre></div>
+
+<p>The two negative answers rule out the individual factorizations. The last test verifies <span class="Math">v=xc+by</span> in <code class="code">V</code>.</p>
+
+<p><a id="X86E3E5A87F442D0E" name="X86E3E5A87F442D0E"></a></p>
+
+<h5>5.3-5 <span class="Heading">The Adelman morphism in the three quotients</span></h5>
+
+<p>Use <span class="Math">v</span> as the middle map from <span class="Math">(a,b)</span> to <span class="Math">(c,d)</span>. The first test compares <span class="Math">v</span> in <code class="code">V</code> with its class in the Adelman category. Then recover both diagonals from the Adelman morphism.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">a := A.a / V;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">b := A.b / V;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">c := A.c / V;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">d := A.d / V;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">u := A.u / V;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">w := A.w / V;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">adelman := AdelmanCategoryMorphism(</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    AdelmanCategoryObject( a, b ), v, AdelmanCategoryObject( c, d ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[ IsZeroForMorphisms( v ), IsZeroForMorphisms( adelman ) ];</span>
+[ false, true ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">witnesses := WitnessPairForBeingCongruentToZero( adelman );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[ IsCongruentForMorphisms( witnesses[1], A.x / V ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">  IsCongruentForMorphisms( witnesses[2], A.y / V ) ];</span>
+[ true, true ]
+</pre></div>
+
+<p>For the stable models, the representative is the ladder <span class="Math">(u,v,w)</span> between the two rows. The diagonals <span class="Math">x,y</span> are witnesses and are not components of this morphism. Check the ladder before quotienting.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">C := AdelmanPresentationCategory( V );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">row := { r, s } -&gt; CreatePreSheafByValues( C,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Pair( [ Source( r ), Target( r ), Target( s ) ], [ r, s ] ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ladder := CreatePreSheafMorphismByValues( C,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    row( a, b ), [ u, v, w ], row( c, d ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[ IsWellDefined( ladder ), IsZeroForMorphisms( ladder ) ];</span>
+[ true, false ]
+</pre></div>
+
+<p>Now form both stable categories for this new <code class="code">V</code>. Test the two classes directly, then compare their images with <code class="code">adelman</code>.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Sc := AdelmanCategoryAsStableCategory( V, "colifting" );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Sl := AdelmanCategoryAsStableCategory( V, "lifting" );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[ IsZeroForMorphisms( ladder / Sc ), IsZeroForMorphisms( ladder / Sl ) ];</span>
+[ true, true ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Fc := StableAdelmanEquivalence( Sc );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Fl := StableAdelmanEquivalence( Sl );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[ IsCongruentForMorphisms( Fc( ladder / Sc ), adelman ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">  IsCongruentForMorphisms( Fl( ladder / Sl ), adelman ) ];</span>
+[ true, true ]
+</pre></div>
+
+<p>The square and the ladder are nonzero as diagrams. In each case, the corresponding morphism vanishes in the classical category and in both stable models.</p>
+
+<p>What if we impose only the commutativity relations? The script <code class="file">tst/FreePresentations.tst</code> omits <span class="Math">v=wb</span> in the Freyd example and <span class="Math">v=xc+by</span> in the Adelman example. Both diagrams still commute, but their classes now survive in all three quotients.</p>
+
+<p><a id="X863750AE82F82A76" name="X863750AE82F82A76"></a></p>
+
+<h4>5.4 <span class="Heading">Graded rows over an exterior algebra</span></h4>
+
+<p>What happens to multiplication by an exterior generator when we pass to a cokernel? We compute two maps between the same graded modules, first in the Freyd category and then in its two stable models. The script <code class="file">examples/ExteriorAlgebra.g</code> requires Singular and the <strong class="pkg">GAP</strong> package <strong class="pkg">IO</strong>.</p>
+
+<p><a id="X8133C4DE872C4957" name="X8133C4DE872C4957"></a></p>
+
+<h5>5.4-1 <span class="Heading">Two maps between shifted presentations</span></h5>
+
+<p>Let <span class="Math">\Lambda=\bigwedge_{\mathbf Q}(e,f)</span> with both generators in degree <span class="Math">-1</span>. We construct it as the Koszul dual of the standard graded polynomial ring <span class="Math">\mathbf Q[x,y]</span>. Write <span class="Math">P_i</span> for the rank-one graded row with shift <span class="Math">i</span>. Right multiplication by <span class="Math">e</span> and <span class="Math">f</span> gives degree-zero maps <span class="Math">e_i,f_i:P_{i+1}\to P_i</span>.</p>
+
+
+<div class="example"><pre>
+#@if Filename( DirectoriesSystemPrograms( ), "Singular" ) &lt;&gt; fail
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "FunctorCategories", false );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "StableCategories", false );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "FreydCategoriesForCAP", false );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">showBanners := HOMALG_IO.show_banners;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">HOMALG_IO.show_banners := false;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">QQ := HomalgFieldOfRationalsInSingular( );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">P := GradedRing( QQ * "x,y" );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">SetWeightsOfIndeterminates( P, [ [ 1 ], [ 1 ] ] );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">R := KoszulDualRing( P, "e,f" );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">HOMALG_IO.show_banners := showBanners;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">WeightsOfIndeterminates( R );</span>
+[ -1, -1 ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">V := CategoryOfGradedRows( R );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">row := n -&gt; GradedRow( [ [ [ n ], 1 ] ], R );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">entry := { n, var } -&gt; GradedRowOrColumnMorphism(</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    row( n + 1 ), HomalgMatrix( var, 1, 1, R ), row( n ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">e0 := entry( 0, "e" );;  e1 := entry( 1, "e" );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">f0 := entry( 0, "f" );;  f1 := entry( 1, "f" );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( [ e0, e1, f0, f1 ], IsWellDefined );</span>
+[ true, true, true, true ]
+#@fi
+</pre></div>
+
+<p>Put <span class="Math">M_i=\mathrm{coker}(e_i)</span>. Thus <span class="Math">M_i</span> is a shift of the graded left module <span class="Math">\Lambda/\Lambda e</span>. To see why both <span class="Math">e_0</span> and <span class="Math">f_0</span> induce maps <span class="Math">M_1\to M_0</span>, consider the squares</p>
+
+<p>Both squares go from the presentation e₁ to e₀. Their vertical pairs are (0,e₀) and (−f₁,f₀). The first square commutes because <span class="Math">e^2=0</span>. In the second, <span class="Math">e_1 f_0=-f_1 e_0</span> because <span class="Math">ef=-fe</span>. The minus sign matters since <span class="Math">ef</span> is nonzero over <span class="Math">\mathbf Q</span>.</p>
+
+
+<div class="example"><pre>
+#@if Filename( DirectoriesSystemPrograms( ), "Singular" ) &lt;&gt; fail
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">eq := IsCongruentForMorphisms;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[ IsZeroForMorphisms( PreCompose( e1, e0 ) ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">  IsZeroForMorphisms( PreCompose( e1, f0 ) ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">  eq( PreCompose( e1, f0 ), PreCompose( -f1, e0 ) ) ];</span>
+[ true, false, true ]
+#@fi
+</pre></div>
+
+<p>The Freyd category of graded rows is the category of finitely presented graded left <span class="Math">\Lambda</span>-modules. Let <span class="Math">\alpha</span> and <span class="Math">\beta</span> be the maps represented by <span class="Math">e_0</span> and <span class="Math">f_0</span>, respectively. The first sends the class of <span class="Math">1</span> to the class of <span class="Math">e</span>, which is zero in <span class="Math">M_0</span>. The second sends it to the class of <span class="Math">f</span>, which is nonzero since <span class="Math">f\notin\Lambda e</span>.</p>
+
+
+<div class="example"><pre>
+#@if Filename( DirectoriesSystemPrograms( ), "Singular" ) &lt;&gt; fail
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">D := FreydCategory( V );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">M0 := FreydCategoryObject( e0 );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">M1 := FreydCategoryObject( e1 );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">alpha := FreydCategoryMorphism( M1, e0, M0 );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">beta := FreydCategoryMorphism( M1, f0, M0 );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( [ alpha, beta ], IsWellDefined );</span>
+[ true, true ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( [ alpha, beta ], IsZeroForMorphisms );</span>
+[ true, false ]
+#@fi
+</pre></div>
+
+<p><a id="X84EA7AFF8317502D" name="X84EA7AFF8317502D"></a></p>
+
+<h5>5.4-2 <span class="Heading">The first syzygy</span></h5>
+
+<p>Before taking the quotient of the target, the same <span class="Math">e_0</span> induces a monomorphism <span class="Math">i:M_1\to P_0</span>. Indeed, an element of <span class="Math">\Lambda</span> is killed by right multiplication by <span class="Math">e</span> exactly when it belongs to <span class="Math">\Lambda e</span>. Thus <span class="Math">\ker(e_0)=\mathrm{im}(e_1)</span>, giving the short exact sequence</p>
+
+<p class="pcenter">0\longrightarrow M_1\stackrel{i}{\longrightarrow}P_0
+ \stackrel{p}{\longrightarrow}M_0\longrightarrow 0.</p>
+
+<p>In particular <span class="Math">ip=\alpha</span>. We check that the induced map <span class="Math">M_1\to\ker(p)</span> is an isomorphism.</p>
+
+
+<div class="example"><pre>
+#@if Filename( DirectoriesSystemPrograms( ), "Singular" ) &lt;&gt; fail
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">P0 := AsFreydCategoryObject( row( 0 ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">i := FreydCategoryMorphism( M1, e0, P0 );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">p := FreydCategoryMorphism( P0, IdentityMorphism( row( 0 ) ), M0 );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[ IsWellDefined( i ), IsWellDefined( p ), eq( PreCompose( i, p ), alpha ) ];</span>
+[ true, true, true ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[ IsMonomorphism( i ), IsEpimorphism( p ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">  IsIsomorphism( KernelLift( p, i ) ) ];</span>
+[ true, true, true ]
+#@fi
+</pre></div>
+
+<p>The first syzygy of <span class="Math">M_0</span> is therefore a grading shift of <span class="Math">M_0</span>. Repeating the calculation gives a graded free resolution with multiplication by <span class="Math">e</span> at every step.</p>
+
+<p><a id="X79B2DF917FA247D1" name="X79B2DF917FA247D1"></a></p>
+
+<h5>5.4-3 <span class="Heading">The two squares in the stable models</span></h5>
+
+<p>Return to the category of arrows between graded rows. Its objects <code class="code">X1</code> and <code class="code">X0</code> are the presentations <span class="Math">e_1</span> and <span class="Math">e_0</span>. Both squares are nonzero here.</p>
+
+
+<div class="example"><pre>
+#@if Filename( DirectoriesSystemPrograms( ), "Singular" ) &lt;&gt; fail
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">C := FreydPresentationCategory( V );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">asArrow := r -&gt; CreatePreSheafByValues( C,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Pair( [ Source( r ), Target( r ) ], [ r ] ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">X1 := asArrow( e1 );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">X0 := asArrow( e0 );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">a := CreatePreSheafMorphismByValues( C, X1,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    [ ZeroMorphism( row( 2 ), row( 1 ) ), e0 ], X0 );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">b := CreatePreSheafMorphismByValues( C, X1, [ -f1, f0 ], X0 );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( [ a, b ], IsWellDefined );</span>
+[ true, true ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( [ a, b ], IsZeroForMorphisms );</span>
+[ false, false ]
+#@fi
+</pre></div>
+
+<p>For the first square the right component factors through the target relation as <span class="Math">e_0=1_{P_1}e_0</span>. In the lifting construction the remaining difference is <span class="Math">0-e_1</span>, which factors through a weak kernel of <span class="Math">e_0</span>. We check that the intermediate arrows are split epimorphisms and that the two factorizations recover the original square.</p>
+
+
+<div class="example"><pre>
+#@if Filename( DirectoriesSystemPrograms( ), "Singular" ) &lt;&gt; fail
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[ IsLiftingObject( LiftingObject( X0 ) ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">  IsColiftingObject( ColiftingObject( X1 ) ) ];</span>
+[ true, true ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">l := WitnessForBeingLiftableAlongMorphismFromLiftingObject( a );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">h := WitnessForBeingColiftableAlongMorphismToColiftingObject( a );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[ IsWellDefined( l ), IsWellDefined( h ) ];</span>
+[ true, true ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[ eq( PreCompose( l, MorphismFromLiftingObject( X0 ) ), a ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">  eq( PreCompose( MorphismToColiftingObject( X1 ), h ), a ) ];</span>
+[ true, true ]
+#@fi
+</pre></div>
+
+<p>In both stable models we divide out the ideal of squares that factor through split epimorphisms. Only the first square becomes zero. The comparison functors send the two classes to <span class="Math">\alpha</span> and <span class="Math">\beta</span> in the Freyd category.</p>
+
+
+<div class="example"><pre>
+#@if Filename( DirectoriesSystemPrograms( ), "Singular" ) &lt;&gt; fail
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Sc := FreydCategoryAsStableCategory( V, "colifting" );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Sl := FreydCategoryAsStableCategory( V, "lifting" );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( [ Sc, Sl ], S -&gt; [ IsZeroForMorphisms( a / S ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">                         IsZeroForMorphisms( b / S ) ] );</span>
+[ [ true, false ], [ true, false ] ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Fc := StableFreydEquivalence( Sc );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Fl := StableFreydEquivalence( Sl );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[ eq( Fc( a / Sc ), alpha ), eq( Fc( b / Sc ), beta ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">  eq( Fl( a / Sl ), alpha ), eq( Fl( b / Sl ), beta ) ];</span>
+[ true, true, true, true ]
+#@fi
+</pre></div>
+
+
+<div class="chlinkprevnextbot">&nbsp;<a href="chap0.html">[Top of Book]</a>&nbsp;  <a href="chap0.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap4.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chap6.html">[Next Chapter]</a>&nbsp;  </div>
+
+
+<div class="chlinkbot"><span class="chlink1">Goto Chapter: </span><a href="chap0.html">Top</a>  <a href="chap1.html">1</a>  <a href="chap2.html">2</a>  <a href="chap3.html">3</a>  <a href="chap4.html">4</a>  <a href="chap5.html">5</a>  <a href="chap6.html">6</a>  <a href="chap7.html">7</a>  <a href="chap8.html">8</a>  <a href="chap9.html">9</a>  <a href="chap10.html">10</a>  <a href="chap11.html">11</a>  <a href="chapInd.html">Ind</a>  </div>
+
+<hr />
+<p class="foot">generated by <a href="https://www.math.rwth-aachen.de/~Frank.Luebeck/GAPDoc">GAPDoc2HTML</a></p>
+</body>
+</html>

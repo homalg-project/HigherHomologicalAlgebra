@@ -8,7 +8,7 @@
 <script type="text/javascript"
   src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
 </script>
-<title>GAP (StableCategories) - Chapter 4: Bibliography</title>
+<title>GAP (StableCategories) - Chapter 4: Computing stable Hom objects</title>
 <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
 <meta name="generator" content="GAPDoc2HTML" />
 <link rel="stylesheet" type="text/css" href="manual.css" />
@@ -18,26 +18,144 @@
 <body class="chap4"  onload="jscontent()">
 
 
-<div class="chlinktop"><span class="chlink1">Goto Chapter: </span><a href="chap0_mj.html">Top</a>  <a href="chap1_mj.html">1</a>  <a href="chap2_mj.html">2</a>  <a href="chap3_mj.html">3</a>  <a href="chap4_mj.html">4</a>  <a href="chapInd_mj.html">Ind</a>  </div>
+<div class="chlinktop"><span class="chlink1">Goto Chapter: </span><a href="chap0_mj.html">Top</a>  <a href="chap1_mj.html">1</a>  <a href="chap2_mj.html">2</a>  <a href="chap3_mj.html">3</a>  <a href="chap4_mj.html">4</a>  <a href="chap5_mj.html">5</a>  <a href="chap6_mj.html">6</a>  <a href="chap7_mj.html">7</a>  <a href="chap8_mj.html">8</a>  <a href="chap9_mj.html">9</a>  <a href="chap10_mj.html">10</a>  <a href="chap11_mj.html">11</a>  <a href="chapInd_mj.html">Ind</a>  </div>
 
-<div class="chlinkprevnexttop">&nbsp;<a href="chap0_mj.html">[Top of Book]</a>&nbsp;  <a href="chap0_mj.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap3_mj.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chapInd_mj.html">[Next Chapter]</a>&nbsp;  </div>
+<div class="chlinkprevnexttop">&nbsp;<a href="chap0_mj.html">[Top of Book]</a>&nbsp;  <a href="chap0_mj.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap3_mj.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chap5_mj.html">[Next Chapter]</a>&nbsp;  </div>
 
 <p id="mathjaxlink" class="pcenter"><a href="chap4.html">[MathJax off]</a></p>
-<p><a id="X7A6F98FD85F02BFE" name="X7A6F98FD85F02BFE"></a></p>
-<div class="ChapSects"><a href="chap4_mj.html#X7A6F98FD85F02BFE">4 <span class="Heading">Bibliography</span></a>
+<p><a id="X7B56E94F7B000678" name="X7B56E94F7B000678"></a></p>
+<div class="ChapSects"><a href="chap4_mj.html#X7B56E94F7B000678">4 <span class="Heading">Computing stable Hom objects</span></a>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap4_mj.html#X7EA92710836634E5">4.1 <span class="Heading">From a zero test to a Hom object</span></a>
+</span>
+</div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap4_mj.html#X7BFE0FFF83ED2108">4.2 <span class="Heading">Functoriality of the quotient</span></a>
+</span>
+</div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap4_mj.html#X7D4F596C79A32D47">4.3 <span class="Heading">Interpreting a stable morphism</span></a>
+</span>
+</div>
 </div>
 
-<h3>4 <span class="Heading">Bibliography</span></h3>
+<h3>4 <span class="Heading">Computing stable Hom objects</span></h3>
 
-<p>See the PDF version of this manual.</p>
+<p><a id="X7EA92710836634E5" name="X7EA92710836634E5"></a></p>
 
-<p>See the PDF version of this manual.</p>
+<h4>4.1 <span class="Heading">From a zero test to a Hom object</span></h4>
+
+<p>The quotient construction decides whether two morphisms agree. To compute with a whole morphism space, one needs a presentation of the subgroup killed by the quotient. A right approximation of the target or a left approximation of the source supplies precisely this data.</p>
+
+<p>We follow Construction 4.20, Theorem 4.23 and Corollary 4.24 in Section 4.3 of the thesis. A Hom structure on <span class="SimpleMath">\(\mathcal C\)</span> consists of a distinguished object <span class="SimpleMath">\(I\)</span> in a category <span class="SimpleMath">\(\mathcal D\)</span>, a bifunctor <span class="SimpleMath">\(H:\mathcal C^{\mathrm{op}}\times\mathcal C\to\mathcal D\)</span> and natural bijections</p>
+
+<p class="center">\[\nu_{X,Y}:\mathrm{Hom}_{\mathcal C}(X,Y)\longrightarrow
+ \mathrm{Hom}_{\mathcal D}(I,H(X,Y)).\]</p>
+
+<p>Here <span class="SimpleMath">\(\mathcal D\)</span> is abelian and the structure is additive. The distinguished object <span class="SimpleMath">\(I\)</span> must be projective and <span class="SimpleMath">\(\mathrm{Hom}_{\mathcal D}(I,-)\)</span> must be faithful. Thus <span class="SimpleMath">\(I\)</span> is a projective generator. The constructors check projectivity and the availability of the required operations. Faithfulness is a hypothesis on the input and is not tested by the package.</p>
+
+<p>For stable objects represented by <span class="SimpleMath">\(X,Y\)</span>, the relation map <span class="SimpleMath">\(r_{X,Y}\)</span> has target <span class="SimpleMath">\(H(X,Y)\)</span>. The two systems give different formulas.</p>
 
 
-<div class="chlinkprevnextbot">&nbsp;<a href="chap0_mj.html">[Top of Book]</a>&nbsp;  <a href="chap0_mj.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap3_mj.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chapInd_mj.html">[Next Chapter]</a>&nbsp;  </div>
+<ul>
+<li><p>For a right approximation <span class="SimpleMath">\(p_Y:L_Y\to Y\)</span>, use <span class="SimpleMath">\(r_{X,Y}=H(1_X,p_Y):H(X,L_Y)\to H(X,Y)\)</span>.</p>
+
+</li>
+<li><p>For a left approximation <span class="SimpleMath">\(i_X:X\to Q_X\)</span>, use <span class="SimpleMath">\(r_{X,Y}=H(i_X,1_Y):H(Q_X,Y)\to H(X,Y)\)</span>.</p>
+
+</li>
+</ul>
+<p>The stable Hom object <span class="SimpleMath">\(\underline H(X,Y)\)</span> is the cokernel of <span class="SimpleMath">\(r_{X,Y}\)</span>. Write <span class="SimpleMath">\(\pi_{X,Y}\)</span> for its projection. Applying <span class="SimpleMath">\(\mathrm{Hom}_{\mathcal D}(I,-)\)</span> to this cokernel presentation preserves exactness by projectivity. Under <span class="SimpleMath">\(\nu\)</span> the image of the relation map consists precisely of morphisms factoring through the distinguished class. The resulting quotient therefore represents stable morphisms.</p>
+
+<p><a id="X7BFE0FFF83ED2108" name="X7BFE0FFF83ED2108"></a></p>
+
+<h4>4.2 <span class="Heading">Functoriality of the quotient</span></h4>
+
+<p>Let <span class="SimpleMath">\(f:A\to X\)</span> and <span class="SimpleMath">\(g:Y\to B\)</span>. For the lifting quotient choose <span class="SimpleMath">\(u:L_Y\to L_B\)</span> with <span class="SimpleMath">\(u p_B=p_Y g\)</span>. Applying <span class="SimpleMath">\(H\)</span> gives the left square. The right square defines the map on cokernels.</p>
+
+<p class="center">\[
+ \begin{array}{ccccc}
+ H(X,L_Y) &amp; \stackrel{H(1,p_Y)}{\longrightarrow} &amp; H(X,Y) &amp; \stackrel{\pi_{X,Y}}{\longrightarrow} &amp; \underline H(X,Y)\\
+ {\scriptstyle H(f,u)}\big\downarrow\phantom{{\scriptstyle H(f,u)}} &amp;&amp; \phantom{{\scriptstyle H(f,g)}}\big\downarrow{\scriptstyle H(f,g)} &amp;&amp; \phantom{{\scriptstyle \underline H([f],[g])}}\big\downarrow{\scriptstyle \underline H([f],[g])}\\
+ H(A,L_B) &amp; \stackrel{H(1,p_B)}{\longrightarrow} &amp; H(A,B) &amp; \stackrel{\pi_{A,B}}{\longrightarrow} &amp; \underline H(A,B)
+ \end{array}
+ \]</p>
+
+<p>In the colifting quotient instead choose <span class="SimpleMath">\(v:Q_A\to Q_X\)</span> with <span class="SimpleMath">\(i_A v=f i_X\)</span>. The first argument of <span class="SimpleMath">\(H\)</span> is contravariant, so the left vertical arrow goes from <span class="SimpleMath">\(H(Q_X,Y)\)</span> to <span class="SimpleMath">\(H(Q_A,B)\)</span>.</p>
+
+<p class="center">\[
+ \begin{array}{ccccc}
+ H(Q_X,Y) &amp; \stackrel{H(i_X,1)}{\longrightarrow} &amp; H(X,Y) &amp; \stackrel{\pi_{X,Y}}{\longrightarrow} &amp; \underline H(X,Y)\\
+ {\scriptstyle H(v,g)}\big\downarrow\phantom{{\scriptstyle H(v,g)}} &amp;&amp; \phantom{{\scriptstyle H(f,g)}}\big\downarrow{\scriptstyle H(f,g)} &amp;&amp; \phantom{{\scriptstyle \underline H([f],[g])}}\big\downarrow{\scriptstyle \underline H([f],[g])}\\
+ H(Q_A,B) &amp; \stackrel{H(i_A,1)}{\longrightarrow} &amp; H(A,B) &amp; \stackrel{\pi_{A,B}}{\longrightarrow} &amp; \underline H(A,B)
+ \end{array}
+ \]</p>
+
+<p>The right vertical map is independent of the completion since the top projection is epic. Composing on either side preserves the factorization ideal. Changing <span class="SimpleMath">\(f\)</span> or <span class="SimpleMath">\(g\)</span> by a map in the ideal therefore leaves the induced action on maps from <span class="SimpleMath">\(I\)</span> unchanged. Faithfulness gives equality in <span class="SimpleMath">\(\mathcal D\)</span>.</p>
+
+<p><a id="X7D4F596C79A32D47" name="X7D4F596C79A32D47"></a></p>
+
+<h4>4.3 <span class="Heading">Interpreting a stable morphism</span></h4>
+
+<p>For a stable map <code class="code">f</code>, CAP interprets its representative via <span class="SimpleMath">\(\nu\)</span> and postcomposes with <span class="SimpleMath">\(\pi\)</span>. Conversely it lifts a map from <span class="SimpleMath">\(I\)</span> through <span class="SimpleMath">\(\pi\)</span> using <code class="code">ProjectiveLift</code> or <code class="code">Lift</code>, then applies the inverse ambient interpretation and takes the stable class. Two lifts differ by an element of the image of the relation map. In <code class="file">examples/StableHom.g</code> we use the simple module <span class="SimpleMath">\(M\)</span> over the dual numbers and its projective cover <span class="SimpleMath">\(P\)</span>.</p>
 
 
-<div class="chlinkbot"><span class="chlink1">Goto Chapter: </span><a href="chap0_mj.html">Top</a>  <a href="chap1_mj.html">1</a>  <a href="chap2_mj.html">2</a>  <a href="chap3_mj.html">3</a>  <a href="chap4_mj.html">4</a>  <a href="chapInd_mj.html">Ind</a>  </div>
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "FunctorCategories", false );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "StableCategories", false );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">k := HomalgFieldOfRationals( );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">B := k[PathCategory( FinQuiver( "homManual(v)[x:v-&gt;v]" ) )];;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">A := AlgebroidFromDataTables( B / [ B.x^2 ] );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">C := PreSheaves( A : check_admissibility := true, FinalizeCategory := false );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">AddExactStructureFromAbelianCategory( C );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">AddFrobeniusStructure( C, MonomorphismIntoInjectiveEnvelopeObject,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">                      EpimorphismFromProjectiveCoverObject );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Finalize( C );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">S := StableCategoryOfFrobeniusCategory( C );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">V := 1 / Target( C );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">M := CreatePreSheafByValues( C, Pair( [ V ], [ ZeroMorphism( V, V ) ] ) );;</span>
+</pre></div>
+
+<p>Let <span class="SimpleMath">\(f\)</span> be the stable class of the projector onto <span class="SimpleMath">\(M\)</span> in <span class="SimpleMath">\(M\oplus P\)</span>. Compare the dimensions before and after passing to the quotient.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">P := Source( DeflationFromSomeExactProjectiveObject( M ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">MP := DirectSum( [ M, P ] );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">i := InjectionOfCofactorOfDirectSum( [ M, P ], 1 );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">p := ProjectionInFactorOfDirectSum( [ M, P ], 1 );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">f := PreCompose( p, i ) / S;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[ Length( BasisOfExternalHom( MP, MP ) ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">  Length( BasisOfExternalHom( MP / S, MP / S ) ) ];</span>
+[ 5, 1 ]
+</pre></div>
+
+<p>Check that the quotient projection kills the relation and that interpreting the class in both directions recovers <code class="code">f</code>.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">src := Source( f );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">dst := Target( f );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">r := StableHomRelation( src, dst );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">q := StableHomProjection( src, dst );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsZeroForMorphisms( PreCompose( r, q ) );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsEqualForObjects( Target( q ), HomomorphismStructureOnObjects( src, dst ) );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">v := InterpretMorphismAsMorphismFromDistinguishedObjectToHomomorphismStructure(</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">         f );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">g := InterpretMorphismFromDistinguishedObjectToHomomorphismStructureAsMorphism(</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">         src, dst, v );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsCongruentForMorphisms( f, g );</span>
+true
+</pre></div>
+
+<p>These operations are installed automatically for lifting, colifting and Frobenius quotients when the required computations are available. A bare ideal membership predicate does not provide the relation map.</p>
+
+<p>The identity and the projector onto <span class="SimpleMath">\(M\)</span> have distinct representatives but the same image under <span class="SimpleMath">\(\pi\)</span>. The separate script <code class="file">tst/StableHom.tst</code> verifies the functoriality square using the inclusion and projection of <span class="SimpleMath">\(M\)</span> in all three quotients.</p>
+
+
+<div class="chlinkprevnextbot">&nbsp;<a href="chap0_mj.html">[Top of Book]</a>&nbsp;  <a href="chap0_mj.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap3_mj.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chap5_mj.html">[Next Chapter]</a>&nbsp;  </div>
+
+
+<div class="chlinkbot"><span class="chlink1">Goto Chapter: </span><a href="chap0_mj.html">Top</a>  <a href="chap1_mj.html">1</a>  <a href="chap2_mj.html">2</a>  <a href="chap3_mj.html">3</a>  <a href="chap4_mj.html">4</a>  <a href="chap5_mj.html">5</a>  <a href="chap6_mj.html">6</a>  <a href="chap7_mj.html">7</a>  <a href="chap8_mj.html">8</a>  <a href="chap9_mj.html">9</a>  <a href="chap10_mj.html">10</a>  <a href="chap11_mj.html">11</a>  <a href="chapInd_mj.html">Ind</a>  </div>
 
 <hr />
 <p class="foot">generated by <a href="https://www.math.rwth-aachen.de/~Frank.Luebeck/GAPDoc">GAPDoc2HTML</a></p>

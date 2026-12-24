@@ -1,0 +1,668 @@
+  
+  [1X10 [33X[0;0YMethod installation[133X[101X
+  
+  
+  [1X10.1 [33X[0;0YInstalling lifting and colifting operations[133X[101X
+  
+  [1X10.1-1 AddColiftingMorphism[101X
+  
+  [33X[1;0Y[29X[2XAddColiftingMorphism[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddColiftingMorphism[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given  function [23XF[123X to the category for the basic operation [10XColiftingMorphism[110X.
+  Optionally,  a  weight  (default: 100) can be specified which should roughly
+  correspond  to  the computational complexity of the function (lower weight =
+  less    complex    =    faster    execution).    [23XF:    (    f    )   \mapsto
+  \mathtt{ColiftingMorphism}(f)[123X.[133X
+  
+  [1X10.1-2 AddColiftingMorphismWithGivenColiftingObjects[101X
+  
+  [33X[1;0Y[29X[2XAddColiftingMorphismWithGivenColiftingObjects[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddColiftingMorphismWithGivenColiftingObjects[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given    function    [23XF[123X   to   the   category   for   the   basic   operation
+  [10XColiftingMorphismWithGivenColiftingObjects[110X.  Optionally,  a weight (default:
+  100)  can  be specified which should roughly correspond to the computational
+  complexity of the function (lower weight = less complex = faster execution).
+  [23XF:          (          U,          f,          V          )          \mapsto
+  \mathtt{ColiftingMorphismWithGivenColiftingObjects}(U, f, V)[123X.[133X
+  
+  [1X10.1-3 AddColiftingObject[101X
+  
+  [33X[1;0Y[29X[2XAddColiftingObject[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddColiftingObject[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given  function  [23XF[123X  to the category for the basic operation [10XColiftingObject[110X.
+  Optionally,  a  weight  (default: 100) can be specified which should roughly
+  correspond  to  the computational complexity of the function (lower weight =
+  less    complex    =    faster    execution).    [23XF:    (    A    )   \mapsto
+  \mathtt{ColiftingObject}(A)[123X.[133X
+  
+  [1X10.1-4 AddIsColiftableAlongMorphismToColiftingObject[101X
+  
+  [33X[1;0Y[29X[2XAddIsColiftableAlongMorphismToColiftingObject[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddIsColiftableAlongMorphismToColiftingObject[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given    function    [23XF[123X   to   the   category   for   the   basic   operation
+  [10XIsColiftableAlongMorphismToColiftingObject[110X.  Optionally,  a weight (default:
+  100)  can  be specified which should roughly correspond to the computational
+  complexity of the function (lower weight = less complex = faster execution).
+  [23XF: ( f ) \mapsto \mathtt{IsColiftableAlongMorphismToColiftingObject}(f)[123X.[133X
+  
+  [1X10.1-5 AddIsColiftingObject[101X
+  
+  [33X[1;0Y[29X[2XAddIsColiftingObject[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddIsColiftingObject[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given  function [23XF[123X to the category for the basic operation [10XIsColiftingObject[110X.
+  Optionally,  a  weight  (default: 100) can be specified which should roughly
+  correspond  to  the computational complexity of the function (lower weight =
+  less    complex    =    faster    execution).    [23XF:    (    A    )   \mapsto
+  \mathtt{IsColiftingObject}(A)[123X.[133X
+  
+  [1X10.1-6 AddIsLiftableAlongMorphismFromLiftingObject[101X
+  
+  [33X[1;0Y[29X[2XAddIsLiftableAlongMorphismFromLiftingObject[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddIsLiftableAlongMorphismFromLiftingObject[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given    function    [23XF[123X   to   the   category   for   the   basic   operation
+  [10XIsLiftableAlongMorphismFromLiftingObject[110X.  Optionally,  a  weight  (default:
+  100)  can  be specified which should roughly correspond to the computational
+  complexity of the function (lower weight = less complex = faster execution).
+  [23XF: ( f ) \mapsto \mathtt{IsLiftableAlongMorphismFromLiftingObject}(f)[123X.[133X
+  
+  [1X10.1-7 AddIsLiftingObject[101X
+  
+  [33X[1;0Y[29X[2XAddIsLiftingObject[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddIsLiftingObject[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given  function  [23XF[123X  to the category for the basic operation [10XIsLiftingObject[110X.
+  Optionally,  a  weight  (default: 100) can be specified which should roughly
+  correspond  to  the computational complexity of the function (lower weight =
+  less    complex    =    faster    execution).    [23XF:    (    A    )   \mapsto
+  \mathtt{IsLiftingObject}(A)[123X.[133X
+  
+  [1X10.1-8 AddLiftingMorphism[101X
+  
+  [33X[1;0Y[29X[2XAddLiftingMorphism[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddLiftingMorphism[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given  function  [23XF[123X  to the category for the basic operation [10XLiftingMorphism[110X.
+  Optionally,  a  weight  (default: 100) can be specified which should roughly
+  correspond  to  the computational complexity of the function (lower weight =
+  less    complex    =    faster    execution).    [23XF:    (    f    )   \mapsto
+  \mathtt{LiftingMorphism}(f)[123X.[133X
+  
+  [1X10.1-9 AddLiftingMorphismWithGivenLiftingObjects[101X
+  
+  [33X[1;0Y[29X[2XAddLiftingMorphismWithGivenLiftingObjects[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddLiftingMorphismWithGivenLiftingObjects[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given    function    [23XF[123X   to   the   category   for   the   basic   operation
+  [10XLiftingMorphismWithGivenLiftingObjects[110X.  Optionally, a weight (default: 100)
+  can  be  specified  which  should  roughly  correspond  to the computational
+  complexity of the function (lower weight = less complex = faster execution).
+  [23XF: ( U, f, V ) \mapsto \mathtt{LiftingMorphismWithGivenLiftingObjects}(U, f,
+  V)[123X.[133X
+  
+  [1X10.1-10 AddLiftingObject[101X
+  
+  [33X[1;0Y[29X[2XAddLiftingObject[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddLiftingObject[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given  function  [23XF[123X  to  the  category for the basic operation [10XLiftingObject[110X.
+  Optionally,  a  weight  (default: 100) can be specified which should roughly
+  correspond  to  the computational complexity of the function (lower weight =
+  less    complex    =    faster    execution).    [23XF:    (    A    )   \mapsto
+  \mathtt{LiftingObject}(A)[123X.[133X
+  
+  [1X10.1-11 AddMorphismFromLiftingObject[101X
+  
+  [33X[1;0Y[29X[2XAddMorphismFromLiftingObject[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddMorphismFromLiftingObject[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given    function    [23XF[123X   to   the   category   for   the   basic   operation
+  [10XMorphismFromLiftingObject[110X.  Optionally,  a  weight  (default:  100)  can  be
+  specified which should roughly correspond to the computational complexity of
+  the  function  (lower  weight  =  less complex = faster execution). [23XF: ( A )
+  \mapsto \mathtt{MorphismFromLiftingObject}(A)[123X.[133X
+  
+  [1X10.1-12 AddMorphismFromLiftingObjectWithGivenLiftingObject[101X
+  
+  [33X[1;0Y[29X[2XAddMorphismFromLiftingObjectWithGivenLiftingObject[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddMorphismFromLiftingObjectWithGivenLiftingObject[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given    function    [23XF[123X   to   the   category   for   the   basic   operation
+  [10XMorphismFromLiftingObjectWithGivenLiftingObject[110X.    Optionally,   a   weight
+  (default:  100)  can  be  specified  which  should roughly correspond to the
+  computational  complexity  of  the  function  (lower weight = less complex =
+  faster       execution).       [23XF:       (      A,      U      )      \mapsto
+  \mathtt{MorphismFromLiftingObjectWithGivenLiftingObject}(A, U)[123X.[133X
+  
+  [1X10.1-13 AddMorphismToColiftingObject[101X
+  
+  [33X[1;0Y[29X[2XAddMorphismToColiftingObject[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddMorphismToColiftingObject[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given    function    [23XF[123X   to   the   category   for   the   basic   operation
+  [10XMorphismToColiftingObject[110X.  Optionally,  a  weight  (default:  100)  can  be
+  specified which should roughly correspond to the computational complexity of
+  the  function  (lower  weight  =  less complex = faster execution). [23XF: ( A )
+  \mapsto \mathtt{MorphismToColiftingObject}(A)[123X.[133X
+  
+  [1X10.1-14 AddMorphismToColiftingObjectWithGivenColiftingObject[101X
+  
+  [33X[1;0Y[29X[2XAddMorphismToColiftingObjectWithGivenColiftingObject[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddMorphismToColiftingObjectWithGivenColiftingObject[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given    function    [23XF[123X   to   the   category   for   the   basic   operation
+  [10XMorphismToColiftingObjectWithGivenColiftingObject[110X.   Optionally,   a  weight
+  (default:  100)  can  be  specified  which  should roughly correspond to the
+  computational  complexity  of  the  function  (lower weight = less complex =
+  faster       execution).       [23XF:       (      A,      U      )      \mapsto
+  \mathtt{MorphismToColiftingObjectWithGivenColiftingObject}(A, U)[123X.[133X
+  
+  [1X10.1-15 AddRetractionOfMorphismToColiftingObject[101X
+  
+  [33X[1;0Y[29X[2XAddRetractionOfMorphismToColiftingObject[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddRetractionOfMorphismToColiftingObject[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given    function    [23XF[123X   to   the   category   for   the   basic   operation
+  [10XRetractionOfMorphismToColiftingObject[110X.  Optionally,  a weight (default: 100)
+  can  be  specified  which  should  roughly  correspond  to the computational
+  complexity of the function (lower weight = less complex = faster execution).
+  [23XF: ( A ) \mapsto \mathtt{RetractionOfMorphismToColiftingObject}(A)[123X.[133X
+  
+  [1X10.1-16 AddRetractionOfMorphismToColiftingObjectWithGivenColiftingObject[101X
+  
+  [33X[1;0Y[29X[2XAddRetractionOfMorphismToColiftingObjectWithGivenColiftingObject[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddRetractionOfMorphismToColiftingObjectWithGivenColiftingObject[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given    function    [23XF[123X   to   the   category   for   the   basic   operation
+  [10XRetractionOfMorphismToColiftingObjectWithGivenColiftingObject[110X. Optionally, a
+  weight  (default:  100)  can be specified which should roughly correspond to
+  the  computational complexity of the function (lower weight = less complex =
+  faster       execution).       [23XF:       (      A,      U      )      \mapsto
+  \mathtt{RetractionOfMorphismToColiftingObjectWithGivenColiftingObject}(A,
+  U)[123X.[133X
+  
+  [1X10.1-17 AddSectionOfMorphismFromLiftingObject[101X
+  
+  [33X[1;0Y[29X[2XAddSectionOfMorphismFromLiftingObject[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddSectionOfMorphismFromLiftingObject[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given    function    [23XF[123X   to   the   category   for   the   basic   operation
+  [10XSectionOfMorphismFromLiftingObject[110X.  Optionally, a weight (default: 100) can
+  be specified which should roughly correspond to the computational complexity
+  of  the  function (lower weight = less complex = faster execution). [23XF: ( A )
+  \mapsto \mathtt{SectionOfMorphismFromLiftingObject}(A)[123X.[133X
+  
+  [1X10.1-18 AddSectionOfMorphismFromLiftingObjectWithGivenLiftingObject[101X
+  
+  [33X[1;0Y[29X[2XAddSectionOfMorphismFromLiftingObjectWithGivenLiftingObject[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddSectionOfMorphismFromLiftingObjectWithGivenLiftingObject[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given    function    [23XF[123X   to   the   category   for   the   basic   operation
+  [10XSectionOfMorphismFromLiftingObjectWithGivenLiftingObject[110X.    Optionally,   a
+  weight  (default:  100)  can be specified which should roughly correspond to
+  the  computational complexity of the function (lower weight = less complex =
+  faster       execution).       [23XF:       (      A,      U      )      \mapsto
+  \mathtt{SectionOfMorphismFromLiftingObjectWithGivenLiftingObject}(A, U)[123X.[133X
+  
+  [1X10.1-19 AddWitnessForBeingColiftableAlongMorphismToColiftingObject[101X
+  
+  [33X[1;0Y[29X[2XAddWitnessForBeingColiftableAlongMorphismToColiftingObject[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddWitnessForBeingColiftableAlongMorphismToColiftingObject[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given    function    [23XF[123X   to   the   category   for   the   basic   operation
+  [10XWitnessForBeingColiftableAlongMorphismToColiftingObject[110X.    Optionally,    a
+  weight  (default:  100)  can be specified which should roughly correspond to
+  the  computational complexity of the function (lower weight = less complex =
+  faster        execution).        [23XF:        (        f        )       \mapsto
+  \mathtt{WitnessForBeingColiftableAlongMorphismToColiftingObject}(f)[123X.[133X
+  
+  [1X10.1-20 AddWitnessForBeingLiftableAlongMorphismFromLiftingObject[101X
+  
+  [33X[1;0Y[29X[2XAddWitnessForBeingLiftableAlongMorphismFromLiftingObject[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddWitnessForBeingLiftableAlongMorphismFromLiftingObject[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given    function    [23XF[123X   to   the   category   for   the   basic   operation
+  [10XWitnessForBeingLiftableAlongMorphismFromLiftingObject[110X.  Optionally, a weight
+  (default:  100)  can  be  specified  which  should roughly correspond to the
+  computational  complexity  of  the  function  (lower weight = less complex =
+  faster        execution).        [23XF:        (        f        )       \mapsto
+  \mathtt{WitnessForBeingLiftableAlongMorphismFromLiftingObject}(f)[123X.[133X
+  
+  [33X[0;0YAn  Add-method supplies an implementation to an unfinalized CAP category. In
+  each  entry below the function takes the category as its first argument. The
+  optional weight is used in choosing derivations.[133X
+  
+  
+  [1X10.2 [33X[0;0YInstalling exact operations[133X[101X
+  
+  [1X10.2-1 AddColiftAlongDeflation[101X
+  
+  [33X[1;0Y[29X[2XAddColiftAlongDeflation[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddColiftAlongDeflation[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given    function    [23XF[123X   to   the   category   for   the   basic   operation
+  [10XColiftAlongDeflation[110X.  Optionally,  a weight (default: 100) can be specified
+  which  should  roughly  correspond  to  the  computational complexity of the
+  function  (lower  weight  =  less  complex  = faster execution). [23XF: ( a, b )
+  \mapsto \mathtt{ColiftAlongDeflation}(a, b)[123X.[133X
+  
+  [1X10.2-2 AddColiftAlongInflationIntoSomeExactInjectiveObject[101X
+  
+  [33X[1;0Y[29X[2XAddColiftAlongInflationIntoSomeExactInjectiveObject[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddColiftAlongInflationIntoSomeExactInjectiveObject[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given    function    [23XF[123X   to   the   category   for   the   basic   operation
+  [10XColiftAlongInflationIntoSomeExactInjectiveObject[110X.   Optionally,   a   weight
+  (default:  100)  can  be  specified  which  should roughly correspond to the
+  computational  complexity  of  the  function  (lower weight = less complex =
+  faster        execution).        [23XF:        (        a        )       \mapsto
+  \mathtt{ColiftAlongInflationIntoSomeExactInjectiveObject}(a)[123X.[133X
+  
+  [1X10.2-3 AddDeflationFromSomeExactProjectiveObject[101X
+  
+  [33X[1;0Y[29X[2XAddDeflationFromSomeExactProjectiveObject[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddDeflationFromSomeExactProjectiveObject[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given    function    [23XF[123X   to   the   category   for   the   basic   operation
+  [10XDeflationFromSomeExactProjectiveObject[110X.  Optionally, a weight (default: 100)
+  can  be  specified  which  should  roughly  correspond  to the computational
+  complexity of the function (lower weight = less complex = faster execution).
+  [23XF: ( X ) \mapsto \mathtt{DeflationFromSomeExactProjectiveObject}(X)[123X.[133X
+  
+  [1X10.2-4 AddExactCokernelColift[101X
+  
+  [33X[1;0Y[29X[2XAddExactCokernelColift[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddExactCokernelColift[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given    function    [23XF[123X   to   the   category   for   the   basic   operation
+  [10XExactCokernelColift[110X.  Optionally,  a  weight (default: 100) can be specified
+  which  should  roughly  correspond  to  the  computational complexity of the
+  function  (lower  weight  =  less  complex  = faster execution). [23XF: ( a, b )
+  \mapsto \mathtt{ExactCokernelColift}(a, b)[123X.[133X
+  
+  [1X10.2-5 AddExactCokernelObject[101X
+  
+  [33X[1;0Y[29X[2XAddExactCokernelObject[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddExactCokernelObject[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given    function    [23XF[123X   to   the   category   for   the   basic   operation
+  [10XExactCokernelObject[110X.  Optionally,  a  weight (default: 100) can be specified
+  which  should  roughly  correspond  to  the  computational complexity of the
+  function  (lower weight = less complex = faster execution). [23XF: ( a ) \mapsto
+  \mathtt{ExactCokernelObject}(a)[123X.[133X
+  
+  [1X10.2-6 AddExactCokernelProjection[101X
+  
+  [33X[1;0Y[29X[2XAddExactCokernelProjection[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddExactCokernelProjection[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given    function    [23XF[123X   to   the   category   for   the   basic   operation
+  [10XExactCokernelProjection[110X.   Optionally,   a  weight  (default:  100)  can  be
+  specified which should roughly correspond to the computational complexity of
+  the  function  (lower  weight  =  less complex = faster execution). [23XF: ( a )
+  \mapsto \mathtt{ExactCokernelProjection}(a)[123X.[133X
+  
+  [1X10.2-7 AddExactFiberProduct[101X
+  
+  [33X[1;0Y[29X[2XAddExactFiberProduct[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddExactFiberProduct[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given  function [23XF[123X to the category for the basic operation [10XExactFiberProduct[110X.
+  Optionally,  a  weight  (default: 100) can be specified which should roughly
+  correspond  to  the computational complexity of the function (lower weight =
+  less    complex    =    faster   execution).   [23XF:   (   a,   b   )   \mapsto
+  \mathtt{ExactFiberProduct}(a, b)[123X.[133X
+  
+  [1X10.2-8 AddExactInjectiveColift[101X
+  
+  [33X[1;0Y[29X[2XAddExactInjectiveColift[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddExactInjectiveColift[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given    function    [23XF[123X   to   the   category   for   the   basic   operation
+  [10XExactInjectiveColift[110X.  Optionally,  a weight (default: 100) can be specified
+  which  should  roughly  correspond  to  the  computational complexity of the
+  function  (lower  weight  =  less  complex  = faster execution). [23XF: ( a, b )
+  \mapsto \mathtt{ExactInjectiveColift}(a, b)[123X.[133X
+  
+  [1X10.2-9 AddExactKernelEmbedding[101X
+  
+  [33X[1;0Y[29X[2XAddExactKernelEmbedding[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddExactKernelEmbedding[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given    function    [23XF[123X   to   the   category   for   the   basic   operation
+  [10XExactKernelEmbedding[110X.  Optionally,  a weight (default: 100) can be specified
+  which  should  roughly  correspond  to  the  computational complexity of the
+  function  (lower weight = less complex = faster execution). [23XF: ( a ) \mapsto
+  \mathtt{ExactKernelEmbedding}(a)[123X.[133X
+  
+  [1X10.2-10 AddExactKernelLift[101X
+  
+  [33X[1;0Y[29X[2XAddExactKernelLift[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddExactKernelLift[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given  function  [23XF[123X  to the category for the basic operation [10XExactKernelLift[110X.
+  Optionally,  a  weight  (default: 100) can be specified which should roughly
+  correspond  to  the computational complexity of the function (lower weight =
+  less    complex    =    faster   execution).   [23XF:   (   a,   b   )   \mapsto
+  \mathtt{ExactKernelLift}(a, b)[123X.[133X
+  
+  [1X10.2-11 AddExactKernelObject[101X
+  
+  [33X[1;0Y[29X[2XAddExactKernelObject[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddExactKernelObject[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given  function [23XF[123X to the category for the basic operation [10XExactKernelObject[110X.
+  Optionally,  a  weight  (default: 100) can be specified which should roughly
+  correspond  to  the computational complexity of the function (lower weight =
+  less    complex    =    faster    execution).    [23XF:    (    a    )   \mapsto
+  \mathtt{ExactKernelObject}(a)[123X.[133X
+  
+  [1X10.2-12 AddExactProjectiveLift[101X
+  
+  [33X[1;0Y[29X[2XAddExactProjectiveLift[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddExactProjectiveLift[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given    function    [23XF[123X   to   the   category   for   the   basic   operation
+  [10XExactProjectiveLift[110X.  Optionally,  a  weight (default: 100) can be specified
+  which  should  roughly  correspond  to  the  computational complexity of the
+  function  (lower  weight  =  less  complex  = faster execution). [23XF: ( a, b )
+  \mapsto \mathtt{ExactProjectiveLift}(a, b)[123X.[133X
+  
+  [1X10.2-13 AddExactPushout[101X
+  
+  [33X[1;0Y[29X[2XAddExactPushout[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddExactPushout[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given  function  [23XF[123X  to  the  category  for the basic operation [10XExactPushout[110X.
+  Optionally,  a  weight  (default: 100) can be specified which should roughly
+  correspond  to  the computational complexity of the function (lower weight =
+  less    complex    =    faster   execution).   [23XF:   (   a,   b   )   \mapsto
+  \mathtt{ExactPushout}(a, b)[123X.[133X
+  
+  [1X10.2-14 AddInflationIntoSomeExactInjectiveObject[101X
+  
+  [33X[1;0Y[29X[2XAddInflationIntoSomeExactInjectiveObject[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddInflationIntoSomeExactInjectiveObject[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given    function    [23XF[123X   to   the   category   for   the   basic   operation
+  [10XInflationIntoSomeExactInjectiveObject[110X.  Optionally,  a weight (default: 100)
+  can  be  specified  which  should  roughly  correspond  to the computational
+  complexity of the function (lower weight = less complex = faster execution).
+  [23XF: ( X ) \mapsto \mathtt{InflationIntoSomeExactInjectiveObject}(X)[123X.[133X
+  
+  [1X10.2-15 AddInjectionOfFirstCofactorOfExactPushout[101X
+  
+  [33X[1;0Y[29X[2XAddInjectionOfFirstCofactorOfExactPushout[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddInjectionOfFirstCofactorOfExactPushout[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given    function    [23XF[123X   to   the   category   for   the   basic   operation
+  [10XInjectionOfFirstCofactorOfExactPushout[110X.  Optionally, a weight (default: 100)
+  can  be  specified  which  should  roughly  correspond  to the computational
+  complexity of the function (lower weight = less complex = faster execution).
+  [23XF: ( a, b ) \mapsto \mathtt{InjectionOfFirstCofactorOfExactPushout}(a, b)[123X.[133X
+  
+  [1X10.2-16 AddInjectionOfSecondCofactorOfExactPushout[101X
+  
+  [33X[1;0Y[29X[2XAddInjectionOfSecondCofactorOfExactPushout[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddInjectionOfSecondCofactorOfExactPushout[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given    function    [23XF[123X   to   the   category   for   the   basic   operation
+  [10XInjectionOfSecondCofactorOfExactPushout[110X. Optionally, a weight (default: 100)
+  can  be  specified  which  should  roughly  correspond  to the computational
+  complexity of the function (lower weight = less complex = faster execution).
+  [23XF: ( a, b ) \mapsto \mathtt{InjectionOfSecondCofactorOfExactPushout}(a, b)[123X.[133X
+  
+  [1X10.2-17 AddIsColiftableAlongInflationIntoSomeExactInjectiveObject[101X
+  
+  [33X[1;0Y[29X[2XAddIsColiftableAlongInflationIntoSomeExactInjectiveObject[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddIsColiftableAlongInflationIntoSomeExactInjectiveObject[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given    function    [23XF[123X   to   the   category   for   the   basic   operation
+  [10XIsColiftableAlongInflationIntoSomeExactInjectiveObject[110X. Optionally, a weight
+  (default:  100)  can  be  specified  which  should roughly correspond to the
+  computational  complexity  of  the  function  (lower weight = less complex =
+  faster        execution).        [23XF:        (        a        )       \mapsto
+  \mathtt{IsColiftableAlongInflationIntoSomeExactInjectiveObject}(a)[123X.[133X
+  
+  [1X10.2-18 AddIsConflationPair[101X
+  
+  [33X[1;0Y[29X[2XAddIsConflationPair[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddIsConflationPair[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given  function  [23XF[123X to the category for the basic operation [10XIsConflationPair[110X.
+  Optionally,  a  weight  (default: 100) can be specified which should roughly
+  correspond  to  the computational complexity of the function (lower weight =
+  less    complex    =    faster   execution).   [23XF:   (   a,   b   )   \mapsto
+  \mathtt{IsConflationPair}(a, b)[123X.[133X
+  
+  [1X10.2-19 AddIsDeflation[101X
+  
+  [33X[1;0Y[29X[2XAddIsDeflation[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddIsDeflation[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given  function  [23XF[123X  to  the  category  for  the basic operation [10XIsDeflation[110X.
+  Optionally,  a  weight  (default: 100) can be specified which should roughly
+  correspond  to  the computational complexity of the function (lower weight =
+  less complex = faster execution). [23XF: ( a ) \mapsto \mathtt{IsDeflation}(a)[123X.[133X
+  
+  [1X10.2-20 AddIsExactInjectiveObject[101X
+  
+  [33X[1;0Y[29X[2XAddIsExactInjectiveObject[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddIsExactInjectiveObject[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given    function    [23XF[123X   to   the   category   for   the   basic   operation
+  [10XIsExactInjectiveObject[110X. Optionally, a weight (default: 100) can be specified
+  which  should  roughly  correspond  to  the  computational complexity of the
+  function  (lower weight = less complex = faster execution). [23XF: ( X ) \mapsto
+  \mathtt{IsExactInjectiveObject}(X)[123X.[133X
+  
+  [1X10.2-21 AddIsExactProjectiveObject[101X
+  
+  [33X[1;0Y[29X[2XAddIsExactProjectiveObject[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddIsExactProjectiveObject[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given    function    [23XF[123X   to   the   category   for   the   basic   operation
+  [10XIsExactProjectiveObject[110X.   Optionally,   a  weight  (default:  100)  can  be
+  specified which should roughly correspond to the computational complexity of
+  the  function  (lower  weight  =  less complex = faster execution). [23XF: ( X )
+  \mapsto \mathtt{IsExactProjectiveObject}(X)[123X.[133X
+  
+  [1X10.2-22 AddIsInflation[101X
+  
+  [33X[1;0Y[29X[2XAddIsInflation[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddIsInflation[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given  function  [23XF[123X  to  the  category  for  the basic operation [10XIsInflation[110X.
+  Optionally,  a  weight  (default: 100) can be specified which should roughly
+  correspond  to  the computational complexity of the function (lower weight =
+  less complex = faster execution). [23XF: ( a ) \mapsto \mathtt{IsInflation}(a)[123X.[133X
+  
+  [1X10.2-23 AddIsLiftableAlongDeflationFromSomeExactProjectiveObject[101X
+  
+  [33X[1;0Y[29X[2XAddIsLiftableAlongDeflationFromSomeExactProjectiveObject[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddIsLiftableAlongDeflationFromSomeExactProjectiveObject[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given    function    [23XF[123X   to   the   category   for   the   basic   operation
+  [10XIsLiftableAlongDeflationFromSomeExactProjectiveObject[110X.  Optionally, a weight
+  (default:  100)  can  be  specified  which  should roughly correspond to the
+  computational  complexity  of  the  function  (lower weight = less complex =
+  faster        execution).        [23XF:        (        a        )       \mapsto
+  \mathtt{IsLiftableAlongDeflationFromSomeExactProjectiveObject}(a)[123X.[133X
+  
+  [1X10.2-24 AddLiftAlongDeflationFromSomeExactProjectiveObject[101X
+  
+  [33X[1;0Y[29X[2XAddLiftAlongDeflationFromSomeExactProjectiveObject[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddLiftAlongDeflationFromSomeExactProjectiveObject[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given    function    [23XF[123X   to   the   category   for   the   basic   operation
+  [10XLiftAlongDeflationFromSomeExactProjectiveObject[110X.    Optionally,   a   weight
+  (default:  100)  can  be  specified  which  should roughly correspond to the
+  computational  complexity  of  the  function  (lower weight = less complex =
+  faster        execution).        [23XF:        (        a        )       \mapsto
+  \mathtt{LiftAlongDeflationFromSomeExactProjectiveObject}(a)[123X.[133X
+  
+  [1X10.2-25 AddLiftAlongInflation[101X
+  
+  [33X[1;0Y[29X[2XAddLiftAlongInflation[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddLiftAlongInflation[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given function [23XF[123X to the category for the basic operation [10XLiftAlongInflation[110X.
+  Optionally,  a  weight  (default: 100) can be specified which should roughly
+  correspond  to  the computational complexity of the function (lower weight =
+  less    complex    =    faster   execution).   [23XF:   (   a,   b   )   \mapsto
+  \mathtt{LiftAlongInflation}(a, b)[123X.[133X
+  
+  [1X10.2-26 AddProjectionInFirstFactorOfExactFiberProduct[101X
+  
+  [33X[1;0Y[29X[2XAddProjectionInFirstFactorOfExactFiberProduct[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddProjectionInFirstFactorOfExactFiberProduct[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given    function    [23XF[123X   to   the   category   for   the   basic   operation
+  [10XProjectionInFirstFactorOfExactFiberProduct[110X.  Optionally,  a weight (default:
+  100)  can  be specified which should roughly correspond to the computational
+  complexity of the function (lower weight = less complex = faster execution).
+  [23XF:  (  a, b ) \mapsto \mathtt{ProjectionInFirstFactorOfExactFiberProduct}(a,
+  b)[123X.[133X
+  
+  [1X10.2-27 AddProjectionInSecondFactorOfExactFiberProduct[101X
+  
+  [33X[1;0Y[29X[2XAddProjectionInSecondFactorOfExactFiberProduct[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddProjectionInSecondFactorOfExactFiberProduct[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given    function    [23XF[123X   to   the   category   for   the   basic   operation
+  [10XProjectionInSecondFactorOfExactFiberProduct[110X.  Optionally, a weight (default:
+  100)  can  be specified which should roughly correspond to the computational
+  complexity of the function (lower weight = less complex = faster execution).
+  [23XF:  ( a, b ) \mapsto \mathtt{ProjectionInSecondFactorOfExactFiberProduct}(a,
+  b)[123X.[133X
+  
+  [1X10.2-28 AddUniversalMorphismFromExactPushout[101X
+  
+  [33X[1;0Y[29X[2XAddUniversalMorphismFromExactPushout[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddUniversalMorphismFromExactPushout[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given    function    [23XF[123X   to   the   category   for   the   basic   operation
+  [10XUniversalMorphismFromExactPushout[110X.  Optionally,  a weight (default: 100) can
+  be specified which should roughly correspond to the computational complexity
+  of the function (lower weight = less complex = faster execution). [23XF: ( a, b,
+  c, d ) \mapsto \mathtt{UniversalMorphismFromExactPushout}(a, b, c, d)[123X.[133X
+  
+  [1X10.2-29 AddUniversalMorphismIntoExactFiberProduct[101X
+  
+  [33X[1;0Y[29X[2XAddUniversalMorphismIntoExactFiberProduct[102X( [3XC[103X, [3XF[103X ) [32X operation[133X
+  [33X[1;0Y[29X[2XAddUniversalMorphismIntoExactFiberProduct[102X( [3XC[103X, [3XF[103X, [3Xweight[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ynothing[133X
+  
+  [33X[0;0YThe  arguments  are  a  category [23XC[123X and a function [23XF[123X. This operation adds the
+  given    function    [23XF[123X   to   the   category   for   the   basic   operation
+  [10XUniversalMorphismIntoExactFiberProduct[110X.  Optionally, a weight (default: 100)
+  can  be  specified  which  should  roughly  correspond  to the computational
+  complexity of the function (lower weight = less complex = faster execution).
+  [23XF: ( a, b, c, d ) \mapsto \mathtt{UniversalMorphismIntoExactFiberProduct}(a,
+  b, c, d)[123X.[133X
+  
+  [33X[0;0YProvide  the  basic  operations  for the chosen exact structure. Use derived
+  operations   when  the  ambient  category  already  supports  the  necessary
+  universal constructions.[133X
+  

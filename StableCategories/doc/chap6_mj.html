@@ -1,0 +1,698 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+         "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<script type="text/javascript"
+  src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+<title>GAP (StableCategories) - Chapter 6: The triangulated structure</title>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="generator" content="GAPDoc2HTML" />
+<link rel="stylesheet" type="text/css" href="manual.css" />
+<script src="manual.js" type="text/javascript"></script>
+<script type="text/javascript">overwriteStyle();</script>
+</head>
+<body class="chap6"  onload="jscontent()">
+
+
+<div class="chlinktop"><span class="chlink1">Goto Chapter: </span><a href="chap0_mj.html">Top</a>  <a href="chap1_mj.html">1</a>  <a href="chap2_mj.html">2</a>  <a href="chap3_mj.html">3</a>  <a href="chap4_mj.html">4</a>  <a href="chap5_mj.html">5</a>  <a href="chap6_mj.html">6</a>  <a href="chap7_mj.html">7</a>  <a href="chap8_mj.html">8</a>  <a href="chap9_mj.html">9</a>  <a href="chap10_mj.html">10</a>  <a href="chap11_mj.html">11</a>  <a href="chapInd_mj.html">Ind</a>  </div>
+
+<div class="chlinkprevnexttop">&nbsp;<a href="chap0_mj.html">[Top of Book]</a>&nbsp;  <a href="chap0_mj.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap5_mj.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chap7_mj.html">[Next Chapter]</a>&nbsp;  </div>
+
+<p id="mathjaxlink" class="pcenter"><a href="chap6.html">[MathJax off]</a></p>
+<p><a id="X804CC55C796B08FB" name="X804CC55C796B08FB"></a></p>
+<div class="ChapSects"><a href="chap6_mj.html#X804CC55C796B08FB">6 <span class="Heading">The triangulated structure</span></a>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap6_mj.html#X82A81CA980731F5E">6.1 <span class="Heading">Suspension and its quasi-inverse</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap6_mj.html#X8135F8A3845345AA">6.1-1 <span class="Heading">Constructing both shifts</span></a>
+</span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap6_mj.html#X83C7DBBF826C8C48">6.1-2 <span class="Heading">A running example over the truncated polynomial ring</span></a>
+</span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap6_mj.html#X875E26A77C7912AC">6.1-3 <span class="Heading">The shift adjunction</span></a>
+</span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap6_mj.html#X810BBE64821CD590">6.2 <span class="Heading">Standard cones and exact triangles (TR1)</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap6_mj.html#X7B62C9F678EF1934">6.2-1 <span class="Heading">Changing the injective approximation</span></a>
+</span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap6_mj.html#X7BC04695813F3DDB">6.3 <span class="Heading">Conflations and exact triangles</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap6_mj.html#X84D40A1E861D3983">6.3-1 <span class="Heading">What the connecting morphism measures</span></a>
+</span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap6_mj.html#X7A08895F8323FD23">6.3-2 <span class="Heading">Why the triangle ends in the negative of the cokernel map</span></a>
+</span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap6_mj.html#X7E70AB047E498E57">6.3-3 <span class="Heading">Recovering a conflation from an exact triangle</span></a>
+</span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap6_mj.html#X78CE3B08800B8E5C">6.3-4 <span class="Heading">From a conflation to a triangle and back in GAP</span></a>
+</span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap6_mj.html#X802315577B68A907">6.3-5 <span class="Heading">A morphism of conflations</span></a>
+</span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap6_mj.html#X799D273382ED41D5">6.4 <span class="Heading">Rotation and inverse rotation (TR2)</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap6_mj.html#X7919AE347BECECC8">6.4-1 <span class="Heading">Comparing the rotated triangle with a standard one</span></a>
+</span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap6_mj.html#X87AE1AA478FF9ABE">6.4-2 <span class="Heading">Inverse rotation</span></a>
+</span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap6_mj.html#X7E2F1FFD7CB7A204">6.5 <span class="Heading">Completing a morphism of triangles (TR3)</span></a>
+</span>
+</div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap6_mj.html#X8521C0667A24A027">6.6 <span class="Heading">The octahedron (TR4)</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap6_mj.html#X8680B75B7E6F35E2">6.6-1 <span class="Heading">Why the fourth triangle is exact</span></a>
+</span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap6_mj.html#X862932167C27E4F3">6.6-2 <span class="Heading">Inspecting the witnesses in GAP</span></a>
+</span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap6_mj.html#X7FB29C6579229D40">6.7 <span class="Heading">Checking the shifts on modules</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap6_mj.html#X82796E5B7A516EFB">6.7-1 <span class="Heading">A resolution of period two</span></a>
+</span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap6_mj.html#X7857722385EAC101">6.7-2 <span class="Heading">The simple module over the dual numbers</span></a>
+</span>
+</div></div>
+</div>
+
+<h3>6 <span class="Heading">The triangulated structure</span></h3>
+
+<p><a id="X82A81CA980731F5E" name="X82A81CA980731F5E"></a></p>
+
+<h4>6.1 <span class="Heading">Suspension and its quasi-inverse</span></h4>
+
+<p>We follow the proof of Theorem 5.29 in Section 5.3 of Kamal Saleh, <em>Constructive Category Theory and Tilting Equivalences via Strong Exceptional Sequences</em> (Siegen, 2022). We write <span class="SimpleMath">\(gf\)</span> for <code class="code">PreCompose( g, f )</code>. Brackets denote stable classes. We omit them in diagrams of triangles, where all squares commute in the stable category. Equations used to construct representatives in the ambient Frobenius category are stated separately.</p>
+
+<p><a id="X8135F8A3845345AA" name="X8135F8A3845345AA"></a></p>
+
+<h5>6.1-1 <span class="Heading">Constructing both shifts</span></h5>
+
+<p>Let <span class="SimpleMath">\(\mathcal C\)</span> be Frobenius. Write <span class="SimpleMath">\(k_X:\Omega X\to P_X\)</span> for the kernel of <span class="SimpleMath">\(p_X:P_X\to X\)</span> and <span class="SimpleMath">\(\pi_X:I_X\to\Sigma X\)</span> for the cokernel of <span class="SimpleMath">\(i_X:X\to I_X\)</span>. The first three and the last three objects of each row form conflations. The two middle squares are the lifting and colifting squares of Chapter 1.</p>
+
+<p class="center">\[
+ \begin{array}{ccccccccc}
+ \Omega X &amp; \stackrel{k_X}{\longrightarrow} &amp; P_X &amp; \stackrel{p_X}{\longrightarrow} &amp; X &amp; \stackrel{i_X}{\longrightarrow} &amp; I_X &amp; \stackrel{\pi_X}{\longrightarrow} &amp; \Sigma X\\
+ {\scriptstyle \Omega f}\big\downarrow\phantom{{\scriptstyle \Omega f}} &amp;&amp; \phantom{{\scriptstyle G}}\big\downarrow{\scriptstyle G} &amp;&amp; \phantom{{\scriptstyle f}}\big\downarrow{\scriptstyle f} &amp;&amp; \phantom{{\scriptstyle F}}\big\downarrow{\scriptstyle F} &amp;&amp; \phantom{{\scriptstyle \Sigma f}}\big\downarrow{\scriptstyle \Sigma f}\\
+ \Omega Y &amp; \stackrel{k_Y}{\longrightarrow} &amp; P_Y &amp; \stackrel{p_Y}{\longrightarrow} &amp; Y &amp; \stackrel{i_Y}{\longrightarrow} &amp; I_Y &amp; \stackrel{\pi_Y}{\longrightarrow} &amp; \Sigma Y
+ \end{array}
+ \]</p>
+
+<p>Start with <span class="SimpleMath">\(f:X\to Y\)</span>. Projectivity gives <span class="SimpleMath">\(G\)</span> with <span class="SimpleMath">\(G p_Y=p_X f\)</span>. Since <span class="SimpleMath">\(k_X G p_Y=0\)</span>, the map <span class="SimpleMath">\(k_X G\)</span> factors through <span class="SimpleMath">\(k_Y\)</span>, giving <span class="SimpleMath">\(\Omega f\)</span>. Injectivity gives <span class="SimpleMath">\(F\)</span> with <span class="SimpleMath">\(i_X F=f i_Y\)</span>. Since <span class="SimpleMath">\(i_X F\pi_Y=0\)</span>, descending <span class="SimpleMath">\(F\pi_Y\)</span> along <span class="SimpleMath">\(\pi_X\)</span> gives <span class="SimpleMath">\(\Sigma f\)</span>. Two choices of <span class="SimpleMath">\(F\)</span> differ by a map through <span class="SimpleMath">\(\pi_X\)</span>. The induced maps therefore differ by a map through <span class="SimpleMath">\(I_Y\)</span> and give the same stable class. If <span class="SimpleMath">\(f=i_X h\)</span>, we may take <span class="SimpleMath">\(F=h i_Y\)</span>, giving zero on cokernels. The dual argument applies to <span class="SimpleMath">\(G\)</span>. Composing two such diagrams computes the shifts of a composite. Thus both shifts are functors on the stable category.</p>
+
+<p><a id="X83C7DBBF826C8C48" name="X83C7DBBF826C8C48"></a></p>
+
+<h5>6.1-2 <span class="Heading">A running example over the truncated polynomial ring</span></h5>
+
+<p>The session in <code class="file">examples/Triangles.g</code> starts here. Work in the category <code class="code">C</code> of finite-dimensional modules over <span class="SimpleMath">\(R=\mathbf Q[x]/(x^3)\)</span> with its usual exact structure. The coefficient of <span class="SimpleMath">\(x^2\)</span> in a product gives a nondegenerate pairing on <span class="SimpleMath">\(R\)</span>, so <span class="SimpleMath">\(R\)</span> is self-injective. Write <code class="code">S</code> for the stable category and <code class="code">M</code> for <span class="SimpleMath">\(R/(x)\)</span>.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "FunctorCategories", false );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "StableCategories", false );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">k := HomalgFieldOfRationals( );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">B := k[PathCategory( FinQuiver( "triangleManual(v)[x:v-&gt;v]" ) )];;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">A := AlgebroidFromDataTables( B / [ B.x^3 ] );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">C := PreSheaves( A : check_admissibility := true, FinalizeCategory := false );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">AddExactStructureFromAbelianCategory( C );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">AddFrobeniusStructure( C, MonomorphismIntoInjectiveEnvelopeObject,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">                      EpimorphismFromProjectiveCoverObject );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Finalize( C );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">S := StableCategoryOfFrobeniusCategory( C );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">V := 1 / Target( C );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">M := CreatePreSheafByValues( C, Pair( [ V ], [ ZeroMorphism( V, V ) ] ) );;</span>
+</pre></div>
+
+<p>In <code class="code">S</code>, write <code class="code">Ms</code> for <span class="SimpleMath">\([M]\)</span> and <code class="code">OmegaM</code> for <span class="SimpleMath">\(\Omega[M]\)</span>. The underlying module of <span class="SimpleMath">\(\Omega[M]\)</span> is the ideal <span class="SimpleMath">\((x)\)</span>. Choose the first basis element of the stable Hom space from <span class="SimpleMath">\([M]\)</span> to <span class="SimpleMath">\(\Omega[M]\)</span>. Its representative <code class="code">inc</code> embeds <span class="SimpleMath">\(M\)</span> in <span class="SimpleMath">\((x)\)</span> as the socle. Compute its suspension first in <code class="code">C</code> and compare the resulting class with the shift in <code class="code">S</code>.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Ms := M / S;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">OmegaM := InverseShiftOfObject( Ms );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">inc := UnderlyingCell( BasisOfExternalHom( Ms, OmegaM )[1] );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">a := InflationIntoSomeExactInjectiveObject( Source( inc ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">b := InflationIntoSomeExactInjectiveObject( Target( inc ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">t := ExactInjectiveColift( a, PreCompose( inc, b ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">s := ExactCokernelColift( a,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">         PreCompose( t, ExactCokernelProjection( b ) ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsCongruentForMorphisms( s / S, ShiftOfMorphism( inc / S ) );</span>
+true
+</pre></div>
+
+<p>Here <code class="code">t</code> represents the extension <span class="SimpleMath">\(F\)</span> and <code class="code">s</code> represents the shift of <code class="code">inc</code>.</p>
+
+<p><a id="X875E26A77C7912AC" name="X875E26A77C7912AC"></a></p>
+
+<h5>6.1-3 <span class="Heading">The shift adjunction</span></h5>
+
+<p>For <span class="SimpleMath">\(x:\Omega R\to A\)</span>, extend <span class="SimpleMath">\(x i_A\)</span> along <span class="SimpleMath">\(k_R\)</span> to <span class="SimpleMath">\(H\)</span>. Descend <span class="SimpleMath">\(H\pi_A\)</span> along <span class="SimpleMath">\(p_R\)</span> to obtain <span class="SimpleMath">\(y\)</span>. In the opposite direction, given <span class="SimpleMath">\(y\)</span>, lift <span class="SimpleMath">\(p_R y\)</span> along <span class="SimpleMath">\(\pi_A\)</span> and restrict the lift to the kernel. The same diagram encodes both constructions.</p>
+
+<p class="center">\[
+ \begin{array}{ccccc}
+ \Omega R &amp; \stackrel{k_R}{\longrightarrow} &amp; P_R &amp; \stackrel{p_R}{\longrightarrow} &amp; R\\
+ {\scriptstyle x}\big\downarrow\phantom{{\scriptstyle x}} &amp;&amp; \phantom{{\scriptstyle H}}\big\downarrow{\scriptstyle H} &amp;&amp; \phantom{{\scriptstyle y}}\big\downarrow{\scriptstyle y}\\
+ A &amp; \stackrel{i_A}{\longrightarrow} &amp; I_A &amp; \stackrel{\pi_A}{\longrightarrow} &amp; \Sigma A
+ \end{array}
+ \]</p>
+
+<p>Two extensions of <span class="SimpleMath">\(x i_A\)</span> differ by a map through <span class="SimpleMath">\(p_R\)</span>, so the resulting <span class="SimpleMath">\(y\)</span> differ by a map through <span class="SimpleMath">\(I_A\)</span>. If <span class="SimpleMath">\(x\)</span> factors through an injective, extend that factorization across <span class="SimpleMath">\(k_R\)</span> to obtain <span class="SimpleMath">\(y=0\)</span>. The dual argument works for lifts. Using the same <span class="SimpleMath">\(H\)</span> in both directions proves that the two assignments are inverse on classes. Pasting with the preceding diagram gives naturality. We obtain</p>
+
+<p class="center">\[\underline{\mathrm{Hom}}(\Omega R,A)\cong
+ \underline{\mathrm{Hom}}(R,\Sigma A).\]</p>
+
+<p>For <span class="SimpleMath">\(x=1_{\Omega R}\)</span> this gives the unit <span class="SimpleMath">\(\eta_R\)</span>. For <span class="SimpleMath">\(y=1_{\Sigma A}\)</span> it gives the counit <span class="SimpleMath">\(\varepsilon_A\)</span>.</p>
+
+<p class="center">\[
+ \begin{array}{ccccc}
+ \Omega R &amp; \stackrel{k_R}{\longrightarrow} &amp; P_R &amp; \stackrel{p_R}{\longrightarrow} &amp; R\\
+ {\scriptstyle 1}\big\downarrow\phantom{{\scriptstyle 1}} &amp;&amp; \phantom{{\scriptstyle H}}\big\downarrow{\scriptstyle H} &amp;&amp; \phantom{{\scriptstyle \eta_R}}\big\downarrow{\scriptstyle \eta_R}\\
+ \Omega R &amp; \stackrel{i_{\Omega R}}{\longrightarrow} &amp; I_{\Omega R} &amp; \stackrel{\pi_{\Omega R}}{\longrightarrow} &amp; \Sigma\Omega R
+ \end{array}\qquad \begin{array}{ccccc}
+ \Omega\Sigma A &amp; \stackrel{k_{\Sigma A}}{\longrightarrow} &amp; P_{\Sigma A} &amp; \stackrel{p_{\Sigma A}}{\longrightarrow} &amp; \Sigma A\\
+ {\scriptstyle \varepsilon_A}\big\downarrow\phantom{{\scriptstyle \varepsilon_A}} &amp;&amp; \phantom{{\scriptstyle H^\prime}}\big\downarrow{\scriptstyle H^\prime} &amp;&amp; \phantom{{\scriptstyle 1}}\big\downarrow{\scriptstyle 1}\\
+ A &amp; \stackrel{i_A}{\longrightarrow} &amp; I_A &amp; \stackrel{\pi_A}{\longrightarrow} &amp; \Sigma A
+ \end{array}
+ \]</p>
+
+<p>Both comparisons are invertible stably. For the unit, extend <span class="SimpleMath">\(k_R\)</span> across <span class="SimpleMath">\(i_{\Omega R}\)</span> to compare the rows in reverse. Each round trip on the middle term differs from the identity by a map vanishing on the common kernel, so the induced difference on the cokernel factors through the middle term. The dual proof applies to the counit. Hence <span class="SimpleMath">\(\Omega\)</span> and <span class="SimpleMath">\(\Sigma\)</span> are quasi-inverse.</p>
+
+<p><a id="X810BBE64821CD590" name="X810BBE64821CD590"></a></p>
+
+<h4>6.2 <span class="Heading">Standard cones and exact triangles (TR1)</span></h4>
+
+<p>A triangle is a diagram <span class="SimpleMath">\(X\to Y\to Z\to\Sigma X\)</span> in the stable category. A morphism of triangles consists of three vertical arrows making the squares commute, with the suspension of the first arrow as the fourth. We now specify the triangles called <em>exact</em>. To construct the standard triangle, push out <span class="SimpleMath">\(i_X\)</span> along <span class="SimpleMath">\(f\)</span>. The left square below is the pushout in the ambient category. The right square determines <span class="SimpleMath">\(q_f\)</span> together with <span class="SimpleMath">\(j_f q_f=0\)</span>.</p>
+
+<p class="center">\[
+ \begin{array}{ccccc}
+ X &amp; \stackrel{i_X}{\longrightarrow} &amp; I_X &amp; \stackrel{\pi_X}{\longrightarrow} &amp; \Sigma X\\
+ {\scriptstyle f}\big\downarrow\phantom{{\scriptstyle f}} &amp;&amp; \phantom{{\scriptstyle m_f}}\big\downarrow{\scriptstyle m_f} &amp;&amp; \phantom{{\scriptstyle 1}}\big\downarrow{\scriptstyle 1}\\
+ Y &amp; \stackrel{j_f}{\longrightarrow} &amp; C(f) &amp; \stackrel{q_f}{\longrightarrow} &amp; \Sigma X
+ \end{array}
+ \]</p>
+
+<p>Thus <span class="SimpleMath">\(i_X m_f=f j_f\)</span> and <span class="SimpleMath">\(m_f q_f=\pi_X\)</span>. Passing to the quotient gives the standard triangle</p>
+
+<p class="center">\[X\stackrel{f}{\longrightarrow}Y\stackrel{j_f}{\longrightarrow}
+ C(f)\stackrel{q_f}{\longrightarrow}\Sigma X.\]</p>
+
+<p>In particular <span class="SimpleMath">\([f j_f]=0\)</span> because the composite factors through <span class="SimpleMath">\(I_X\)</span>. The GAP operations <code class="code">StandardConeObject</code>, <code class="code">MorphismIntoStandardConeObject</code> and <code class="code">MorphismFromStandardConeObject</code> return <span class="SimpleMath">\(C(f)\)</span>, <span class="SimpleMath">\(j_f\)</span> and <span class="SimpleMath">\(q_f\)</span> in the stable category. We declare a triangle exact if it is isomorphic to such a standard triangle. Thus every morphism starts an exact triangle. For <span class="SimpleMath">\(f=1_X\)</span> the pushout is <span class="SimpleMath">\(I_X\)</span>, which becomes zero. This yields the identity triangle <span class="SimpleMath">\(X\to X\to 0\to\Sigma X\)</span>.</p>
+
+<p><a id="X7B62C9F678EF1934" name="X7B62C9F678EF1934"></a></p>
+
+<h5>6.2-1 <span class="Heading">Changing the injective approximation</span></h5>
+
+<p>For two choices <span class="SimpleMath">\(i_X\)</span> and <span class="SimpleMath">\(i'_X\)</span>, extend <span class="SimpleMath">\(i'_X\)</span> across <span class="SimpleMath">\(i_X\)</span> to <span class="SimpleMath">\(U\)</span>. It induces <span class="SimpleMath">\(V\)</span> on the pushouts and <span class="SimpleMath">\(W\)</span> on the cokernels.</p>
+
+<p class="center">\[
+ \begin{array}{ccccc}
+ I_X &amp; \stackrel{m_f}{\longrightarrow} &amp; C(f) &amp; \stackrel{q_f}{\longrightarrow} &amp; \Sigma X\\
+ {\scriptstyle U}\big\downarrow\phantom{{\scriptstyle U}} &amp;&amp; \phantom{{\scriptstyle V}}\big\downarrow{\scriptstyle V} &amp;&amp; \phantom{{\scriptstyle W}}\big\downarrow{\scriptstyle W}\\
+ I'_X &amp; \stackrel{m'_f}{\longrightarrow} &amp; C'(f) &amp; \stackrel{q'_f}{\longrightarrow} &amp; \Sigma' X
+ \end{array}
+ \]</p>
+
+<p>Here <span class="SimpleMath">\(j_f V=j'_f\)</span> and <span class="SimpleMath">\(m_f V=U m'_f\)</span>, so <span class="SimpleMath">\(V q'_f=q_f W\)</span>. Extend in reverse to get the inverse comparison stably. Indeed, if the composite on <span class="SimpleMath">\(I_X\)</span> is <span class="SimpleMath">\(1+\pi_X b\)</span>, the composite on <span class="SimpleMath">\(C(f)\)</span> is <span class="SimpleMath">\(1+q_f b m_f\)</span> by checking both pushout maps. Its difference from the identity factors through <span class="SimpleMath">\(I_X\)</span>. This is the pushout comparison of Schanuel's lemma (Lemma 5.26).</p>
+
+<p><a id="X7BC04695813F3DDB" name="X7BC04695813F3DDB"></a></p>
+
+<h4>6.3 <span class="Heading">Conflations and exact triangles</span></h4>
+
+<p><a id="X84D40A1E861D3983" name="X84D40A1E861D3983"></a></p>
+
+<h5>6.3-1 <span class="Heading">What the connecting morphism measures</span></h5>
+
+<p>Let <span class="SimpleMath">\(X\stackrel{i}{\longrightarrow}Y\stackrel{p}{\longrightarrow}Z\)</span> be a conflation in the Frobenius category <span class="SimpleMath">\((\mathcal C,\mathcal E)\)</span>. Passing to the stable category can destroy the kernel and cokernel properties. For instance, the chosen conflation <span class="SimpleMath">\(X\to I_X\to\Sigma X\)</span> becomes <span class="SimpleMath">\(X\to 0\to\Sigma X\)</span>. Both arrows vanish, even when the extension does not split. How can we still detect the extension?</p>
+
+<p>Consider a map <span class="SimpleMath">\(s:W\to Z\)</span>. It lifts through <span class="SimpleMath">\(p\)</span> exactly when the pullback of the conflation along <span class="SimpleMath">\(s\)</span> splits. We want a single map <span class="SimpleMath">\(d:Z\to\Sigma X\)</span> that tests this for every <span class="SimpleMath">\(W\)</span> by composition. For <span class="SimpleMath">\(s=1_Z\)</span> this will say that the conflation splits exactly when <span class="SimpleMath">\([d]=0\)</span>.</p>
+
+<p>First compute the map on cokernels. Injectivity gives <span class="SimpleMath">\(u:Y\to I_X\)</span> with <span class="SimpleMath">\(iu=i_X\)</span>. Since <span class="SimpleMath">\(u\pi_X\)</span> kills <span class="SimpleMath">\(i\)</span>, it descends uniquely along <span class="SimpleMath">\(p\)</span> to a map <span class="SimpleMath">\(\delta\)</span>. Both squares commute in <span class="SimpleMath">\(\mathcal C\)</span>.</p>
+
+<p class="center">\[
+ \begin{array}{ccccc}
+ X &amp; \stackrel{i}{\longrightarrow} &amp; Y &amp; \stackrel{p}{\longrightarrow} &amp; Z\\
+ {\scriptstyle 1}\big\downarrow\phantom{{\scriptstyle 1}} &amp;&amp; \phantom{{\scriptstyle u}}\big\downarrow{\scriptstyle u} &amp;&amp; \phantom{{\scriptstyle \delta}}\big\downarrow{\scriptstyle \delta}\\
+ X &amp; \stackrel{i_X}{\longrightarrow} &amp; I_X &amp; \stackrel{\pi_X}{\longrightarrow} &amp; \Sigma X
+ \end{array}
+ \]</p>
+
+<p>The right square is a pullback. Indeed, pulling back the lower conflation along <span class="SimpleMath">\(\delta\)</span> gives a comparison from the upper conflation which is the identity on both ends, hence an isomorphism by the short five lemma. Thus <span class="SimpleMath">\(s\)</span> lifts through <span class="SimpleMath">\(p\)</span> exactly when <span class="SimpleMath">\(s\delta\)</span> lifts through <span class="SimpleMath">\(\pi_X\)</span>. This is equivalent to <span class="SimpleMath">\([s\delta]=0\)</span>. One direction uses the factorization through <span class="SimpleMath">\(I_X\)</span>. In the other direction, a factorization through any projective-injective lifts along <span class="SimpleMath">\(\pi_X\)</span> by projectivity.</p>
+
+<p>Write <span class="SimpleMath">\(\mathrm{Ext}^1_{\mathcal E}(Z,X)\)</span> for the group of extension classes, identifying conflations by isomorphisms fixing <span class="SimpleMath">\(X\)</span> and <span class="SimpleMath">\(Z\)</span>. The assignment to <span class="SimpleMath">\([\delta]\)</span> gives the isomorphism</p>
+
+<p class="center">\[\mathrm{Ext}^1_{\mathcal E}(Z,X)\cong
+ \underline{\mathrm{Hom}}_{\mathcal C}(Z,\Sigma X)\]</p>
+
+<p>whose inverse pulls back the chosen injective conflation. If <span class="SimpleMath">\(u'-u=pb\)</span> for <span class="SimpleMath">\(b:Z\to I_X\)</span>, then <span class="SimpleMath">\(\delta'-\delta=b\pi_X\)</span>. Such a <span class="SimpleMath">\(b\)</span> exists because <span class="SimpleMath">\(u'-u\)</span> kills <span class="SimpleMath">\(i\)</span>. Thus <span class="SimpleMath">\([\delta]\)</span> is independent of the extension <span class="SimpleMath">\(u\)</span>. The lifting test works equally well with <span class="SimpleMath">\(-\delta\)</span>. To determine the sign used for triangles we must compare with the standard triangle of <span class="SimpleMath">\([i]\)</span>.</p>
+
+<p><a id="X7A08895F8323FD23" name="X7A08895F8323FD23"></a></p>
+
+<h5>6.3-2 <span class="Heading">Why the triangle ends in the negative of the cokernel map</span></h5>
+
+<p>Write <span class="SimpleMath">\(k=m_i:I_X\to C(i)\)</span> and <span class="SimpleMath">\(j=j_i:Y\to C(i)\)</span> for the two maps into the pushout, and put <span class="SimpleMath">\(q=q_i\)</span>. The pushout square gives <span class="SimpleMath">\(i_X k=ij\)</span>. The package takes <span class="SimpleMath">\([j]\)</span> as the second arrow of the standard triangle and chooses the last arrow <span class="SimpleMath">\([q]\)</span> by</p>
+
+<p class="center">\[kq=\pi_X,\qquad jq=0.\]</p>
+
+<p>We want to replace <span class="SimpleMath">\(C(i)\)</span> by <span class="SimpleMath">\(Z\)</span> while keeping the first two objects fixed. The desired comparison in the stable category is</p>
+
+<p class="center">\[
+ \begin{array}{ccccccc}
+ X &amp; \stackrel{i}{\longrightarrow} &amp; Y &amp; \stackrel{p}{\longrightarrow} &amp; Z &amp; \stackrel{d}{\longrightarrow} &amp; \Sigma X\\
+ {\scriptstyle 1}\big\downarrow\phantom{{\scriptstyle 1}} &amp;&amp; \phantom{{\scriptstyle 1}}\big\downarrow{\scriptstyle 1} &amp;&amp; \phantom{{\scriptstyle h}}\big\downarrow{\scriptstyle h} &amp;&amp; \phantom{{\scriptstyle 1}}\big\downarrow{\scriptstyle 1}\\
+ X &amp; \stackrel{i}{\longrightarrow} &amp; Y &amp; \stackrel{j}{\longrightarrow} &amp; C(i) &amp; \stackrel{q}{\longrightarrow} &amp; \Sigma X
+ \end{array}
+ \]</p>
+
+<p><em>Making the middle square commute.</em> The map <span class="SimpleMath">\(j\)</span> need not kill <span class="SimpleMath">\(i\)</span> in <span class="SimpleMath">\(\mathcal C\)</span>, so we cannot simply descend <span class="SimpleMath">\(j\)</span> along <span class="SimpleMath">\(p\)</span>. But <span class="SimpleMath">\(uk\)</span> represents zero stably and has exactly the same restriction to <span class="SimpleMath">\(X\)</span> as <span class="SimpleMath">\(j\)</span>. Subtract it to get</p>
+
+<p class="center">\[i(j-uk)=ij-i_X k=0,\qquad ph=j-uk.\]</p>
+
+<p>The second equation defines <span class="SimpleMath">\(h\)</span> uniquely since <span class="SimpleMath">\(p\)</span> is the cokernel of <span class="SimpleMath">\(i\)</span>. It gives <span class="SimpleMath">\([p][h]=[j]\)</span>.</p>
+
+<p><em>Reading off the last arrow.</em> Take <span class="SimpleMath">\(d=hq\)</span>. In the ambient category we obtain</p>
+
+<p class="center">\[pd=phq=(j-uk)q=jq-u(kq)=-u\pi_X=-p\delta.\]</p>
+
+<p>Since <span class="SimpleMath">\(p\)</span> is epic in <span class="SimpleMath">\(\mathcal C\)</span>, we get <span class="SimpleMath">\(d=-\delta\)</span>. The pushout equality alone does not determine this sign. For example, using <span class="SimpleMath">\(-q\)</span> as the last arrow throughout the definition of standard triangles would give <span class="SimpleMath">\(+\delta\)</span> with the very same pushout square.</p>
+
+<p><em>Why this is an exact triangle.</em> The pushout gives <span class="SimpleMath">\(v:C(i)\to Z\)</span> and <span class="SimpleMath">\(t:C(i)\to I_X\)</span> with</p>
+
+<p class="center">\[kv=0,\quad jv=p,\qquad kt=1_{I_X},\quad jt=u.\]</p>
+
+<p>Then <span class="SimpleMath">\(phv=p\)</span>, so <span class="SimpleMath">\(hv=1_Z\)</span>. Checking on <span class="SimpleMath">\(k\)</span> and <span class="SimpleMath">\(j\)</span> gives <span class="SimpleMath">\(1_{C(i)}-vh=tk\)</span>. Thus <span class="SimpleMath">\([h]\)</span> and <span class="SimpleMath">\([v]\)</span> are inverse, and the upper row is isomorphic to a standard triangle. In fact <span class="SimpleMath">\(C(i)\)</span> is isomorphic to <span class="SimpleMath">\(I_X\oplus Z\)</span> already in <span class="SimpleMath">\(\mathcal C\)</span>. The operation <code class="code">ExactTriangleFromConflation</code> stores both comparisons.</p>
+
+<p>The lifting test gives the following part of the stable Hom sequence. Writing <span class="SimpleMath">\(H(-)=\underline{\mathrm{Hom}}_{\mathcal C}(W,-)\)</span>, its segment</p>
+
+<p class="center">\[H(Y)\stackrel{[p]_*}{\longrightarrow}H(Z)
+ \stackrel{[d]_*}{\longrightarrow}H(\Sigma X)\]</p>
+
+<p>is exact at <span class="SimpleMath">\(H(Z)\)</span>. Indeed a stable lift can be corrected to an actual lift since its defect factors through a projective.</p>
+
+<p><em>Two checks.</em> For a split conflation with retraction <span class="SimpleMath">\(l\)</span> of <span class="SimpleMath">\(i\)</span>, take <span class="SimpleMath">\(u=l i_X\)</span>. Then <span class="SimpleMath">\(u\pi_X=0\)</span> and <span class="SimpleMath">\(d=0\)</span>. For <span class="SimpleMath">\((i,p)=(i_X,\pi_X)\)</span> take <span class="SimpleMath">\(u=1_{I_X}\)</span>. Now <span class="SimpleMath">\(\delta=1_{\Sigma X}\)</span> and the triangle is</p>
+
+<p class="center">\[X\longrightarrow 0\longrightarrow\Sigma X
+ \stackrel{-1_{\Sigma X}}{\longrightarrow}\Sigma X.\]</p>
+
+<p>In particular the last arrow still records the extension when both preceding arrows vanish. The example <code class="code">TriangleWitnesses.g</code> also checks the sign on the nonsplit self-extension of the simple over <span class="SimpleMath">\(\mathbf Q[x]/(x^3)\)</span>, where all three stable arrows are nonzero.</p>
+
+<p><a id="X7E70AB047E498E57" name="X7E70AB047E498E57"></a></p>
+
+<h5>6.3-3 <span class="Heading">Recovering a conflation from an exact triangle</span></h5>
+
+<p>For an exact triangle with first map <span class="SimpleMath">\([f]\)</span> use the conflation</p>
+
+<p class="center">\[X\stackrel{(-i_X,f)^t}{\longrightarrow} I_X\oplus Y
+ \stackrel{(m_f,j_f)}{\longrightarrow} C(f).\]</p>
+
+<p>The following diagram compares its stable triangle with the standard one. The upper row starts with the negative of the graph inflation from the pushout construction of Chapter 2.</p>
+
+<p class="center">\[
+ \begin{array}{ccccccc}
+ X &amp; \stackrel{(-i_X,f)^t}{\longrightarrow} &amp; I_X\oplus Y &amp; \stackrel{(m_f,j_f)}{\longrightarrow} &amp; C(f) &amp; \stackrel{q_f}{\longrightarrow} &amp; \Sigma X\\
+ {\scriptstyle 1}\big\downarrow\phantom{{\scriptstyle 1}} &amp;&amp; \phantom{{\scriptstyle \mathrm{pr}_2}}\big\downarrow{\scriptstyle \mathrm{pr}_2} &amp;&amp; \phantom{{\scriptstyle 1}}\big\downarrow{\scriptstyle 1} &amp;&amp; \phantom{{\scriptstyle 1}}\big\downarrow{\scriptstyle 1}\\
+ X &amp; \stackrel{f}{\longrightarrow} &amp; Y &amp; \stackrel{j_f}{\longrightarrow} &amp; C(f) &amp; \stackrel{q_f}{\longrightarrow} &amp; \Sigma X
+ \end{array}
+ \]</p>
+
+<p>The difference in the middle square is <span class="SimpleMath">\(\mathrm{pr}_1 m_f\)</span> and therefore vanishes in the quotient. The second map is the cokernel by the pushout property. Taking <span class="SimpleMath">\(u=-\mathrm{pr}_1\)</span> gives <span class="SimpleMath">\(d=q_f\)</span>. Projection to <span class="SimpleMath">\(Y\)</span> and inclusion of <span class="SimpleMath">\(Y\)</span> are inverse in the stable category. Together with the given triangle's comparison to the standard triangle they yield the two isomorphisms returned below. This recovers a representative up to stable isomorphism, since the quotient forgets injective summands.</p>
+
+<p><a id="X78CE3B08800B8E5C" name="X78CE3B08800B8E5C"></a></p>
+
+<h5>6.3-4 <span class="Heading">From a conflation to a triangle and back in GAP</span></h5>
+
+<p>Continue the example from <a href="chap6_mj.html#X83C7DBBF826C8C48"><span class="RefLink">6.1-2</span></a> with the stable category <code class="code">S</code>. The inclusion <code class="code">inc</code> and its cokernel give a nonsplit extension <span class="SimpleMath">\(M\to (x)\to M\)</span>. First check the pair in <code class="code">C</code>. Then construct the exact triangle <code class="code">T</code> in <code class="code">S</code> and compare its third arrow with the connecting morphism.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">i := inc;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">p := ExactCokernelProjection( i );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsConflationPair( i, p );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">T := ExactTriangleFromConflation( S, i, p );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsCongruentForMorphisms( T^2, ConnectingMorphismOfConflation( S, i, p ) );</span>
+true
+</pre></div>
+
+<p>To check the sign independently, extend the chosen injective inflation <code class="code">a</code> along <code class="code">i</code>. Descending the composite <span class="SimpleMath">\(u r\)</span> along <span class="SimpleMath">\(p\)</span> gives the unsigned map <span class="SimpleMath">\(\delta\)</span>. The two answers distinguish <span class="SimpleMath">\(-[\delta]\)</span> from <span class="SimpleMath">\([\delta]\)</span> in this example.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">a := InflationIntoSomeExactInjectiveObject( Source( i ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">u := ExactInjectiveColift( i, a );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">r := ExactCokernelProjection( a );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">delta := ColiftAlongDeflation( p, PreCompose( u, r ) ) / S;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[ IsCongruentForMorphisms( T^2, -delta ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">  IsCongruentForMorphisms( T^2, delta ) ];</span>
+[ true, false ]
+</pre></div>
+
+<p>Apply the reverse construction to this <code class="code">T</code>. The record <code class="code">D</code> contains a new conflation and its triangle <code class="code">D.triangle</code>. The map <code class="code">D.fromOriginal</code> goes from <code class="code">T</code> to <code class="code">D.triangle</code>. Check both composites with <code class="code">D.toOriginal</code> in CAP order.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">D := ConflationFromExactTriangle( T );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsConflationPair( D.inflation, D.deflation );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsCongruentForMorphisms( PreCompose( D.fromOriginal, D.toOriginal ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    IdentityMorphism( T ) );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsCongruentForMorphisms( PreCompose( D.toOriginal, D.fromOriginal ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    IdentityMorphism( D.triangle ) );</span>
+true
+</pre></div>
+
+<p><a id="X802315577B68A907" name="X802315577B68A907"></a></p>
+
+<h5>6.3-5 <span class="Heading">A morphism of conflations</span></h5>
+
+<p>Suppose <span class="SimpleMath">\((a,b,c)\)</span> makes the first two squares commute in the ambient category. In the stable category the last square then commutes as well.</p>
+
+<p class="center">\[
+ \begin{array}{ccccccc}
+ X &amp; \stackrel{i}{\longrightarrow} &amp; Y &amp; \stackrel{p}{\longrightarrow} &amp; Z &amp; \stackrel{d}{\longrightarrow} &amp; \Sigma X\\
+ {\scriptstyle a}\big\downarrow\phantom{{\scriptstyle a}} &amp;&amp; \phantom{{\scriptstyle b}}\big\downarrow{\scriptstyle b} &amp;&amp; \phantom{{\scriptstyle c}}\big\downarrow{\scriptstyle c} &amp;&amp; \phantom{{\scriptstyle \Sigma a}}\big\downarrow{\scriptstyle \Sigma a}\\
+ X' &amp; \stackrel{i'}{\longrightarrow} &amp; Y' &amp; \stackrel{p'}{\longrightarrow} &amp; Z' &amp; \stackrel{d'}{\longrightarrow} &amp; \Sigma X'
+ \end{array}
+ \]</p>
+
+<p>Choose extensions <span class="SimpleMath">\(iu=i_X\)</span>, <span class="SimpleMath">\(i'u'=i_{X'}\)</span> and <span class="SimpleMath">\(i_X A=a i_{X'}\)</span>. The difference <span class="SimpleMath">\(uA-bu'\)</span> kills <span class="SimpleMath">\(i\)</span>, so write <span class="SimpleMath">\(uA-bu'=pr\)</span>. Using the chosen representative of <span class="SimpleMath">\(\Sigma a\)</span> gives</p>
+
+<p class="center">\[p(cd'-d(\Sigma a))=(uA-bu')\pi_{X'}=pr\pi_{X'}.\]</p>
+
+<p>Cancel <span class="SimpleMath">\(p\)</span> in the ambient category. The difference factors through <span class="SimpleMath">\(I_{X'}\)</span>, proving the last stable equality.</p>
+
+<p>For example, multiply all three terms of the conflation <code class="code">i, p</code> by <span class="SimpleMath">\(-1\)</span>. This gives an endomorphism of the triangle <code class="code">T</code> just constructed.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">a := -IdentityMorphism( Source( i ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">b := -IdentityMorphism( Target( i ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">c := -IdentityMorphism( Target( p ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">m := MorphismOfExactTrianglesFromMorphismOfConflations( T, a, b, c, T );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsWellDefined( m );</span>
+true
+</pre></div>
+
+<p><a id="X799D273382ED41D5" name="X799D273382ED41D5"></a></p>
+
+<h4>6.4 <span class="Heading">Rotation and inverse rotation (TR2)</span></h4>
+
+<p>Rotating <span class="SimpleMath">\(X\to Y\to Z\to\Sigma X\)</span> moves the first arrow <span class="SimpleMath">\(f\)</span> to the last position as <span class="SimpleMath">\(-\Sigma f\)</span>. Applied to the identity triangle this recovers the sign <span class="SimpleMath">\(-1_{\Sigma X}\)</span> computed above.</p>
+
+<p><a id="X7919AE347BECECC8" name="X7919AE347BECECC8"></a></p>
+
+<h5>6.4-1 <span class="Heading">Comparing the rotated triangle with a standard one</span></h5>
+
+<p>Read the top row as the rotation of the triangle of <span class="SimpleMath">\(f\)</span>. The bottom row is the standard triangle on its new first map <span class="SimpleMath">\(j_f\)</span>. The only comparison to construct is the third vertical arrow.</p>
+
+<p class="center">\[
+ \begin{array}{ccccccc}
+ Y &amp; \stackrel{j_f}{\longrightarrow} &amp; C(f) &amp; \stackrel{q_f}{\longrightarrow} &amp; \Sigma X &amp; \stackrel{-\Sigma f}{\longrightarrow} &amp; \Sigma Y\\
+ {\scriptstyle 1}\big\downarrow\phantom{{\scriptstyle 1}} &amp;&amp; \phantom{{\scriptstyle 1}}\big\downarrow{\scriptstyle 1} &amp;&amp; \phantom{{\scriptstyle \lambda}}\big\downarrow{\scriptstyle \lambda} &amp;&amp; \phantom{{\scriptstyle 1}}\big\downarrow{\scriptstyle 1}\\
+ Y &amp; \stackrel{j_f}{\longrightarrow} &amp; C(f) &amp; \stackrel{j_{j_f}}{\longrightarrow} &amp; C(j_f) &amp; \stackrel{q_{j_f}}{\longrightarrow} &amp; \Sigma Y
+ \end{array}
+ \]</p>
+
+<p>In the ambient category, the difference <span class="SimpleMath">\(m_f j_{j_f}-F m_{j_f}\)</span> vanishes on <span class="SimpleMath">\(i_X\)</span>, since both restrictions are <span class="SimpleMath">\(f j_f j_{j_f}\)</span>. There is therefore a unique <span class="SimpleMath">\(\lambda\)</span> satisfying</p>
+
+<p class="center">\[\pi_X\lambda=m_f j_{j_f}-F m_{j_f}.\]</p>
+
+<p>The minus sign in the rotation now follows by composing with <span class="SimpleMath">\(q_{j_f}\)</span>. Indeed <span class="SimpleMath">\(\pi_X\lambda q_{j_f}=-F\pi_Y\)</span>, and <span class="SimpleMath">\(\pi_X\)</span> is epic.</p>
+
+<p>To see why the middle square commutes stably, use the pushout to define <span class="SimpleMath">\(t:C(f)\to I_Y\)</span> by <span class="SimpleMath">\(m_f t=F\)</span> and <span class="SimpleMath">\(j_f t=i_Y\)</span>. Then <span class="SimpleMath">\(q_f\lambda-j_{j_f}=-t m_{j_f}\)</span> factors through <span class="SimpleMath">\(I_Y\)</span>. For the reverse comparison <span class="SimpleMath">\(\rho:C(j_f)\to\Sigma X\)</span>, use the pushout defining <span class="SimpleMath">\(C(j_f)\)</span> with <span class="SimpleMath">\(m_{j_f}\rho=0\)</span> and <span class="SimpleMath">\(j_{j_f}\rho=q_f\)</span>. It follows that <span class="SimpleMath">\(\lambda\rho=1\)</span>. The other composite differs from the identity by a map through <span class="SimpleMath">\(I_Y\)</span>. Indeed the compatible pair <span class="SimpleMath">\(1_{I_Y},t\)</span> induces a map <span class="SimpleMath">\(k:C(j_f)\to I_Y\)</span> with <span class="SimpleMath">\(1-\rho\lambda=k m_{j_f}\)</span>.</p>
+
+<p><a id="X87AE1AA478FF9ABE" name="X87AE1AA478FF9ABE"></a></p>
+
+<h5>6.4-2 <span class="Heading">Inverse rotation</span></h5>
+
+<p>Let <span class="SimpleMath">\(\eta_R:R\to\Sigma(\Omega R)\)</span> and <span class="SimpleMath">\(\varepsilon_X:\Omega(\Sigma X)\to X\)</span> be the components of the unit and counit of the shift adjunction. Put <span class="SimpleMath">\(d=-\Omega(q_f)\,\varepsilon_X\)</span>. The rightmost object is <span class="SimpleMath">\(\Sigma\Omega C(f)\)</span>, so the last arrow uses the unit.</p>
+
+<p class="center">\[
+ \begin{array}{ccccccc}
+ \Omega C(f) &amp; \stackrel{d}{\longrightarrow} &amp; X &amp; \stackrel{j_d}{\longrightarrow} &amp; C(d) &amp; \stackrel{q_d}{\longrightarrow} &amp; \Sigma\Omega C(f)\\
+ {\scriptstyle 1}\big\downarrow\phantom{{\scriptstyle 1}} &amp;&amp; \phantom{{\scriptstyle 1}}\big\downarrow{\scriptstyle 1} &amp;&amp; \phantom{{\scriptstyle \theta}}\big\downarrow{\scriptstyle \theta} &amp;&amp; \phantom{{\scriptstyle 1}}\big\downarrow{\scriptstyle 1}\\
+ \Omega C(f) &amp; \stackrel{d}{\longrightarrow} &amp; X &amp; \stackrel{f}{\longrightarrow} &amp; Y &amp; \stackrel{j_f\eta_{C(f)}}{\longrightarrow} &amp; \Sigma\Omega C(f)
+ \end{array}
+ \]</p>
+
+<p>Write <span class="SimpleMath">\(p_{C(f)}=a m_f+b j_f\)</span> and let <span class="SimpleMath">\(k\)</span> be its kernel embedding. The representative <span class="SimpleMath">\(d\)</span> chosen by the adjunction satisfies <span class="SimpleMath">\([kb]=[df]\)</span>. Extend <span class="SimpleMath">\(k\)</span> across <span class="SimpleMath">\(i_{\Omega C(f)}\)</span> to <span class="SimpleMath">\(K\)</span> and extend the stably zero difference <span class="SimpleMath">\(df-kb\)</span> across the same inflation to <span class="SimpleMath">\(D\)</span>. Then <span class="SimpleMath">\(i_{\Omega C(f)}(Kb+D)=df\)</span>. The pushout defining <span class="SimpleMath">\(C(d)\)</span> gives <span class="SimpleMath">\(\theta\)</span> with <span class="SimpleMath">\(m_d\theta=Kb+D\)</span> and <span class="SimpleMath">\(j_d\theta=f\)</span>. The first component of a section of <span class="SimpleMath">\([\theta,p_Y]\)</span> represents the inverse of <span class="SimpleMath">\(\theta\)</span> in the quotient.</p>
+
+<p><a id="X7E2F1FFD7CB7A204" name="X7E2F1FFD7CB7A204"></a></p>
+
+<h4>6.5 <span class="Heading">Completing a morphism of triangles (TR3)</span></h4>
+
+<p>Suppose <span class="SimpleMath">\([fv]=[uf']\)</span>. The first square below is given. The problem is to construct <span class="SimpleMath">\(w\)</span> making the remaining squares commute.</p>
+
+<p class="center">\[
+ \begin{array}{ccccccc}
+ X &amp; \stackrel{f}{\longrightarrow} &amp; Y &amp; \stackrel{j_f}{\longrightarrow} &amp; C(f) &amp; \stackrel{q_f}{\longrightarrow} &amp; \Sigma X\\
+ {\scriptstyle u}\big\downarrow\phantom{{\scriptstyle u}} &amp;&amp; \phantom{{\scriptstyle v}}\big\downarrow{\scriptstyle v} &amp;&amp; \phantom{{\scriptstyle w}}\big\downarrow{\scriptstyle w} &amp;&amp; \phantom{{\scriptstyle \Sigma u}}\big\downarrow{\scriptstyle \Sigma u}\\
+ X' &amp; \stackrel{f'}{\longrightarrow} &amp; Y' &amp; \stackrel{j_{f'}}{\longrightarrow} &amp; C(f') &amp; \stackrel{q_{f'}}{\longrightarrow} &amp; \Sigma X'
+ \end{array}
+ \]</p>
+
+<p>Choose <span class="SimpleMath">\(U:I_X\to I_{X'}\)</span> with <span class="SimpleMath">\(i_X U=u i_{X'}\)</span>. Since <span class="SimpleMath">\(fv-uf'\)</span> factors through a projective-injective object, it extends to <span class="SimpleMath">\(D:I_X\to Y'\)</span> along <span class="SimpleMath">\(i_X\)</span>. Define</p>
+
+<p class="center">\[j_f w=v j_{f'},\qquad m_f w=U m_{f'}+D j_{f'}.\]</p>
+
+<p>Both paths in the following square agree in the ambient category.</p>
+
+<p class="center">\[
+ \begin{array}{ccc}
+ X &amp; \stackrel{i_X}{\longrightarrow} &amp; I_X\\
+ {\scriptstyle f}\big\downarrow\phantom{{\scriptstyle f}} &amp;&amp; \phantom{{\scriptstyle U m_{f'}+D j_{f'}}}\big\downarrow{\scriptstyle U m_{f'}+D j_{f'}}\\
+ Y &amp; \stackrel{v j_{f'}}{\longrightarrow} &amp; C(f')
+ \end{array}
+ \]</p>
+
+<p>The pushout of the top and left maps therefore supplies <span class="SimpleMath">\(w\)</span>. The correction term disappears after composition with <span class="SimpleMath">\(q_{f'}\)</span>, giving the last square. Use <code class="code">MorphismBetweenStandardConeObjects</code> for this construction.</p>
+
+<p><a id="X8521C0667A24A027" name="X8521C0667A24A027"></a></p>
+
+<h4>6.6 <span class="Heading">The octahedron (TR4)</span></h4>
+
+<p>For <span class="SimpleMath">\(f:X\to Y\)</span>, <span class="SimpleMath">\(g:Y\to Z\)</span> and <span class="SimpleMath">\(h:X\to Z\)</span> with <span class="SimpleMath">\([h]=[fg]\)</span>, arrange the standard triangles of <span class="SimpleMath">\(f,h,g\)</span> in that order. The two bands below are morphisms of triangles. Reading down the third column gives the first two arrows of the fourth triangle.</p>
+
+<p class="center">\[
+ \begin{array}{ccccccc}
+ X &amp; \stackrel{f}{\longrightarrow} &amp; Y &amp; \stackrel{j_f}{\longrightarrow} &amp; C(f) &amp; \stackrel{q_f}{\longrightarrow} &amp; \Sigma X\\
+ {\scriptstyle 1}\big\downarrow\phantom{{\scriptstyle 1}} &amp;&amp; \phantom{{\scriptstyle g}}\big\downarrow{\scriptstyle g} &amp;&amp; \phantom{{\scriptstyle u}}\big\downarrow{\scriptstyle u} &amp;&amp; \phantom{{\scriptstyle 1}}\big\downarrow{\scriptstyle 1}\\
+ X &amp; \stackrel{h}{\longrightarrow} &amp; Z &amp; \stackrel{j_h}{\longrightarrow} &amp; C(h) &amp; \stackrel{q_h}{\longrightarrow} &amp; \Sigma X\\
+ {\scriptstyle f}\big\downarrow\phantom{{\scriptstyle f}} &amp;&amp; \phantom{{\scriptstyle 1}}\big\downarrow{\scriptstyle 1} &amp;&amp; \phantom{{\scriptstyle v}}\big\downarrow{\scriptstyle v} &amp;&amp; \phantom{{\scriptstyle \Sigma f}}\big\downarrow{\scriptstyle \Sigma f}\\
+ Y &amp; \stackrel{g}{\longrightarrow} &amp; Z &amp; \stackrel{j_g}{\longrightarrow} &amp; C(g) &amp; \stackrel{q_g}{\longrightarrow} &amp; \Sigma Y
+ \end{array}
+ \]</p>
+
+<p>The proof in the thesis takes <span class="SimpleMath">\(h=fg\)</span> after choosing representatives. The implementation also accepts a specified <span class="SimpleMath">\(h\)</span> with only stable equality. Choose <span class="SimpleMath">\(D:I_X\to Z\)</span> with <span class="SimpleMath">\(i_X D=fg-h\)</span>. For the first band use the identity on <span class="SimpleMath">\(I_X\)</span> in TR3. This gives</p>
+
+<p class="center">\[j_f u=g j_h,\qquad m_f u=m_h+D j_h.\]</p>
+
+<p>The first equation makes the square with <span class="SimpleMath">\(j_f,g,u,j_h\)</span> commute already in the ambient category. The second ensures it is a pushout. Indeed, for maps <span class="SimpleMath">\(a:C(f)\to W\)</span> and <span class="SimpleMath">\(b:Z\to W\)</span> satisfying <span class="SimpleMath">\(j_f a=gb\)</span>, the unique map <span class="SimpleMath">\(t:C(h)\to W\)</span> satisfies <span class="SimpleMath">\(m_h t=m_f a-Db\)</span> and <span class="SimpleMath">\(j_h t=b\)</span>.</p>
+
+<p>The ambient pushout used here is the right square below. When <span class="SimpleMath">\(h=fg\)</span> and <span class="SimpleMath">\(D=0\)</span>, its composite with the left square is the defining pushout for <span class="SimpleMath">\(C(h)\)</span>.</p>
+
+<p class="center">\[
+ \begin{array}{ccccc}
+ X &amp; \stackrel{f}{\longrightarrow} &amp; Y &amp; \stackrel{g}{\longrightarrow} &amp; Z\\
+ {\scriptstyle i_X}\big\downarrow\phantom{{\scriptstyle i_X}} &amp;&amp; \phantom{{\scriptstyle j_f}}\big\downarrow{\scriptstyle j_f} &amp;&amp; \phantom{{\scriptstyle j_h}}\big\downarrow{\scriptstyle j_h}\\
+ I_X &amp; \stackrel{m_f}{\longrightarrow} &amp; C(f) &amp; \stackrel{u}{\longrightarrow} &amp; C(h)
+ \end{array}
+ \]</p>
+
+<p>For the second band put <span class="SimpleMath">\(J=i_{C(f)}\)</span> and extend <span class="SimpleMath">\(i_Y\)</span> across <span class="SimpleMath">\(j_f J\)</span> to <span class="SimpleMath">\(\mu:I_{C(f)}\to I_Y\)</span>. Then <span class="SimpleMath">\(j_f J\mu=i_Y\)</span>. Set</p>
+
+<p class="center">\[j_h v=j_g,\qquad m_h v=m_f J\mu m_g-Dj_g.\]</p>
+
+<p>The same <span class="SimpleMath">\(D\)</span> must be used in both bands. The implementation recovers it from <span class="SimpleMath">\(D j_h=m_f u-m_h\)</span> since <span class="SimpleMath">\(j_h\)</span> is monic. Substituting gives <span class="SimpleMath">\(uv=J\mu m_g\)</span>, so <span class="SimpleMath">\([uv]=0\)</span>. Also <span class="SimpleMath">\(m_f J\mu\)</span> extends <span class="SimpleMath">\(f i_Y\)</span>, which gives <span class="SimpleMath">\([v q_g]=[q_h(\Sigma f)]\)</span>.</p>
+
+<p><a id="X8680B75B7E6F35E2" name="X8680B75B7E6F35E2"></a></p>
+
+<h5>6.6-1 <span class="Heading">Why the fourth triangle is exact</span></h5>
+
+<p>The connecting map is <span class="SimpleMath">\(w=q_g(\Sigma j_f)\)</span>. To prove exactness, compare the fourth triangle with the standard triangle of <span class="SimpleMath">\(u\)</span>.</p>
+
+<p class="center">\[
+ \begin{array}{ccccccc}
+ C(f) &amp; \stackrel{u}{\longrightarrow} &amp; C(h) &amp; \stackrel{v}{\longrightarrow} &amp; C(g) &amp; \stackrel{w}{\longrightarrow} &amp; \Sigma C(f)\\
+ {\scriptstyle 1}\big\downarrow\phantom{{\scriptstyle 1}} &amp;&amp; \phantom{{\scriptstyle 1}}\big\downarrow{\scriptstyle 1} &amp;&amp; \phantom{{\scriptstyle \alpha}}\big\downarrow{\scriptstyle \alpha} &amp;&amp; \phantom{{\scriptstyle 1}}\big\downarrow{\scriptstyle 1}\\
+ C(f) &amp; \stackrel{u}{\longrightarrow} &amp; C(h) &amp; \stackrel{j_u}{\longrightarrow} &amp; C(u) &amp; \stackrel{q_u}{\longrightarrow} &amp; \Sigma C(f)
+ \end{array}
+ \]</p>
+
+<p>Choose <span class="SimpleMath">\(\lambda:I_Y\to I_{C(f)}\)</span> with <span class="SimpleMath">\(i_Y\lambda=j_f J\)</span>. The two pushouts give the following comparison maps.</p>
+
+<p class="center">\[
+ \begin{array}{lll}
+ \alpha:C(g)\to C(u), &amp; m_g\alpha=\lambda m_u, &amp; j_g\alpha=j_h j_u,\\
+ \beta:C(u)\to C(g), &amp; m_u\beta=\mu m_g, &amp; j_u\beta=v .
+ \end{array}
+ \]</p>
+
+<p>The following two pushout squares explain why <span class="SimpleMath">\(C(u)\)</span> is also a pushout along <span class="SimpleMath">\(g\)</span>. Read the outer rectangle as one square.</p>
+
+<p class="center">\[
+ \begin{array}{ccccc}
+ Y &amp; \stackrel{j_f}{\longrightarrow} &amp; C(f) &amp; \stackrel{J}{\longrightarrow} &amp; I_{C(f)}\\
+ {\scriptstyle g}\big\downarrow\phantom{{\scriptstyle g}} &amp;&amp; \phantom{{\scriptstyle u}}\big\downarrow{\scriptstyle u} &amp;&amp; \phantom{{\scriptstyle m_u}}\big\downarrow{\scriptstyle m_u}\\
+ Z &amp; \stackrel{j_h}{\longrightarrow} &amp; C(h) &amp; \stackrel{j_u}{\longrightarrow} &amp; C(u)
+ \end{array}
+ \]</p>
+
+<p>The two choices of inflation of <span class="SimpleMath">\(Y\)</span>, namely <span class="SimpleMath">\(i_Y\)</span> and <span class="SimpleMath">\(j_f J\)</span>, give stably isomorphic pushouts along <span class="SimpleMath">\(g\)</span> by Schanuel's lemma (Lemma 5.26). These are <span class="SimpleMath">\(C(g)\)</span> and <span class="SimpleMath">\(C(u)\)</span> respectively. Thus <span class="SimpleMath">\([\alpha]\)</span> and <span class="SimpleMath">\([\beta]\)</span> are mutually inverse. The last square reads <span class="SimpleMath">\([\alpha q_u]=[q_g(\Sigma j_f)]\)</span>. There is no rotation sign on this connecting map.</p>
+
+<p><a id="X862932167C27E4F3" name="X862932167C27E4F3"></a></p>
+
+<h5>6.6-2 <span class="Heading">Inspecting the witnesses in GAP</span></h5>
+
+<p>Return to <code class="code">Ms</code>, <code class="code">OmegaM</code> and <code class="code">inc</code> from <a href="chap6_mj.html#X83C7DBBF826C8C48"><span class="RefLink">6.1-2</span></a>. Take a nonzero stable map <span class="SimpleMath">\(f:\Omega[M]\to [M]\)</span> and the inclusion <span class="SimpleMath">\(g:[M]\to \Omega[M]\)</span>. Their composite has a nonzero representative but vanishes in the stable category.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">f := BasisOfExternalHom( OmegaM, Ms )[1];;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">g := inc / S;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">h := PreCompose( f, g );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[ IsZeroForMorphisms( UnderlyingCell( h ) ), IsZeroForMorphisms( h ) ];</span>
+[ false, true ]
+</pre></div>
+
+<p>Request witnesses for both rotations and the fourth triangle.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">rot := Rotation( StandardExactTriangle( f ) : compute_witnesses := true );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">invrot := InverseRotation( StandardExactTriangle( f )</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">                           : compute_witnesses := true );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">oct := ExactTriangleByOctahedralAxiom( f, g, h</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">                                       : compute_witnesses := true );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">into := WitnessIsomorphismIntoStandardExactTriangle( oct );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">back := WitnessIsomorphismFromStandardExactTriangle( oct );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[ IsWellDefined( into ), IsWellDefined( back ) ];</span>
+[ true, true ]
+</pre></div>
+
+<p>The components <code class="code">into[2]</code> and <code class="code">back[2]</code> represent the inverse maps <span class="SimpleMath">\([\alpha]\)</span> and <span class="SimpleMath">\([\beta]\)</span> between <span class="SimpleMath">\(C(g)\)</span> and <span class="SimpleMath">\(C(u)\)</span>. <code class="file">tst/TriangleWitnesses.tst</code> checks the squares, inverse identities and signs for both representatives of <span class="SimpleMath">\(fg\)</span>.</p>
+
+<p><a id="X7FB29C6579229D40" name="X7FB29C6579229D40"></a></p>
+
+<h4>6.7 <span class="Heading">Checking the shifts on modules</span></h4>
+
+<p>For the simple module <span class="SimpleMath">\(M\)</span> from <a href="chap6_mj.html#X83C7DBBF826C8C48"><span class="RefLink">6.1-2</span></a> and <span class="SimpleMath">\(n&gt;0\)</span>, taking successive kernels of projective deflations gives the first isomorphism below. Iterating the shift adjunction gives the second.</p>
+
+<p class="center">\[\mathrm{Ext}^n(M,M)\cong\underline{\mathrm{Hom}}(\Omega^n M,M)
+ \cong\underline{\mathrm{Hom}}(M,\Sigma^n M).\]</p>
+
+<p>Over <span class="SimpleMath">\(R=\mathbf Q[x]/(x^3)\)</span> the projective resolution of <span class="SimpleMath">\(M\)</span> ends in</p>
+
+<p class="center">\[\cdots\longrightarrow R\stackrel{x}{\longrightarrow}R
+ \stackrel{x^2}{\longrightarrow}R\stackrel{x}{\longrightarrow}
+ R\longrightarrow M\longrightarrow 0.\]</p>
+
+<p>The kernels of multiplication by <span class="SimpleMath">\(x\)</span> and <span class="SimpleMath">\(x^2\)</span> are <span class="SimpleMath">\((x^2)\)</span> and <span class="SimpleMath">\((x)\)</span>, so <span class="SimpleMath">\(\Omega^2 M\cong M\)</span>. Applying <span class="SimpleMath">\(\mathrm{Hom}_R(-,M)\)</span> makes every differential zero. Both computations should therefore give dimension one in each degree. Use <code class="code">Ms</code> for the stable class of <span class="SimpleMath">\(M\)</span>.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( [ 1 .. 4 ], n -&gt;</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Length( BasisOfExternalHom( ShiftOfObjectByInteger( Ms, -n ), Ms ) ) );</span>
+[ 1, 1, 1, 1 ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( [ 1 .. 4 ], n -&gt;</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Length( BasisOfExternalHom( Ms, ShiftOfObjectByInteger( Ms, n ) ) ) );</span>
+[ 1, 1, 1, 1 ]
+</pre></div>
+
+<p><code class="file">examples/PeriodicResolution.g</code> also checks periodicity. Over the dual numbers, <code class="file">tst/DualNumbers.tst</code> checks the unit, counit and cone of the identity.</p>
+
+<p><a id="X82796E5B7A516EFB" name="X82796E5B7A516EFB"></a></p>
+
+<h5>6.7-1 <span class="Heading">A resolution of period two</span></h5>
+
+<p>Let <span class="SimpleMath">\(M\)</span> be the simple module over <span class="SimpleMath">\(k[x]/(x^3)\)</span>. Its projective cover survives the quotient by the zero ideal and vanishes in the stable category.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "FunctorCategories", false );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "StableCategories", false );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">k := HomalgFieldOfRationals( );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">B := k[PathCategory( FinQuiver( "q(o)[x:o-&gt;o]" ) )];;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">A := AlgebroidFromDataTables( B / [ B.x^3 ] );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">C := PreSheaves( A : check_admissibility := true );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">U := 1 / Target( C );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">M := CreatePreSheafByValues( C, Pair( [ U ], [ ZeroMorphism( U, U ) ] ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">e := EpimorphismFromProjectiveCoverObject( M );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Q := StableCategory( C, IsZeroForMorphisms );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">S := StableCategoryOfFrobeniusCategory( C,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    MonomorphismIntoInjectiveEnvelopeObject,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    EpimorphismFromProjectiveCoverObject );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[ IsZeroForMorphisms( StableCategoryMorphism( Q, e ) ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">  IsZeroForMorphisms( e / S ) ];</span>
+[ false, true ]
+</pre></div>
+
+<p>The differentials alternate between multiplication by <span class="SimpleMath">\(x\)</span> and <span class="SimpleMath">\(x^2\)</span>. Compare the first two syzygies with the original module.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Ms := M / S;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsEqualForObjects( M, UnderlyingCell( InverseShiftOfObject( Ms ) ) );</span>
+false
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsEqualForObjects( M, UnderlyingCell( ShiftOfObjectByInteger( Ms, -2 ) ) );</span>
+true
+</pre></div>
+
+<p>Shifting the source backwards or the target forwards gives the same dimensions for the first four extension groups.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">dimHom := { Y, Z } -&gt; Length( BasisOfExternalHom( Y, Z ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( [ 1 .. 4 ], n -&gt; dimHom( ShiftOfObjectByInteger( Ms, -n ), Ms ) );</span>
+[ 1, 1, 1, 1 ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">List( [ 1 .. 4 ], n -&gt; dimHom( Ms, ShiftOfObjectByInteger( Ms, n ) ) );</span>
+[ 1, 1, 1, 1 ]
+</pre></div>
+
+<p><a id="X7857722385EAC101" name="X7857722385EAC101"></a></p>
+
+<h5>6.7-2 <span class="Heading">The simple module over the dual numbers</span></h5>
+
+<p>Over the dual numbers, the simple module survives in the stable category while its projective cover becomes a zero object.</p>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "FunctorCategories", false );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "StableCategories", false );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">k := HomalgFieldOfRationals( );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">B := k[PathCategory( FinQuiver( "dual(o)[x:o-&gt;o]" ) )];;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">A := AlgebroidFromDataTables( B / [ B.x^2 ] );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">C := PreSheaves( A : check_admissibility := true );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">U := 1 / Target( C );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">M := CreatePreSheafByValues( C, Pair( [ U ], [ ZeroMorphism( U, U ) ] ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">P := Source( EpimorphismFromProjectiveCoverObject( M ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">S := StableCategoryOfFrobeniusCategory( C,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    MonomorphismIntoInjectiveEnvelopeObject,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    EpimorphismFromProjectiveCoverObject );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">[ IsZeroForObjects( M / S ), IsZeroForObjects( P / S ) ];</span>
+[ false, true ]
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Length( BasisOfExternalHom( M / S, M / S ) );</span>
+1
+</pre></div>
+
+
+<div class="chlinkprevnextbot">&nbsp;<a href="chap0_mj.html">[Top of Book]</a>&nbsp;  <a href="chap0_mj.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap5_mj.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chap7_mj.html">[Next Chapter]</a>&nbsp;  </div>
+
+
+<div class="chlinkbot"><span class="chlink1">Goto Chapter: </span><a href="chap0_mj.html">Top</a>  <a href="chap1_mj.html">1</a>  <a href="chap2_mj.html">2</a>  <a href="chap3_mj.html">3</a>  <a href="chap4_mj.html">4</a>  <a href="chap5_mj.html">5</a>  <a href="chap6_mj.html">6</a>  <a href="chap7_mj.html">7</a>  <a href="chap8_mj.html">8</a>  <a href="chap9_mj.html">9</a>  <a href="chap10_mj.html">10</a>  <a href="chap11_mj.html">11</a>  <a href="chapInd_mj.html">Ind</a>  </div>
+
+<hr />
+<p class="foot">generated by <a href="https://www.math.rwth-aachen.de/~Frank.Luebeck/GAPDoc">GAPDoc2HTML</a></p>
+</body>
+</html>

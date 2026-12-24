@@ -1,0 +1,535 @@
+  
+  [1X8 [33X[0;0YComputing Ext for the preprojective algebra of type A3[133X[101X
+  
+  
+  [1X8.1 [33X[0;0YFrom paths to projective modules[133X[101X
+  
+  [33X[0;0YWhich  simple  modules admit nonsplit extensions by one another? What do the
+  relations of a quiver tell us about extensions of degree two? We compute the
+  first  three  Ext  groups  for every ordered pair of simples in two ways. We
+  follow  a  nonzero  map  through  both computations to see why it represents
+  zero.  Finally  we  compute  all  six  products of degree-one generators and
+  compare their classes in the stable and homotopy categories.[133X
+  
+  
+  [1X8.1-1 [33X[0;0YThe bound quiver[133X[101X
+  
+  [33X[0;0YOver  [23Xk=\mathbf Q[123X take the doubled quiver of type [23XA_3[123X with the preprojective
+  relations[133X
+  
+  [33X[0;0YThe  arrows are a: u → v, b: v → u, c: v → w and d: w → v. The relations are
+  ab  = 0, ba = cd and dc = 0. Read paths from left to right. In particular [23Xba[123X
+  and [23Xcd[123X are the two paths of length two from [23Xv[123X back to [23Xv[123X. All paths of length
+  three  vanish.  Besides  the  three  stationary paths and the four arrows, a
+  basis contains [23Xac[123X, [23Xba=cd[123X and [23Xdb[123X. This gives the dimension check at the start
+  of [11Xexamples/ExtPreprojectiveA3.g[111X.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "FunctorCategories", false );;[127X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "StableCategories", false );;[127X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "HomotopyCategories", false );;[127X[104X
+    [4X[25Xgap>[125X [27Xk := HomalgFieldOfRationals( );;[127X[104X
+    [4X[25Xgap>[125X [27XQ := FinQuiver( "preproj(u,v,w)[a:u->v,b:v->u,c:v->w,d:w->v]" );;[127X[104X
+    [4X[25Xgap>[125X [27XB := k[PathCategory( Q )];;[127X[104X
+    [4X[25Xgap>[125X [27XA := AlgebroidFromDataTables( B / [ B.a * B.b, B.d * B.c,[127X[104X
+    [4X[25X>[125X [27X                                    B.b * B.a - B.c * B.d ] );;[127X[104X
+    [4X[25Xgap>[125X [27XDimension( A );[127X[104X
+    [4X[28X10[128X[104X
+  [4X[32X[104X
+  
+  
+  [1X8.1-2 [33X[0;0YWhy the module category is Frobenius[133X[101X
+  
+  [33X[0;0YA   finite-dimensional   presheaf   on   the  resulting  algebroid  [23XA[123X  is  a
+  representation of the opposite quiver satisfying the reversed relations. For
+  example  [23Xa:u\to v[123X acts from [23XM(v)[123X to [23XM(u)[123X. Write [23XL_i[123X for the simple supported
+  at  [23Xi[123X and [23XP_i=A(-,i)[123X for its projective cover. Thus [23XP_i[123X has a basis of paths
+  [13Xending[113X  at  [23Xi[123X. Grouping these paths by length gives the radical layers, from
+  top to socle.[133X
+  
+  [33X[0;0YFrom  top  to socle the layers are (L_u, L_v, L_w) for P_u, (L_v, L_u ⊕ L_w,
+  L_v)  for  P_v  and  (L_w,  L_v,  L_u)  for P_w. For instance, [23XP_u[123X has socle
+  generated  by  [23Xdb[123X.  The  inclusion  [23XL_w\to  I_w[123X  into its injective envelope
+  extends  to  a  map  [23XP_u\to  I_w[123X. This is a monomorphism since every nonzero
+  submodule of [23XP_u[123X meets the socle. The dimension of [23XI_w[123X counts paths starting
+  at  [23Xw[123X,  so  both  modules  have  dimension three. Similarly [23XP_v\cong I_v[123X and
+  [23XP_w\cong I_u[123X. Thus projectives and injectives coincide.[133X
+  
+  [33X[0;0YWe use the usual short exact sequences. The lists of simples and projectives
+  are  ordered by [23Xu,v,w[123X. In the last command, row [23Xi[123X records the multiplicities
+  of the simples in the socle of [23XP_i[123X.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XC := PreSheaves( A : check_admissibility := true, FinalizeCategory := false );;[127X[104X
+    [4X[25Xgap>[125X [27XAddExactStructureFromAbelianCategory( C );[127X[104X
+    [4X[25Xgap>[125X [27XAddFrobeniusStructure( C, MonomorphismIntoInjectiveEnvelopeObject,[127X[104X
+    [4X[25X>[125X [27X                      EpimorphismFromProjectiveCoverObject );[127X[104X
+    [4X[25Xgap>[125X [27XFinalize( C );;[127X[104X
+    [4X[25Xgap>[125X [27XL := SimpleObjects( C );;[127X[104X
+    [4X[25Xgap>[125X [27Xproj := IndecomposableProjectiveObjects( C );;[127X[104X
+    [4X[25Xgap>[125X [27Xdv := M -> List( [ 1 .. 3 ],[127X[104X
+    [4X[25X>[125X [27X    i -> RankOfObject( ValuesOfPreSheaf( M )[1][i] ) );;[127X[104X
+    [4X[25Xgap>[125X [27XList( L, dv );[127X[104X
+    [4X[28X[ [ 1, 0, 0 ], [ 0, 1, 0 ], [ 0, 0, 1 ] ][128X[104X
+    [4X[25Xgap>[125X [27XList( proj, IsInjective );[127X[104X
+    [4X[28X[ true, true, true ][128X[104X
+    [4X[25Xgap>[125X [27Xdim := { M, N } -> Length( BasisOfExternalHom( M, N ) );;[127X[104X
+    [4X[25Xgap>[125X [27XList( proj, P -> List( L, M -> dim( M, P ) ) );[127X[104X
+    [4X[28X[ [ 0, 0, 1 ], [ 0, 1, 0 ], [ 1, 0, 0 ] ][128X[104X
+  [4X[32X[104X
+  
+  
+  [1X8.2 [33X[0;0YComputing Ext in the stable module category[133X[101X
+  
+  
+  [1X8.2-1 [33X[0;0YSyzygies of the middle simple[133X[101X
+  
+  [33X[0;0YLet  [23X\Omega  M[123X  be  the  kernel  of  a  projective cover of [23XM[123X. In the stable
+  category  this  is  the  inverse  suspension.  For  [23XL_v[123X the first steps of a
+  minimal projective resolution are[133X
+  
+  [33X[0;0YThe  resolution  ends  with P_v → P_v → P_u ⊕ P_w → P_v → L_v → 0. The first
+  three maps are ba, (b,−c) and [a,d]. Here each path acts by postcomposition.
+  The image of [23X[a,d][123X is [23X\mathrm{rad}\,P_v[123X. The next map sends the generator at
+  [23Xv[123X  to  [23X(b,-c)[123X, and the composite is [23Xba-cd=0[123X. Its kernel is the socle of [23XP_v[123X,
+  generated  by  [23Xba[123X. Thus its image has dimension three, exactly the dimension
+  of the kernel of [23X[a,d][123X. We obtain[133X
+  
+  
+  [24X[33X[0;6Y\Omega         L_v=\mathrm{rad}\,P_v,\qquad         \Omega^2        L_v\cong
+  P_v/\mathrm{soc}\,P_v,\qquad \Omega^3 L_v\cong L_v.[133X
+  
+  [124X
+  
+  [33X[0;0YThe first two syzygies have the same dimension vector but different tops. We
+  also check the third syzygies at the two ends of the quiver.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XS := StableCategoryOfFrobeniusCategory( C );;[127X[104X
+    [4X[25Xgap>[125X [27XU := List( L, M -> M / S );;[127X[104X
+    [4X[25Xgap>[125X [27Xsh := ShiftOfObjectByInteger;;[127X[104X
+    [4X[25Xgap>[125X [27Xomega := { i, n } -> UnderlyingCell( sh( U[i], -n ) );;[127X[104X
+    [4X[25Xgap>[125X [27XList( [ 0 .. 3 ], n -> dv( omega( 2, n ) ) );[127X[104X
+    [4X[28X[ [ 0, 1, 0 ], [ 1, 1, 1 ], [ 1, 1, 1 ], [ 0, 1, 0 ] ][128X[104X
+    [4X[25Xgap>[125X [27XList( [ 1 .. 3 ], i -> IsEqualForObjects( omega( i, 3 ), L[4-i] ) );[127X[104X
+    [4X[28X[ true, true, true ][128X[104X
+  [4X[32X[104X
+  
+  
+  [1X8.2-2 [33X[0;0YReading the three Ext matrices[133X[101X
+  
+  [33X[0;0YFor  [23Xn>0[123X  define  [23XE_n(i,j)=\dim_k\mathrm{Ext}^n_A(L_i,L_j)[123X.  The  row is the
+  first  argument.  Applying  [23X\mathrm{Hom}_A(-,L_j)[123X  to  the  projective cover
+  sequence  for  [23XL_i[123X  identifies  [23X\mathrm{Ext}^1_A(L_i,L_j)[123X  with  maps [23X\Omega
+  L_i\to  L_j[123X  modulo those extending across [23XP_i[123X. Any map that extends factors
+  through  [23XP_i[123X. Conversely, if it factors through a projective [23XQ[123X, the map to [23XQ[123X
+  extends  across  [23XP_i[123X  because  [23XQ[123X  is injective. Dimension shifting therefore
+  gives[133X
+  
+  
+  [24X[33X[0;6Y\mathrm{Ext}^n_A(L_i,L_j)\cong \underline{\mathrm{Hom}}_A(\Omega^n L_i,L_j).[133X
+  
+  [124X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XstableExt := n -> List( U, M -> List( U, N -> dim( sh( M, -n ), N ) ) );;[127X[104X
+    [4X[25Xgap>[125X [27XE1 := stableExt( 1 );[127X[104X
+    [4X[28X[ [ 0, 1, 0 ], [ 1, 0, 1 ], [ 0, 1, 0 ] ][128X[104X
+    [4X[25Xgap>[125X [27XE2 := stableExt( 2 );[127X[104X
+    [4X[28X[ [ 1, 0, 0 ], [ 0, 1, 0 ], [ 0, 0, 1 ] ][128X[104X
+    [4X[25Xgap>[125X [27XE3 := stableExt( 3 );[127X[104X
+    [4X[28X[ [ 0, 0, 1 ], [ 0, 1, 0 ], [ 1, 0, 0 ] ][128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YThe  first  matrix counts arrows [23Xj\to i[123X in the original quiver. For example,
+  the two nonzero entries in the middle row come from the top [23XL_u\oplus L_w[123X of
+  [23X\mathrm{rad}\,P_v[123X.  To  realize  the  entry in column [23Xu[123X, quotient [23XP_v[123X by the
+  submodule  generated  by  [23Xd[123X. The resulting module has top [23XL_v[123X and socle [23XL_u[123X,
+  giving a nonsplit extension of [23XL_v[123X by [23XL_u[123X.[133X
+  
+  [33X[0;0YThe  second matrix counts minimal relations from [23Xj[123X to [23Xi[123X. At [23Xv[123X the two return
+  paths       contribute      just      one      relation,      [23Xba-cd[123X,      so
+  [23X\dim_k\mathrm{Ext}^2_A(L_v,L_v)=1[123X.  At the ends the relations are [23Xab[123X and [23Xdc[123X.
+  The  third  matrix interchanges [23Xu[123X and [23Xw[123X, as predicted by the third syzygies.
+  In particular, applying [23X\Omega^3[123X twice returns each simple to itself.[133X
+  
+  
+  [1X8.3 [33X[0;0YVerification in the homotopy category[133X[101X
+  
+  [33X[0;0YRegard each simple as a stalk complex in degree zero. Let [23XR_i^\bullet\to L_i[123X
+  be  a  projective resolution in nonpositive cochain degrees, and write [23XK[123X for
+  the homotopy category of complexes of presheaves. Then[133X
+  
+  
+  [24X[33X[0;6Y\mathrm{Ext}^n_A(L_i,L_j)\cong \mathrm{Hom}_{K}(R_i^\bullet,L_j[n]).[133X
+  
+  [124X
+  
+  [33X[0;0YIndeed,  a  cochain  map  to  [23XL_j[n][123X has just one possibly nonzero component
+  [23Xf:R_i^{-n}\to  L_j[123X.  It  satisfies [23Xd^{-n-1}f=0[123X. A null-homotopic map has the
+  form  [23Xf=d^{-n}h[123X.  These  are exactly the cocycles and coboundaries computing
+  Ext.[133X
+  
+  [33X[0;0YThese  resolutions  are  infinite. With [10Xfalse[110X, GAP computes terms on demand.
+  Mapping  [23XR_v^{-n}[123X  to the simples gives the multiplicities of [23XP_u,P_v,P_w[123X in
+  that term. We also check exactness in degrees [23X-1,-2,-3[123X.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XK := HomotopyCategoryByCochains( C );;[127X[104X
+    [4X[25Xgap>[125X [27Xstalk := M -> CreateComplex( K, M, 0 );;[127X[104X
+    [4X[25Xgap>[125X [27XT := List( L, stalk );;[127X[104X
+    [4X[25Xgap>[125X [27XR := List( T, M -> ProjectiveResolution( M, false ) );;[127X[104X
+    [4X[25Xgap>[125X [27XRv := UnderlyingCell( R[2] );;[127X[104X
+    [4X[25Xgap>[125X [27XList( [ 0 .. 3 ], n -> List( L, M -> dim( Rv[-n], M ) ) );[127X[104X
+    [4X[28X[ [ 0, 1, 0 ], [ 1, 0, 1 ], [ 0, 1, 0 ], [ 0, 1, 0 ] ][128X[104X
+    [4X[25Xgap>[125X [27XList( [ 1 .. 3 ], n -> IsZeroForObjects( CohomologyAt( Rv, -n ) ) );[127X[104X
+    [4X[28X[ true, true, true ][128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YNow compute Hom in [23XK[123X for all three resolutions and compare the 27 dimensions
+  with the stable calculation.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XhomotopyExt := n -> List( R, P -> List( T, M ->[127X[104X
+    [4X[25X>[125X [27X    RankOfObject( HomomorphismStructureOnObjects( P, sh( M, n ) ) ) ) );;[127X[104X
+    [4X[25Xgap>[125X [27X[ homotopyExt( 1 ) = E1, homotopyExt( 2 ) = E2, homotopyExt( 3 ) = E3 ];[127X[104X
+    [4X[28X[ true, true, true ][128X[104X
+  [4X[32X[104X
+  
+  
+  [1X8.4 [33X[0;0YA nonzero map representing the zero extension[133X[101X
+  
+  
+  [1X8.4-1 [33X[0;0YFactoring through a projective[133X[101X
+  
+  [33X[0;0YWhy is ordinary Hom insufficient? Keep [23XL_v[123X as the first argument and compare
+  two  targets,  [23XL_v[123X  and  [23XN=\Omega  L_v[123X.  Write [23XW=\Omega^2 L_v[123X and factor the
+  resolution differential through its image as [23Xd^{-2}=qj[123X.[133X
+  
+  [33X[0;0YThe  differential  factors through its image W via the surjection q followed
+  by  the  inclusion  j.  Let  [23Xx:W\to  L_v[123X  be  a nonzero map onto the top. It
+  represents  a  generator  of  [23X\mathrm{Ext}^2_A(L_v,L_v)[123X.  The  corresponding
+  two-extension is obtained by pushing out the leftmost inclusion in[133X
+  
+  
+  [24X[33X[0;6Y0\longrightarrow    W\stackrel{j}{\longrightarrow}R_v^{-1}   \longrightarrow
+  R_v^0\longrightarrow L_v\longrightarrow 0[133X
+  
+  [124X
+  
+  [33X[0;0Yalong  [23Xx[123X.  For the second target, we construct [23Xy=st:W\to P_u\to N[123X with image
+  [23X\mathrm{soc}\,N=L_v[123X.  Indeed,  the  path  [23Xba[123X  generating  this  socle passes
+  through [23Xu[123X.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XN := ImageObject( Rv^(-1) );;[127X[104X
+    [4X[25Xgap>[125X [27Xd := Rv^(-2);;[127X[104X
+    [4X[25Xgap>[125X [27Xq := CoastrictionToImage( d );;[127X[104X
+    [4X[25Xgap>[125X [27Xj := ImageEmbedding( d );;[127X[104X
+    [4X[25Xgap>[125X [27XW := Target( q );;[127X[104X
+    [4X[25Xgap>[125X [27XIsCongruentForMorphisms( PreCompose( q, j ), d );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xx := BasisOfExternalHom( W, L[2] )[1];;[127X[104X
+    [4X[25Xgap>[125X [27Xs := BasisOfExternalHom( W, proj[1] )[1];;[127X[104X
+    [4X[25Xgap>[125X [27Xt := BasisOfExternalHom( proj[1], N )[1];;[127X[104X
+    [4X[25Xgap>[125X [27Xy := PreCompose( s, t );;[127X[104X
+    [4X[25Xgap>[125X [27X[ dim( W, N ), dim( W / S, N / S ) ];[127X[104X
+    [4X[28X[ 1, 0 ][128X[104X
+    [4X[25Xgap>[125X [27XList( [ x, y ], f -> [ IsZeroForMorphisms( f ),[127X[104X
+    [4X[25X>[125X [27X                        IsZeroForMorphisms( f / S ) ] );[127X[104X
+    [4X[28X[ [ false, false ], [ false, true ] ][128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YEvery   map   [23XW\to   N[123X   is   a   scalar   multiple   of   [23Xy[123X.   Consequently
+  [23X\mathrm{Ext}^2_A(L_v,N)=0[123X, even though [23X\dim_k\mathrm{Hom}_A(W,N)=1[123X.[133X
+  
+  
+  [1X8.4-2 [33X[0;0YSeeing the same factorization as a homotopy[133X[101X
+  
+  [33X[0;0YFor  [23Xf:W\to  M[123X,  the  corresponding  cochain map to [23XM[2][123X has component [23Xqf[123X in
+  degree [23X-2[123X. We use the part of [23XR_v^\bullet[123X in degrees [23X-3[123X through [23X0[123X to display
+  the  maps explicitly. This retains both [23Xd^{-3}[123X for the cochain condition and
+  [23Xd^{-2}[123X  for  homotopies.  The  dimension  comparisons  above  used  the full
+  resolutions.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XD := AmbientCategory( K );;[127X[104X
+    [4X[25Xgap>[125X [27XP := CreateComplex( D, List( [ -3 .. -1 ], i -> Rv^i ), -3 );;[127X[104X
+    [4X[25Xgap>[125X [27Xrepresentative := f -> CreateComplexMorphism( D, P,[127X[104X
+    [4X[25X>[125X [27X    [ PreCompose( q, f ) ], -2,[127X[104X
+    [4X[25X>[125X [27X    UnderlyingCell( sh( stalk( Target( f ) ), 2 ) ) );;[127X[104X
+    [4X[25Xgap>[125X [27Xfx := representative( x );;[127X[104X
+    [4X[25Xgap>[125X [27Xfy := representative( y );;[127X[104X
+    [4X[25Xgap>[125X [27XList( [ fx, fy ], IsWellDefined );[127X[104X
+    [4X[28X[ true, true ][128X[104X
+    [4X[25Xgap>[125X [27XList( [ fx, fy ], f -> [ IsZeroForMorphisms( f ),[127X[104X
+    [4X[25X>[125X [27X                          IsZeroForMorphisms( f / K ) ] );[127X[104X
+    [4X[28X[ [ false, false ], [ false, true ] ][128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YTo  construct  a homotopy for [23Xqy[123X, extend [23Xs[123X across [23Xj[123X using the injectivity of
+  [23XP_u[123X. In the diagram [23Xj\widetilde{s}=s[123X.[133X
+  
+  [33X[0;0YThe  map  s from W to P_u extends to R_v in degree −1 along j. Postcomposing
+  both  maps  with  t gives maps to N. Set [23Xh=\widetilde{s}t[123X. The only homotopy
+  equation to check is[133X
+  
+  
+  [24X[33X[0;6Yd^{-2}h=qj\widetilde{s}t=qst=qy.[133X
+  
+  [124X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27Xh := PreCompose( Colift( j, s ), t );;[127X[104X
+    [4X[25Xgap>[125X [27XIsCongruentForMorphisms( PreCompose( d, h ), fy[-2] );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XV := sh( stalk( N ), 2 );;[127X[104X
+    [4X[25Xgap>[125X [27X[ dim( P, UnderlyingCell( V ) ), dim( R[2], V ) ];[127X[104X
+    [4X[28X[ 1, 0 ][128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YThe  last  pair  gives  the  dimension  of  the space of cochain maps before
+  quotienting and the dimension in [23XK[123X after quotienting. The same factorization
+  through [23XP_u[123X explains both vanishing results.[133X
+  
+  
+  [1X8.5 [33X[0;0YYoneda products in the stable category[133X[101X
+  
+  [33X[0;0YThe  entry  [23XE_2(v,v)=1[123X leaves a question open. We can go from [23XL_v[123X to [23XL_u[123X and
+  back  using two classes of degree one, or we can go through [23XL_w[123X. Does either
+  product vanish? If both survive, what scalar relates them?[133X
+  
+  
+  [1X8.5-1 [33X[0;0YSplicing two extensions[133X[101X
+  
+  [33X[0;0YWrite               [23X\alpha_{ij}\in\mathrm{Ext}^1_A(L_i,L_j)[123X              and
+  [23X\alpha_{j\ell}\in\mathrm{Ext}^1_A(L_j,L_\ell)[123X. We write their Yoneda product
+  in path order, first [23X\alpha_{ij}[123X, then [23X\alpha_{j\ell}[123X. Given representatives[133X
+  
+  
+  [24X[33X[0;6Y0\longrightarrow  L_j\longrightarrow  B\longrightarrow L_i\longrightarrow 0,
+  \qquad    0\longrightarrow   L_\ell\longrightarrow   B'\longrightarrow   L_j
+  \longrightarrow 0,[133X
+  
+  [124X
+  
+  [33X[0;0Ysplice them at [23XL_j[123X to obtain[133X
+  
+  
+  [24X[33X[0;6Y0\longrightarrow  L_\ell\longrightarrow  B'\longrightarrow B \longrightarrow
+  L_i\longrightarrow 0.[133X
+  
+  [124X
+  
+  [33X[0;0YThe middle map is the composite [23XB'\to L_j\to B[123X.[133X
+  
+  [33X[0;0YSuppose  [23Xf:\Omega  L_i\to  L_j[123X  and [23Xg:\Omega L_j\to L_\ell[123X represent the two
+  classes.  Lift  [23Xf[123X  to  the  projective  covers  and restrict the lift to the
+  kernels.[133X
+  
+  [33X[0;0YThe map f lifts from the projective cover of ΩL_i to P_j and induces Ωf from
+  Ω²L_i  to  ΩL_j  on  the  kernels. Pulling the second extension back along [23Xf[123X
+  gives an extension of [23X\Omega L_i[123X by [23XL_\ell[123X. Under dimension shifting this is
+  the splice above. The diagram shows that its representative is[133X
+  
+  
+  [24X[33X[0;6Y\Omega^2       L_i\stackrel{\Omega       f}{\longrightarrow}\Omega       L_j
+  \stackrel{g}{\longrightarrow}L_\ell.[133X
+  
+  [124X
+  
+  [33X[0;0YThus [23X\alpha_{ij}\alpha_{j\ell}=[(\Omega f)g][123X. Changing the lift changes this
+  composite by a map through [23XP(\Omega L_i)[123X.[133X
+  
+  
+  [1X8.5-2 [33X[0;0YFixing the generators and computing the products[133X[101X
+  
+  [33X[0;0YA choice of basis in each one-dimensional Ext space can change the scalar in
+  a  product.  We fix the generators using the arrows. For [23Xa:j\to i[123X the Yoneda
+  embedding  gives [23XP_j\to P_i[123X with image in [23X\mathrm{rad}\,P_i=\Omega L_i[123X. Call
+  the  induced map [23Xz:P_j\to\Omega L_i[123X. Choose [23Xf:\Omega L_i\to L_j[123X with [23Xzf=p_j[123X.
+  This  selects  the  summand  [23XL_j[123X  of  the top of [23X\Omega L_i[123X. For instance [10Xvu[110X
+  represents  [23X\alpha_{vu}[123X  and uses the arrow [23Xa:u\to v[123X because our modules are
+  presheaves.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27Xp := List( L, EpimorphismFromProjectiveCoverObject );;[127X[104X
+    [4X[25Xgap>[125X [27Xyo := YonedaEmbeddingOfSourceCategory( C );;[127X[104X
+    [4X[25Xgap>[125X [27XintoRadical := { i, a } -> KernelLift( p[i], yo( a ) );;[127X[104X
+    [4X[25Xgap>[125X [27Xedge := { i, j, a } -> rec( src := i, dst := j,[127X[104X
+    [4X[25X>[125X [27X    alpha := Colift( intoRadical( i, a ), p[j] ) / S );;[127X[104X
+    [4X[25Xgap>[125X [27Xuv := edge( 1, 2, A.b );;[127X[104X
+    [4X[25Xgap>[125X [27Xvu := edge( 2, 1, A.a );;[127X[104X
+    [4X[25Xgap>[125X [27Xvw := edge( 2, 3, A.d );;[127X[104X
+    [4X[25Xgap>[125X [27Xwv := edge( 3, 2, A.c );;[127X[104X
+    [4X[25Xgap>[125X [27Xedges := [ uv, vu, vw, wv ];;[127X[104X
+    [4X[25Xgap>[125X [27XList( edges, f -> IsZeroForMorphisms( f.alpha ) );[127X[104X
+    [4X[28X[ false, false, false, false ][128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YThe  six  composable  pairs occur in the order [23Xuvu,uvw,vuv,vwv,wvu,wvw[123X. Here
+  [23Xuvw[123X denotes the product [23X\alpha_{uv}\alpha_{vw}[123X.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27Xpairs := [ [ uv, vu ], [ uv, vw ], [ vu, uv ],[127X[104X
+    [4X[25X>[125X [27X           [ vw, wv ], [ wv, vu ], [ wv, vw ] ];;[127X[104X
+    [4X[25Xgap>[125X [27XstableProduct := { f, g } ->[127X[104X
+    [4X[25X>[125X [27X    PreCompose( InverseShiftOfMorphism( f.alpha ), g.alpha );;[127X[104X
+    [4X[25Xgap>[125X [27Xproducts := List( pairs, pair -> stableProduct( pair[1], pair[2] ) );;[127X[104X
+    [4X[25Xgap>[125X [27XList( products, IsZeroForMorphisms );[127X[104X
+    [4X[28X[ false, true, false, false, true, false ][128X[104X
+    [4X[25Xgap>[125X [27Xeq := IsCongruentForMorphisms;;[127X[104X
+    [4X[25Xgap>[125X [27Xeq( products[3], -products[4] );[127X[104X
+    [4X[28Xtrue[128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YThe  paths [23Xuvw[123X and [23Xwvu[123X give zero, as their degree-two Ext spaces vanish. All
+  four returns survive. In particular,[133X
+  
+  
+  [24X[33X[0;6Y\alpha_{vu}\alpha_{uv}=-\alpha_{vw}\alpha_{wv}\ne 0.[133X
+  
+  [124X
+  
+  [33X[0;0YThe  sign  can  be read from the resolution of [23XL_v[123X. The two projections from
+  [23XP_u\oplus  P_w[123X  lift  the  generators  for the first step. Applied after the
+  differential  [23X(b,-c)[123X, they give [23Xb[123X and [23X-c[123X. Our normalization sends [23Xb[123X and [23Xc[123X to
+  the  same top map [23Xp_v[123X. Thus the two products pick out the coefficients [23X1[123X and
+  [23X-1[123X of the relation [23Xba-cd[123X.[133X
+  
+  
+  [1X8.6 [33X[0;0YVerifying the products in the homotopy category[133X[101X
+  
+  
+  [1X8.6-1 [33X[0;0YFrom syzygies to cochain maps[133X[101X
+  
+  [33X[0;0YContinue  with  the  projective  resolutions [10XR[110X and the category [10XD[110X of cochain
+  complexes     above.    Write    [23Xq_{i,1}:R_i^{-1}\to    \Omega    L_i[123X    and
+  [23Xq_{i,2}:R_i^{-2}\to\Omega^2   L_i[123X   for   the   differentials  with  targets
+  restricted  to  the  successive  kernels. We check that the first map is the
+  projective  cover  used  for  the second stable syzygy. This lets us use the
+  same representatives in both categories.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27Xids := [ 1 .. 3 ];;[127X[104X
+    [4X[25Xgap>[125X [27Xres := List( R, UnderlyingCell );;[127X[104X
+    [4X[25Xgap>[125X [27Xq1 := List( ids, i -> KernelLift( p[i], res[i]^(-1) ) );;[127X[104X
+    [4X[25Xgap>[125X [27XList( ids, i -> eq( q1[i],[127X[104X
+    [4X[25X>[125X [27X    EpimorphismFromProjectiveCoverObject( omega( i, 1 ) ) ) );[127X[104X
+    [4X[28X[ true, true, true ][128X[104X
+    [4X[25Xgap>[125X [27Xq2 := List( ids, i -> KernelLift( q1[i], res[i]^(-2) ) );;[127X[104X
+    [4X[25Xgap>[125X [27XList( ids, i -> IsEqualForObjects( Target( q2[i] ), omega( i, 2 ) ) );[127X[104X
+    [4X[28X[ true, true, true ][128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YA  map  [23Xf:\Omega L_i\to L_j[123X gives a cochain map [23XF:R_i^\bullet\to L_j[1][123X with
+  component   [23Xq_{i,1}f[123X  in  degree  [23X-1[123X.  Similarly  [23Xg[123X  gives  [23XG:R_j^\bullet\to
+  L_\ell[1][123X.  To  compute  in  degree  two we keep degrees [23X-3[123X through [23X0[123X of the
+  source  and  [23X-2[123X through [23X0[123X of the intermediate resolution. After shifting the
+  latter  by  one, both start in degree [23X-3[123X. This retains the cochain condition
+  in degree [23X-3[123X and every component that can enter a homotopy to [23XL_\ell[2][123X.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27Xclip := { i, n } -> CreateComplex( D,[127X[104X
+    [4X[25X>[125X [27X    List( [ -n .. -1 ], r -> res[i]^r ), -n );;[127X[104X
+    [4X[25Xgap>[125X [27Xlong := List( ids, i -> clip( i, 3 ) );;[127X[104X
+    [4X[25Xgap>[125X [27Xshort := List( ids, i -> clip( i, 2 ) );;[127X[104X
+    [4X[25Xgap>[125X [27Xeps := List( ids, i -> CreateComplexMorphism( D, short[i], [ p[i] ], 0,[127X[104X
+    [4X[25X>[125X [27X    UnderlyingCell( T[i] ) ) );;[127X[104X
+    [4X[25Xgap>[125X [27Xcocycle := { B, n, z } -> CreateComplexMorphism( D, B, [ z ], -n,[127X[104X
+    [4X[25X>[125X [27X    UnderlyingCell( sh( stalk( Target( z ) ), n ) ) );;[127X[104X
+    [4X[25Xgap>[125X [27XdegreeOne := { B, f } -> cocycle( B, 1,[127X[104X
+    [4X[25X>[125X [27X    PreCompose( q1[f.src], UnderlyingCell( f.alpha ) ) );;[127X[104X
+  [4X[32X[104X
+  
+  
+  [1X8.6-2 [33X[0;0YLifting the first factor[133X[101X
+  
+  [33X[0;0YThe target of [23XF[123X is a stalk complex. To compose with [23XG[1][123X we lift [23XF[123X along the
+  shifted augmentation [23X\varepsilon_j[1][123X.[133X
+  
+  [33X[0;0YThe lift of F to R_j[1] followed by the shifted augmentation is F. Composing
+  the  lift  with G[1] gives a map to L_ℓ[2]. Use [10XLift[110X in [10XD[110X and check the four
+  lifting equations as equalities of cochain maps.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27Xsm := ShiftOfMorphismByInteger;;[127X[104X
+    [4X[25Xgap>[125X [27Xaug := List( eps, e -> UnderlyingCell( sm( e / K, 1 ) ) );;[127X[104X
+    [4X[25Xgap>[125X [27XliftEdge := f -> Lift( degreeOne( long[f.src], f ), aug[f.dst] );;[127X[104X
+    [4X[25Xgap>[125X [27XList( edges, f -> IsWellDefined( liftEdge( f ) ) and[127X[104X
+    [4X[25X>[125X [27X    eq( PreCompose( liftEdge( f ), aug[f.dst] ),[127X[104X
+    [4X[25X>[125X [27X        degreeOne( long[f.src], f ) ) );[127X[104X
+    [4X[28X[ true, true, true, true ][128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YNow  form  [23X[\widetilde  F][G[1]][123X in [10XK[110X for all six pairs in the same order as
+  before.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XhomotopyProduct := { f, g } -> PreCompose( liftEdge( f ) / K,[127X[104X
+    [4X[25X>[125X [27X    sm( degreeOne( short[g.src], g ) / K, 1 ) );;[127X[104X
+    [4X[25Xgap>[125X [27Xcomposites := List( pairs,[127X[104X
+    [4X[25X>[125X [27X    pair -> homotopyProduct( pair[1], pair[2] ) );;[127X[104X
+    [4X[25Xgap>[125X [27XList( composites, IsZeroForMorphisms );[127X[104X
+    [4X[28X[ false, true, false, false, true, false ][128X[104X
+    [4X[25Xgap>[125X [27Xeq( composites[3], -composites[4] );[127X[104X
+    [4X[28Xtrue[128X[104X
+  [4X[32X[104X
+  
+  
+  [1X8.6-3 [33X[0;0YComparing the individual classes[133X[101X
+  
+  [33X[0;0YThere  are  two  signs to distinguish. The relative sign between the returns
+  through  [23Xu[123X  and [23Xw[123X comes from [23Xba-cd[123X. A second sign occurs for every pair when
+  comparing with the unsigned cochain representative of a degree-two class.[133X
+  
+  [33X[0;0YIndeed,  the  differential  of [23XR_j^\bullet[1][123X in degree [23X-2[123X is [23X-d_j^{-1}[123X. The
+  cochain condition gives[133X
+  
+  
+  [24X[33X[0;6Yd_i^{-2}\widetilde F^{-1}=-\widetilde F^{-2}d_j^{-1}.[133X
+  
+  [124X
+  
+  [33X[0;0YSince  [23X\widetilde  F^{-1}[123X lifts [23Xf[123X, its restriction to the kernels represents
+  [23X\Omega  f[123X.  Factoring both sides through [23X\Omega L_j[123X and postcomposing with [23Xg[123X
+  gives[133X
+  
+  
+  [24X[33X[0;6Y\widetilde F^{-2}q_{j,1}g=-q_{i,2}(\Omega f)g[133X
+  
+  [124X
+  
+  [33X[0;0Yfor  this  choice  of lift. A different lift gives the same class in [23XK[123X. Thus
+  the  product  in  [23XK[123X  is  the  negative  of  the  unsigned  map  obtained  by
+  precomposing the stable product with [23Xq_{i,2}[123X.[133X
+  
+  [33X[0;0YWe  first  check  both  signs on the nonzero product through [23Xu[123X at [23Xv[123X. Then we
+  compare all six classes in their respective Hom spaces.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27Xunsigned := { i, z } -> cocycle( long[i], 2,[127X[104X
+    [4X[25X>[125X [27X    PreCompose( q2[i], UnderlyingCell( z ) ) ) / K;;[127X[104X
+    [4X[25Xgap>[125X [27Ximages := ListN( pairs, products,[127X[104X
+    [4X[25X>[125X [27X    { pair, z } -> unsigned( pair[1].src, z ) );;[127X[104X
+    [4X[25Xgap>[125X [27X[ eq( composites[3], images[3] ), eq( composites[3], -images[3] ) ];[127X[104X
+    [4X[28X[ false, true ][128X[104X
+    [4X[25Xgap>[125X [27XListN( composites, images, { a, b } -> eq( a, -b ) );[127X[104X
+    [4X[28X[ true, true, true, true, true, true ][128X[104X
+  [4X[32X[104X
+  
+  
+  [1X8.6-4 [33X[0;0YWhy degree three needs new generators[133X[101X
+  
+  [33X[0;0YLet [23XL=L_u\oplus L_v\oplus L_w[123X. Choose the three nonzero return products [23Xuvu[123X,
+  [23Xvuv[123X  and [23Xwvw[123X as basis elements [23Xz_u,z_v,z_w[123X of [23X\mathrm{Ext}^2_A(L,L)[123X. In this
+  basis both computations give[133X
+  
+  [33X[0;0YIn order uvu, uvw, vuv, vwv, wvu, wvw the products are z_u, 0, z_v, −z_v, 0,
+  z_w.  Thus products of degree-one classes span degree two. What about degree
+  three? Each step of degree one switches between the middle vertex and an end
+  vertex.  After  three steps the endpoints lie in opposite parts, where every
+  entry  of  [23XE_3[123X  is zero. Hence every triple product vanishes. Yet [23XE_3(v,v)=1[123X
+  since  [23X\Omega^3 L_v\cong L_v[123X. In particular the Ext algebra needs generators
+  in degree three.[133X
+  

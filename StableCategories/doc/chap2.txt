@@ -1,215 +1,177 @@
   
-  [1X2 [33X[0;0YLifting and Colifting systems[133X[101X
+  [1X2 [33X[0;0YComputable exact categories[133X[101X
   
   
-  [1X2.1 [33X[0;0YSystems of lifting objects[133X[101X
+  [1X2.1 [33X[0;0YConflations, inflations and deflations[133X[101X
   
-  [33X[0;0YLet [23X\CC[123X be an additive category. A system of lifting objects in [23X\CC[123X consists
-  of the following data:[133X
+  [33X[0;0YWe  now  specify  which  kernel-cokernel  pairs  are  admissible.  We follow
+  Definitions 5.20 and 5.21 in Section 5.3 of the thesis.[133X
   
-  [30X    [33X[0;6YA distinguished class [23X\LL[123X of objects.[133X
+  [33X[0;0YLet   [23X\mathcal  C[123X  be  additive.  An  exact  structure  [23X\mathcal  E[123X  selects
+  kernel-cokernel pairs[133X
   
-  [30X    [33X[0;6YEvery  object [23XA[123X is equipped with a distinguished object [23XL_A[123X in [23X\LL[123X and
-        a  distinguished  morphism [23X\ell_A:L_A \to A[123X. Furthermore, if [23XA[123X belongs
-        to [23X\LL[123X, then [23X\ell_A[123X is a split-epimorphism.[133X
   
-  [30X    [33X[0;6YFor  every  morphism [23X\alpha:A\to B[123X, there exists a morphism [23XL_{\alpha}[123X
-        with  [23X\comp{L_\alpha}{\ell_B} \sim \comp{\ell_A}{\alpha}[123X, i.e., we get
-        a commutative diagram:[133X
+  [24X[33X[0;6YA \mathop{\longrightarrow}^{j} B \mathop{\longrightarrow}^{e} D.[133X
   
-  [1X2.1-1 IsLiftingObject[101X
+  [124X
   
-  [33X[1;0Y[29X[2XIsLiftingObject[102X( [3XA[103X ) [32X property[133X
-  [6XReturns:[106X  [33X[0;10Y[9Xtrue[109X or [9Xfalse[109X[133X
+  [33X[0;0YSuch  a pair is a [13Xconflation[113X. Its first map is an [13Xinflation[113X and its second a
+  [13Xdeflation[113X.  Thus  [23Xj[123X  is  a  kernel  of  [23Xe[123X  and  [23Xe[123X  is  a cokernel of [23Xj[123X. This
+  formulation only requires kernels and cokernels for the indicated maps.[133X
   
-  [33X[0;0YThe argument is an object [23XA[123X. The output is whether or not [23XA[123X belongs to [23X\LL[123X.[133X
+  [33X[0;0YA  pushout  of  two  maps with common source completes them to a commutative
+  square  through  which  every  other  such  completion  factors  uniquely. A
+  pullback, also called a fiber product, is the dual construction for two maps
+  with common target. The seven axioms in the thesis can be read as follows.[133X
   
-  [1X2.1-2 LiftingObject[101X
+  [30X    [33X[0;6YE1. A pair isomorphic to a conflation is a conflation.[133X
   
-  [33X[1;0Y[29X[2XLiftingObject[102X( [3XA[103X ) [32X attribute[133X
-  [6XReturns:[106X  [33X[0;10Yan object in [23X\LL[123X[133X
+  [30X    [33X[0;6YE2.  Composites  of  inflations  are  inflations,  and  composites  of
+        deflations are deflations.[133X
   
-  [33X[0;0YThe argument is an object [23XA[123X. The output is an object [23XL_A[123X in [23X\LL[123X.[133X
+  [30X    [33X[0;6YE3.  The canonical inclusion and projection [23XA\to A\oplus D\to D[123X form a
+        conflation.[133X
   
-  [1X2.1-3 MorphismFromLiftingObject[101X
+  [30X    [33X[0;6YE4.  Pulling  back a deflation along any map to its target is possible
+        and gives a deflation.[133X
   
-  [33X[1;0Y[29X[2XMorphismFromLiftingObject[102X( [3XA[103X ) [32X attribute[133X
-  [6XReturns:[106X  [33X[0;10Ya morphism [23XL_A \to A[123X[133X
+  [30X    [33X[0;6YE5. Pushing out an inflation along any map from its source is possible
+        and gives an inflation.[133X
   
-  [33X[0;0YThe  argument  is  an  object  [23XA[123X.  The  output is the distinguished morphism
-  [23X\ell_A:L_A \to A[123X where [23XL_A=\mathrm{LiftingObject}(A)[123X.[133X
+  [30X    [33X[0;6YE6. If [23Xa[123X has a kernel and [23Xba[123X is a deflation, then [23Xa[123X is a deflation.[133X
   
-  [1X2.1-4 MorphismFromLiftingObjectWithGivenLiftingObject[101X
+  [30X    [33X[0;6YE7.  If  [23Xa[123X  has  a  cokernel  and  [23Xab[123X  is  an  inflation, then [23Xa[123X is an
+        inflation.[133X
   
-  [33X[1;0Y[29X[2XMorphismFromLiftingObjectWithGivenLiftingObject[102X( [3XA[103X, [3XL_A[103X ) [32X operation[133X
-  [6XReturns:[106X  [33X[0;10Ya morphism [23XL_A \to A[123X[133X
   
-  [33X[0;0YThe  arguments  are  two  objects  [23XA[123X  and [23XL_A=\mathrm{LiftingObject}(A)[123X. The
-  output is the distinguished morphism [23X\ell_A:L_A \to A[123X.[133X
+  [1X2.2 [33X[0;0YRecognizing and completing a conflation[133X[101X
   
-  [1X2.1-5 SectionOfMorphismFromLiftingObjectWithGivenLiftingObject[101X
+  [33X[0;0YComputability  requires  algorithms for the existence statements, a decision
+  procedure  for  conflations and a way to complete either admissible map to a
+  conflation.  In  [11Xexamples/Exact.g[111X we work over [23XR=\mathbf Q[x]/(x^2)[123X with the
+  usual  short  exact  sequences.  The  simple module [23XM[123X has a projective cover
+  [23Xe:R\to  M[123X.  Take  its kernel embedding [23Xj[123X and compare the given pair with the
+  two pairs obtained by completing one of its maps.[133X
   
-  [33X[1;0Y[29X[2XSectionOfMorphismFromLiftingObjectWithGivenLiftingObject[102X( [3XA[103X, [3XL_A[103X ) [32X operation[133X
-  [6XReturns:[106X  [33X[0;10Ya morphism [23XA \to L_A[123X[133X
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "FunctorCategories", false );;[127X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "StableCategories", false );;[127X[104X
+    [4X[25Xgap>[125X [27Xk := HomalgFieldOfRationals( );;[127X[104X
+    [4X[25Xgap>[125X [27XB := k[PathCategory( FinQuiver( "exactManual(v)[x:v->v]" ) )];;[127X[104X
+    [4X[25Xgap>[125X [27XA := AlgebroidFromDataTables( B / [ B.x^2 ] );;[127X[104X
+    [4X[25Xgap>[125X [27XC := PreSheaves( A : check_admissibility := true, FinalizeCategory := false );;[127X[104X
+    [4X[25Xgap>[125X [27XAddExactStructureFromAbelianCategory( C );[127X[104X
+    [4X[25Xgap>[125X [27XFinalize( C );;[127X[104X
+    [4X[25Xgap>[125X [27XV := 1 / Target( C );;[127X[104X
+    [4X[25Xgap>[125X [27XM := CreatePreSheafByValues( C, Pair( [ V ], [ ZeroMorphism( V, V ) ] ) );;[127X[104X
+  [4X[32X[104X
   
-  [33X[0;0YThe argument is a lifting object [23XA[123X in [23X\LL[123X and [23XL_A=\mathrm{LiftingObject}(A)[123X.
-  The   output   is   a   section   morphism   [23Xs_A:A   \to  L_A[123X  of  [23X\ell_A  =
-  \mathrm{MorphismFromLiftingObjectWithGivenLiftingObject}(A,L_A)[123X.[133X
+  [33X[0;0YThe loop acts by zero on the one-dimensional space [10XV[110X.[133X
   
-  [1X2.1-6 SectionOfMorphismFromLiftingObject[101X
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27Xe := EpimorphismFromProjectiveCoverObject( M );;[127X[104X
+    [4X[25Xgap>[125X [27Xj := KernelEmbedding( e );;[127X[104X
+    [4X[25Xgap>[125X [27XIsConflationPair( j, e );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XIsConflationPair( j, ExactCokernelProjection( j ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XIsConflationPair( ExactKernelEmbedding( e ), e );[127X[104X
+    [4X[28Xtrue[128X[104X
+  [4X[32X[104X
   
-  [33X[1;0Y[29X[2XSectionOfMorphismFromLiftingObject[102X( [3XA[103X ) [32X attribute[133X
-  [6XReturns:[106X  [33X[0;10Ya morphism [23XA \to L_A[123X[133X
+  [33X[0;0YAll  three tests succeed here. In general the first can fail even when [23Xje=0[123X.
+  For  instance,  take  [23X0\to  B\to  0[123X  with [23XB[123X nonzero. The default test checks
+  admissibility  and vanishing of the composite, then asks whether the induced
+  map  [10XExactKernelLift(  e,  j  )[110X  from  [23XA[123X  to  the  chosen  kernel of [23Xe[123X is an
+  isomorphism.   This   implements   invariance   under  a  change  of  kernel
+  representative.[133X
   
-  [33X[0;0YThe  argument is a lifting object [23XA[123X in [23X\LL[123X. The output is a section morphism
-  [23Xs_A:A \to L_A[123X of [23X\ell_A = \mathrm{MorphismFromLiftingObject}(A)[123X.[133X
   
-  [1X2.1-7 LiftingMorphismWithGivenLiftingObjects[101X
+  [1X2.2-1 [33X[0;0YUniversal factorizations[133X[101X
   
-  [33X[1;0Y[29X[2XLiftingMorphismWithGivenLiftingObjects[102X( [3XL_A[103X, [3Xalpha[103X, [3XL_B[103X ) [32X operation[133X
-  [6XReturns:[106X  [33X[0;10Ya morphism [23XL_A \to L_B[123X[133X
+  [33X[0;0YFor  a  conflation  [23X(j,e)[123X,  maps  [23Xb:W\to  B[123X with [23Xbe=0[123X and [23Xc:B\to T[123X with [23Xjc=0[123X
+  determine unique arrows [23Xl[123X and [23Xh[123X.[133X
   
-  [33X[0;0YThe  arguments  are  an  object  [23XL_A=\mathrm{LiftingObject}(A)[123X,  a  morphism
-  [23X\alpha:A  \to B[123X and an object [23XL_B=\mathrm{LiftingObject}(B)[123X. The output is a
-  morphism   [23XL_{\alpha}:L_A   \to   L_B[123X   with   [23X\comp{L_\alpha}{\ell_B}  \sim
-  \comp{\ell_A}{\alpha}[123X where [23X\ell_A=\mathrm{MorphismFromLiftingObject}(A)[123X and
-  [23X\ell_B=\mathrm{MorphismFromLiftingObject}(B)[123X.[133X
+  [33X[0;0YThe  two  factorizations  are l j = b through the kernel and e h = c through
+  the  cokernel. Use [10XLiftAlongInflation( j, b )[110X and [10XColiftAlongDeflation( e, c
+  )[110X when the two representatives are specified. Use [10XExactKernelLift( e, b )[110X or
+  [10XExactCokernelColift( j, c )[110X to use the chosen representatives.[133X
   
-  [1X2.1-8 LiftingMorphism[101X
   
-  [33X[1;0Y[29X[2XLiftingMorphism[102X( [3Xalpha[103X ) [32X attribute[133X
-  [6XReturns:[106X  [33X[0;10Ya morphism [23XL_A \to L_B[123X[133X
+  [1X2.3 [33X[0;0YPullbacks and pushouts[133X[101X
   
-  [33X[0;0YThe  argument  is  a  morphism  [23X\alpha:A  \to  B[123X.  The  output is a morphism
-  [23XL_{\alpha}:L_A     \to     L_B[123X     with     [23X\comp{L_\alpha}{\ell_B}     \sim
-  \comp{\ell_A}{\alpha}[123X          where          [23XL_A=\mathrm{LiftingObject}(A)[123X,
-  [23XL_B=\mathrm{LiftingObject}(B)[123X,  [23X\ell_A=\mathrm{MorphismFromLiftingObject}(A)[123X
-  and [23X\ell_B=\mathrm{MorphismFromLiftingObject}(B)[123X.[133X
+  [33X[0;0YHere  are  EX  4  and  EX  5  of  Definition 5.20. On the left pull back the
+  deflation  [23Xe[123X along [23Xg[123X. On the right push out the inflation [23Xj[123X along [23Xf[123X. The new
+  deflation is [23Xt[123X and the new inflation is [23Xv[123X.[133X
   
-  [1X2.1-9 IsLiftableAlongMorphismFromLiftingObject[101X
+  [33X[0;0YThe  left square is the pullback with s e = t g and t a deflation. The right
+  square is the pushout with j u = f v and v an inflation.[133X
   
-  [33X[1;0Y[29X[2XIsLiftableAlongMorphismFromLiftingObject[102X( [3Xalpha[103X ) [32X property[133X
-  [6XReturns:[106X  [33X[0;10Y[9Xtrue[109X or [9Xfalse[109X[133X
   
-  [33X[0;0YThe  argument  is  a  morphism  [23X\alpha:A \to B[123X. The output is whether or not
-  [23X\alpha[123X      lifts      along      [23X\ell_B:      L_B      \to      B[123X     where
-  [23X\ell_B=\mathrm{MorphismFromLiftingObject}(B)[123X.[133X
+  [1X2.3-1 [33X[0;0YPulling back a deflation[133X[101X
   
-  [1X2.1-10 WitnessForBeingLiftableAlongMorphismFromLiftingObject[101X
+  [33X[0;0YThe  exact  kernel of [23X[e,-g]:B\oplus Y\to D[123X has components [23Xs,t[123X. A pair [23X(a,b)[123X
+  with [23Xae=bg[123X factors uniquely through this kernel. This computes the universal
+  map into [23XF[123X. Pull the cover [10Xe[110X back along itself, so [23XY=R[123X and [23Xg=e[123X.[133X
   
-  [33X[1;0Y[29X[2XWitnessForBeingLiftableAlongMorphismFromLiftingObject[102X( [3Xalpha[103X ) [32X attribute[133X
-  [6XReturns:[106X  [33X[0;10Ya morphism [23X\lambda:A \to L_B[123X[133X
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27Xg := e;;[127X[104X
+    [4X[25Xgap>[125X [27XF := ExactFiberProduct( e, g );;[127X[104X
+    [4X[25Xgap>[125X [27Xs := ProjectionInFirstFactorOfExactFiberProduct( e, g );;[127X[104X
+    [4X[25Xgap>[125X [27Xt := ProjectionInSecondFactorOfExactFiberProduct( e, g );;[127X[104X
+    [4X[25Xgap>[125X [27XIsDeflation( t );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XIsCongruentForMorphisms( PreCompose( s, e ), PreCompose( t, g ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+  [4X[32X[104X
   
-  [33X[0;0YThe  argument  is a morphism [23X\alpha:A \to B[123X which lifts along [23X\ell_B:L_B \to
-  B[123X,  where [23X\ell_B=\mathrm{MorphismFromLiftingObject}(B)[123X. The output is a lift
-  morphism    [23X\lambda:A    \to    L_B[123X    of   [23X\alpha[123X   along   [23X\ell_B[123X,   i.e.,
-  [23X\comp{\lambda}{\ell_B} \sim \alpha[123X.[133X
   
+  [1X2.3-2 [33X[0;0YPushing out an inflation[133X[101X
   
-  [1X2.2 [33X[0;0YSystems of colifting objects[133X[101X
+  [33X[0;0YFor  [23Xj:A\to B[123X an inflation and [23Xf:A\to Y[123X, the map [23X(j,-f):A\to B\oplus Y[123X is an
+  inflation.  Indeed  it  factors  through  the  split  graph inclusion [23X(1,-f)[123X
+  followed  by [23Xj\oplus 1_Y[123X. Its exact cokernel is the pushout. The two summand
+  inclusions  followed  by the cokernel projection give [23Xu:B\to Q[123X and [23Xv:Y\to Q[123X.
+  Now push the kernel embedding [10Xj[110X out along itself.[133X
   
-  [33X[0;0YLet  [23X\CC[123X  be  an  additive  category.  A  system of colifting objects in [23X\CC[123X
-  consists of the following data:[133X
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27Xf := j;;[127X[104X
+    [4X[25Xgap>[125X [27XQ := ExactPushout( j, f );;[127X[104X
+    [4X[25Xgap>[125X [27Xu := InjectionOfFirstCofactorOfExactPushout( j, f );;[127X[104X
+    [4X[25Xgap>[125X [27Xv := InjectionOfSecondCofactorOfExactPushout( j, f );;[127X[104X
+    [4X[25Xgap>[125X [27XIsInflation( v );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XIsCongruentForMorphisms( PreCompose( j, u ), PreCompose( f, v ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+  [4X[32X[104X
   
-  [30X    [33X[0;6YA distinguished class [23X\QQ[123X of objects.[133X
+  [33X[0;0YFor  [23Xc:B\to Z[123X and [23Xd:Y\to Z[123X with [23Xjc=fd[123X, the row [23X[c,d][123X annihilates [23X(j,-f)[123X. Its
+  unique descent is [10XUniversalMorphismFromExactPushout( j, f, c, d )[110X.[133X
   
-  [30X    [33X[0;6YEvery  object [23XA[123X is equipped with a distinguished object [23XQ_A[123X in [23X\QQ[123X and
-        a  distinguished  morphism [23Xq_A:A \to Q_A[123X. Furthermore, if [23XA[123X belongs to
-        [23X\QQ[123X, then [23Xq_A[123X is a split-monomorphism.[133X
   
-  [30X    [33X[0;6YFor  every  morphism [23X\alpha:A\to B[123X, there exists a morphism [23XQ_{\alpha}[123X
-        with  [23X\comp{q_A}{Q_\alpha}  \sim  \comp{\alpha}{q_B}[123X,  i.e.,  we get a
-        commutative diagram:[133X
+  [1X2.3-3 [33X[0;0YTransporting a conflation[133X[101X
   
-  [1X2.2-1 IsColiftingObject[101X
+  [33X[0;0YBecause  [23Xje=0[123X,  the compatible maps [23Xe[123X and [23X0[123X induce [23X\bar e:Q\to D[123X. Dually the
+  pullback  gives  [23X\bar j:A\to F[123X. The two constructions preserve the unchanged
+  end of the conflation.[133X
   
-  [33X[1;0Y[29X[2XIsColiftingObject[102X( [3XA[103X ) [32X property[133X
-  [6XReturns:[106X  [33X[0;10Y[9Xtrue[109X or [9Xfalse[109X[133X
+  [33X[0;0YPushing  out  changes the first term from A to Y, with D fixed. Pulling back
+  changes  the  last term from D to Y, with A fixed. In both diagrams each row
+  is  a  conflation.  In particular a conflation splits if its deflation has a
+  section,  or equivalently if its inflation has a retraction. Indeed, given a
+  section  [23Xs[123X  of  [23Xe[123X,  the  difference  [23X1_B-es[123X  factors through [23Xj[123X and induces a
+  retraction of [23Xj[123X. The reverse argument is dual.[133X
   
-  [33X[0;0YThe argument is an object [23XA[123X. The output is whether or not [23XA[123X belongs to [23X\QQ[123X.[133X
   
-  [1X2.2-2 ColiftingObject[101X
+  [1X2.3-4 [33X[0;0YA lifting problem as a splitting problem[133X[101X
   
-  [33X[1;0Y[29X[2XColiftingObject[102X( [3XA[103X ) [32X attribute[133X
-  [6XReturns:[106X  [33X[0;10Yan object in [23X\QQ[123X[133X
+  [33X[0;0YLet [23Xg:Y\to D[123X and form the pullback of [23Xe[123X along [23Xg[123X. If [23Xb:Y\to B[123X satisfies [23Xbe=g[123X,
+  the  universal  property  gives  a  section  [23X\sigma[123X  of  [23Xt[123X  with [23X\sigma s=b[123X.
+  Conversely,  any  section  gives  the  lift [23X\sigma s[123X. Dually, a map [23Xf:A\to Y[123X
+  extends across [23Xj[123X precisely when the pushout inflation [23Xv[123X admits a retraction.[133X
   
-  [33X[0;0YThe argument is an object [23XA[123X. The output is an object [23XQ_A[123X in [23X\QQ[123X.[133X
-  
-  [1X2.2-3 MorphismToColiftingObject[101X
-  
-  [33X[1;0Y[29X[2XMorphismToColiftingObject[102X( [3XA[103X ) [32X attribute[133X
-  [6XReturns:[106X  [33X[0;10Ya morphism [23XA \to Q_A[123X[133X
-  
-  [33X[0;0YThe  argument is an object [23XA[123X. The output is the distinguished morphism [23Xq_A:A
-  \to Q_A[123X where [23XQ_A=\mathrm{ColiftingObject}(A)[123X.[133X
-  
-  [1X2.2-4 MorphismToColiftingObjectWithGivenColiftingObject[101X
-  
-  [33X[1;0Y[29X[2XMorphismToColiftingObjectWithGivenColiftingObject[102X( [3XA[103X, [3XQ_A[103X ) [32X operation[133X
-  [6XReturns:[106X  [33X[0;10Ya morphism [23XA \to Q_A[123X[133X
-  
-  [33X[0;0YThe  arguments  are  two  objects [23XA[123X and [23XQ_A=\mathrm{ColiftingObject}(A)[123X. The
-  output is the distinguished morphism [23Xq_A:A \to Q_A[123X.[133X
-  
-  [1X2.2-5 RetractionOfMorphismToColiftingObjectWithGivenColiftingObject[101X
-  
-  [33X[1;0Y[29X[2XRetractionOfMorphismToColiftingObjectWithGivenColiftingObject[102X( [3XA[103X, [3XQ_A[103X ) [32X operation[133X
-  [6XReturns:[106X  [33X[0;10Ya morphism [23XQ_A \to A[123X[133X
-  
-  [33X[0;0YThe     argument     is    a    colifting    object    [23XA[123X    in    [23X\QQ[123X    and
-  [23XQ_A=\mathrm{ColiftingObject}(A)[123X. The output is a retraction morphism [23Xr_A:Q_A
-  \to                 A[123X                 of                [23Xq_A                =
-  \mathrm{MorphismToColiftingObjectWithGivenColiftingObject}(A,Q_A)[123X.[133X
-  
-  [1X2.2-6 RetractionOfMorphismToColiftingObject[101X
-  
-  [33X[1;0Y[29X[2XRetractionOfMorphismToColiftingObject[102X( [3XA[103X ) [32X attribute[133X
-  [6XReturns:[106X  [33X[0;10Ya morphism [23XQ_A \to A[123X[133X
-  
-  [33X[0;0YThe  argument  is  a  colifting  object [23XA[123X in [23X\QQ[123X. The output is a retraction
-  morphism [23Xr_A:Q_A \to A[123X of [23Xq_A = \mathrm{MorphismToColiftingObject}(A)[123X.[133X
-  
-  [1X2.2-7 ColiftingMorphismWithGivenColiftingObjects[101X
-  
-  [33X[1;0Y[29X[2XColiftingMorphismWithGivenColiftingObjects[102X( [3XQ_A[103X, [3Xalpha[103X, [3XQ_B[103X ) [32X operation[133X
-  [6XReturns:[106X  [33X[0;10Ya morphism [23XQ_A \to Q_B[123X[133X
-  
-  [33X[0;0YThe  arguments  are  an  object  [23XQ_A=\mathrm{ColiftingObject}(A)[123X, a morphism
-  [23X\alpha:A  \to B[123X and an object [23XQ_B=\mathrm{ColiftingObject}(B)[123X. The output is
-  a   morphism   [23XQ_{\alpha}:Q_A   \to   Q_B[123X   with  [23X\comp{q_A}{Q_\alpha}  \sim
-  \comp{\alpha}{q_B}[123X   where   [23Xq_A=\mathrm{MorphismToColiftingObject}(A)[123X   and
-  [23Xq_B=\mathrm{MorphismToColiftingObject}(B)[123X.[133X
-  
-  [1X2.2-8 ColiftingMorphism[101X
-  
-  [33X[1;0Y[29X[2XColiftingMorphism[102X( [3Xalpha[103X ) [32X attribute[133X
-  [6XReturns:[106X  [33X[0;10Ya morphism [23XQ_A \to Q_B[123X[133X
-  
-  [33X[0;0YThe  argument  is  a  morphism  [23X\alpha  :  A \to B[123X. The output is a morphism
-  [23XQ_{\alpha}:Q_A  \to  Q_B[123X  with  [23X\comp{q_A}{Q_\alpha} \sim \comp{\alpha}{q_B}[123X
-  where    [23XQ_A=\mathrm{ColiftingObject}(A)[123X,   [23XQ_B=\mathrm{ColiftingObject}(B)[123X,
-  [23Xq_A=\mathrm{MorphismToColiftingObject}(A)[123X                                and
-  [23Xq_B=\mathrm{MorphismToColiftingObject}(B)[123X.[133X
-  
-  [1X2.2-9 IsColiftableAlongMorphismToColiftingObject[101X
-  
-  [33X[1;0Y[29X[2XIsColiftableAlongMorphismToColiftingObject[102X( [3Xalpha[103X ) [32X property[133X
-  [6XReturns:[106X  [33X[0;10Y[9Xtrue[109X or [9Xfalse[109X[133X
-  
-  [33X[0;0YThe  argument  is  a  morphism  [23X\alpha:A \to B[123X. The output is whether or not
-  [23X\alpha[123X      colifts      along      [23Xq_A:      A      \to      Q_A[123X      where
-  [23Xq_A=\mathrm{MorphismToColiftingObject}(A)[123X.[133X
-  
-  [1X2.2-10 WitnessForBeingColiftableAlongMorphismToColiftingObject[101X
-  
-  [33X[1;0Y[29X[2XWitnessForBeingColiftableAlongMorphismToColiftingObject[102X( [3Xalpha[103X ) [32X attribute[133X
-  [6XReturns:[106X  [33X[0;10Ya morphism [23X\lambda:A \to L_B[123X[133X
-  
-  [33X[0;0YThe argument is a morphism [23X\alpha:A \to B[123X which colifts along [23Xq_A:A \to Q_A[123X,
-  where  [23Xq_A=\mathrm{MorphismToColiftingObject}(A)[123X.  The  output  is  a colift
-  morphism  [23X\lambda:Q_A  \to  B[123X of [23X\alpha[123X along [23Xq_A[123X, i.e., [23X\comp{q_A}{\lambda}
-  \sim \alpha[123X.[133X
-  
-  
-  [1X2.3 [33X[0;0YExamples for systems of colifting objects[133X[101X
+  [33X[0;0YThe  section  satisfies sigma t = 1. The retraction satisfies v rho = 1. The
+  resulting  lift  is sigma s and the extension is u rho. In the second square
+  the  extension is [23Xu\rho[123X, since [23Xju\rho=fv\rho=f[123X. These two tests use only the
+  selected conflations and the universal squares.[133X
   

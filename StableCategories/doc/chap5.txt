@@ -1,0 +1,787 @@
+  
+  [1X5 [33X[0;0YFreyd and Adelman categories as stable quotients[133X[101X
+  
+  
+  [1X5.1 [33X[0;0YRecovering the Freyd category from squares[133X[101X
+  
+  [33X[0;0YLet  [23X\mathcal C[123X be additive and write [23X\mathcal S[123X for the split epimorphisms,
+  viewed as objects of the arrow category. We will identify the Freyd category
+  with the quotient[133X
+  
+  
+  [24X[33X[0;6Y\mathrm{Arr}(\mathcal C)/[\mathcal S]\simeq\mathcal A(\mathcal C).[133X
+  
+  [124X
+  
+  [33X[0;0YHere  [23X[\mathcal S][123X consists of maps factoring through objects of [23X\mathcal S[123X.
+  A  map  from  [23Xa:R\to  M[123X  to [23Xb:S\to N[123X is a commutative square. The horizontal
+  arrows are the presentations.[133X
+  
+  [33X[0;0YThe  square  has horizontal arrows a and b and vertical arrows u and v, with
+  ub  =  av.  The  Freyd  category  has  the  same presentations as objects. A
+  morphism  is  represented  by  [23Xv[123X  admitting such a witness [23Xu[123X. The comparison
+  functor  keeps  [23Xv[123X  and  uses [23Xu[123X as a witness. In the Freyd category the class
+  vanishes  exactly when [23Xv=wb[123X for some [23Xw:M\to S[123X. If the square factors through
+  a  split  epimorphism,  a  section  of  that epimorphism gives such a [23Xw[123X. The
+  following  diagrams prove the converse. In each diagram the composite of the
+  two  vertical  maps  in  each  column  is the corresponding component of the
+  original map.[133X
+  
+  
+  [1X5.1-1 [33X[0;0YThe colifting construction in the thesis[133X[101X
+  
+  [33X[0;0YFollowing Corollary 2.65 of the thesis, insert the split epimorphism [23X[a,1_M][123X
+  as the middle row. The upper square is the chosen left approximation of [23Xa[123X.[133X
+  
+  [33X[0;0YThe  vertical pairs are (ι_R, 1_M) and ([u,w], v). The middle row is [a,1_M]
+  from  R ⊕ M to M. The lower square commutes exactly when [23X[ub,wb]=[av,v][123X. Its
+  first  component  is  given,  and  the second is the Freyd zero test. When [23Xb[123X
+  splits,  a  section  [23Xs[123X  gives [23Xw=vs[123X, proving the approximation property. This
+  construction uses only biproducts.[133X
+  
+  
+  [1X5.1-2 [33X[0;0YA lifting construction using weak kernels[133X[101X
+  
+  [33X[0;0YA  weak  kernel  [23Xk:K\to S[123X of [23Xb[123X satisfies [23Xkb=0[123X and every map annihilated by [23Xb[123X
+  factors  through  [23Xk[123X, possibly in several ways. The lower square is the right
+  approximation  of  [23Xb[123X.  In  block displays, columns index source summands and
+  rows  index  target  summands. Thus [23X(p,q)[123X denotes a column into a direct sum
+  and [23X[p,q][123X a row out of it. Composites of the entries are read in path order,
+  just as for single arrows.[133X
+  
+  [33X[0;0YThe  vertical  pairs are ((aw,t), w) and ([1_S,k], b). The middle row is the
+  projection from S ⊕ K to S. Given [23Xwb=v[123X, the equation [23X(u-aw)b=0[123X yields [23Xt:R\to
+  K[123X  with  [23Xtk=u-aw[123X. Uniqueness of [23Xt[123X is unnecessary. Thus the left composite is
+  [23Xaw+tk=u[123X.   If  [23Xa[123X  has  a  section  [23Xs[123X,  take  [23Xw=su[123X.  This  proves  the  right
+  approximation property.[133X
+  
+  [33X[0;0YEvery  Freyd  morphism  admits  a  square  representative by definition. Two
+  choices  of  [23Xu[123X  for the same [23Xv[123X differ by a square with zero right component.
+  More  generally  the  calculation  above  identifies the kernel ideal of the
+  comparison  functor with [23X[\mathcal S][123X. Since every presentation is an arrow,
+  this proves the claimed equivalence.[133X
+  
+  
+  [1X5.1-3 [33X[0;0YTwo presentations of the same vector space[133X[101X
+  
+  [33X[0;0YStart   the   session   in   [11Xexamples/Freyd.g[111X   with   the   category  [10XV[110X  of
+  finite-dimensional rational vector spaces. Let [23XU=\mathbf Q[123X and take[133X
+  
+  
+  [24X[33X[0;6Ya=\mathrm{diag}(1,0):U^2\to U^2, \qquad z=0:U\to U.[133X
+  
+  [124X
+  
+  [33X[0;0YThe  cokernel  of  [23Xa[123X  is  the second coordinate line. The cokernel of [23Xz[123X is [23XU[123X
+  itself.  We will exhibit an isomorphism between the two presentations in the
+  Freyd category and compute it again in each stable model.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "FunctorCategories", false );;[127X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "StableCategories", false );;[127X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "FreydCategoriesForCAP", false );;[127X[104X
+    [4X[25Xgap>[125X [27XV := MatrixCategory( HomalgFieldOfRationals( ) );;[127X[104X
+    [4X[25Xgap>[125X [27XU := 1 / V;;[127X[104X
+    [4X[25Xgap>[125X [27Xid := IdentityMorphism( U );;[127X[104X
+    [4X[25Xgap>[125X [27Xz := ZeroMorphism( U, U );;[127X[104X
+    [4X[25Xgap>[125X [27Xa := MorphismBetweenDirectSums( [ [ id, z ], [ z, z ] ] );;[127X[104X
+    [4X[25Xgap>[125X [27XD := FreydCategory( V );;[127X[104X
+    [4X[25Xgap>[125X [27XA := FreydCategoryObject( a );;[127X[104X
+    [4X[25Xgap>[125X [27XB := FreydCategoryObject( z );;[127X[104X
+    [4X[25Xgap>[125X [27X[ IsIdenticalObj( CapCategory( A ), D ), IsZeroForObjects( A ) ];[127X[104X
+    [4X[28X[ true, false ][128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YWrite  [23X\pi_2:U^2\to  U[123X  and  [23X\iota_2:U\to  U^2[123X for the second projection and
+  inclusion.  They  represent  Freyd  morphisms [23X\alpha:A\to B[123X and [23X\beta:B\to A[123X
+  since [23Xa\pi_2=0[123X and [23Xz\iota_2=0[123X. In our composition order [23X\iota_2\pi_2=1_U[123X and
+  [23X1_{U^2}-\pi_2\iota_2=a[123X. The latter difference factors through the relation [23Xa[123X
+  of [23XA[123X, so [23X\alpha\beta=1_A[123X in the Freyd category.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27Xpi2 := ProjectionInFactorOfDirectSum( [ U, U ], 2 );;[127X[104X
+    [4X[25Xgap>[125X [27Xin2 := InjectionOfCofactorOfDirectSum( [ U, U ], 2 );;[127X[104X
+    [4X[25Xgap>[125X [27Xalpha := FreydCategoryMorphism( A, pi2, B );;[127X[104X
+    [4X[25Xgap>[125X [27Xbeta := FreydCategoryMorphism( B, in2, A );;[127X[104X
+    [4X[25Xgap>[125X [27X[ IsWellDefined( alpha ), IsWellDefined( beta ), IsZeroForMorphisms( alpha ) ];[127X[104X
+    [4X[28X[ true, true, false ][128X[104X
+    [4X[25Xgap>[125X [27Xeq := IsCongruentForMorphisms;;[127X[104X
+    [4X[25Xgap>[125X [27X[ eq( PreCompose( alpha, beta ), IdentityMorphism( A ) ),[127X[104X
+    [4X[25X>[125X [27X  eq( PreCompose( beta, alpha ), IdentityMorphism( B ) ) ];[127X[104X
+    [4X[28X[ true, true ][128X[104X
+  [4X[32X[104X
+  
+  
+  [1X5.1-4 [33X[0;0YA nonzero square that becomes zero[133X[101X
+  
+  [33X[0;0Y[10XFreydPresentationCategory( V )[110X constructs the arrow category [23X\mathrm{Arr}(V)[123X
+  before  taking  the  quotient. Its objects are arrows in [10XV[110X and its morphisms
+  are  commutative  squares.  CAP  represents  the  objects as presheaves on a
+  single  generating arrow. The function [10XasArrow[110X below supplies the two vertex
+  values and the arrow value.[133X
+  
+  [33X[0;0YWrite  [10XXa[110X  and  [10XXz[110X  for  the  arrows  [23Xa[123X  and  [23Xz[123X.  Compare  the  endomorphism
+  [23Xf=(1_{U^2},a)[123X  of  [10XXa[110X with its identity [23Xg[123X. The square for [23Xf[123X commutes because
+  [23Xa^2=a[123X.[133X
+  
+  [33X[0;0YBoth  squares  have  a in both rows. Their columns are (1,a) for f and (1,1)
+  for g.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XC := FreydPresentationCategory( V );;[127X[104X
+    [4X[25Xgap>[125X [27XasArrow := r -> CreatePreSheafByValues( C,[127X[104X
+    [4X[25X>[125X [27X    Pair( [ Source( r ), Target( r ) ], [ r ] ) );;[127X[104X
+    [4X[25Xgap>[125X [27XXa := asArrow( a );;[127X[104X
+    [4X[25Xgap>[125X [27XXz := asArrow( z );;[127X[104X
+    [4X[25Xgap>[125X [27Xf := CreatePreSheafMorphismByValues( C, Xa,[127X[104X
+    [4X[25X>[125X [27X    [ IdentityMorphism( Source( a ) ), a ], Xa );;[127X[104X
+    [4X[25Xgap>[125X [27Xg := IdentityMorphism( Xa );;[127X[104X
+    [4X[25Xgap>[125X [27X[ IsWellDefined( f ), IsZeroForMorphisms( f ), IsZeroForMorphisms( g ) ];[127X[104X
+    [4X[28X[ true, false, false ][128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YThe  right  component  of  [23Xf[123X  represents  zero in the Freyd category because
+  [23Xa=1_{U^2}a[123X. Compute the two factorizations of the whole square in [10XC[110X. For the
+  right  approximation  [23Xp[123X  and the left approximation [23Xi[123X, the witnesses satisfy
+  [23Xlp=f=ih[123X.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XzeroClass := FreydCategoryMorphism( A, a, A );;[127X[104X
+    [4X[25Xgap>[125X [27XIsZeroForMorphisms( zeroClass );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xp := MorphismFromLiftingObject( Xa );;[127X[104X
+    [4X[25Xgap>[125X [27Xi := MorphismToColiftingObject( Xa );;[127X[104X
+    [4X[25Xgap>[125X [27X[ IsLiftingObject( Source( p ) ), IsColiftingObject( Target( i ) ) ];[127X[104X
+    [4X[28X[ true, true ][128X[104X
+    [4X[25Xgap>[125X [27Xl := WitnessForBeingLiftableAlongMorphismFromLiftingObject( f );;[127X[104X
+    [4X[25Xgap>[125X [27Xh := WitnessForBeingColiftableAlongMorphismToColiftingObject( f );;[127X[104X
+    [4X[25Xgap>[125X [27X[ eq( PreCompose( l, p ), f ), eq( PreCompose( i, h ), f ) ];[127X[104X
+    [4X[28X[ true, true ][128X[104X
+  [4X[32X[104X
+  
+  
+  [1X5.1-5 [33X[0;0YComparing the two stable quotients[133X[101X
+  
+  [33X[0;0YThe  default  construction  uses  colifting.  The  lifting construction also
+  requires  weak  kernels,  which  are available here. Both quotients have the
+  same  ambient category [10XC[110X. In each quotient check that [23Xf[123X vanishes, [23Xg[123X survives
+  and  [23Xg+f[123X  represents  [23Xg[123X.  The endomorphism space of the resulting object has
+  dimension one, as expected for a line.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XSc := FreydCategoryAsStableCategory( V, "colifting" );;[127X[104X
+    [4X[25Xgap>[125X [27XSl := FreydCategoryAsStableCategory( V, "lifting" );;[127X[104X
+    [4X[25Xgap>[125X [27Xmodels := [ Sc, Sl ];;[127X[104X
+    [4X[25Xgap>[125X [27XList( models, S -> IsIdenticalObj( AmbientCategory( S ), C ) );[127X[104X
+    [4X[28X[ true, true ][128X[104X
+    [4X[25Xgap>[125X [27XList( models, S -> [ IsZeroForMorphisms( f / S ),[127X[104X
+    [4X[25X>[125X [27X    IsZeroForMorphisms( g / S ), eq( (g + f) / S, g / S ) ] );[127X[104X
+    [4X[28X[ [ true, false, true ], [ true, false, true ] ][128X[104X
+    [4X[25Xgap>[125X [27XList( models, S -> Length( BasisOfExternalHom( Xa / S, Xa / S ) ) );[127X[104X
+    [4X[28X[ 1, 1 ][128X[104X
+  [4X[32X[104X
+  
+  
+  [1X5.1-6 [33X[0;0YAn isomorphism in both stable models[133X[101X
+  
+  [33X[0;0YRepresent  [23X\alpha[123X  and  [23X\beta[123X  by the squares [23Xb=(0,\pi_2)[123X and [23Xc=(0,\iota_2)[123X,
+  respectively. Read the diagram from top to bottom.[133X
+  
+  [33X[0;0YThe  three rows are a, z and a. The two squares have components (0,pi_2) and
+  (0,iota_2).  The  composite [23Xbc[123X differs from [23Xg[123X by exactly the square [23Xf[123X above.
+  In  the  other order, [23Xcb=(0,1_U)[123X differs from the identity of [10XXz[110X by [23X(1_U,0)[123X.
+  Both differences vanish in the quotient.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27Xb := CreatePreSheafMorphismByValues( C, Xa,[127X[104X
+    [4X[25X>[125X [27X    [ ZeroMorphism( Source( a ), U ), pi2 ], Xz );;[127X[104X
+    [4X[25Xgap>[125X [27Xc := CreatePreSheafMorphismByValues( C, Xz,[127X[104X
+    [4X[25X>[125X [27X    [ ZeroMorphism( U, Source( a ) ), in2 ], Xa );;[127X[104X
+    [4X[25Xgap>[125X [27X[ IsWellDefined( b ), IsWellDefined( c ), eq( PreCompose( b, c ), g ) ];[127X[104X
+    [4X[28X[ true, true, false ][128X[104X
+    [4X[25Xgap>[125X [27Xeq( g - PreCompose( b, c ), f );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XList( models, S -> [ eq( PreCompose( b / S, c / S ), g / S ),[127X[104X
+    [4X[25X>[125X [27X    eq( PreCompose( c / S, b / S ), IdentityMorphism( Xz / S ) ) ] );[127X[104X
+    [4X[28X[ [ true, true ], [ true, true ] ][128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YThe  comparison  functor  keeps the right component of a square. Compare its
+  values  on [23Xb[123X and [23Xc[123X with the independently constructed Freyd morphisms [23X\alpha[123X
+  and  [23X\beta[123X.  The  inverse functor [10XG[110X uses [10XMorphismWitness[110X to fill in the left
+  component.  Its  choice  may  differ  from ours, so we compare the resulting
+  stable classes.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XFc := StableFreydEquivalence( Sc );;[127X[104X
+    [4X[25Xgap>[125X [27XFl := StableFreydEquivalence( Sl );;[127X[104X
+    [4X[25Xgap>[125X [27X[ eq( Fc( b / Sc ), alpha ), eq( Fl( b / Sl ), alpha ),[127X[104X
+    [4X[25X>[125X [27X  eq( Fc( c / Sc ), beta ), eq( Fl( c / Sl ), beta ) ];[127X[104X
+    [4X[28X[ true, true, true, true ][128X[104X
+    [4X[25Xgap>[125X [27XG := InverseForMorphisms( Fc );;[127X[104X
+    [4X[25Xgap>[125X [27XIsEqualForObjects( Fc( G( A ) ), A );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27X[ eq( G( alpha ), b / Sc ), eq( Fc( G( alpha ) ), alpha ) ];[127X[104X
+    [4X[28X[ true, true ][128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YThe  test  [11Xtst/Freyd.tst[111X also checks compatibility with composition and with
+  the approximation operations in the opposite category.[133X
+  
+  
+  [1X5.2 [33X[0;0YRecovering the Adelman category from composable pairs[133X[101X
+  
+  [33X[0;0YLet  [23X\mathcal  D[123X  be  the  category  of  diagrams of shape [23X1\to 2\to 3[123X in an
+  additive  category  [23X\mathcal  C[123X. A morphism [23Xf=(u,v,w):X\to Y[123X consists of two
+  commutative squares.[133X
+  
+  [33X[0;0YThe  rows  are X = (R → M → N) and Y = (R′ → M′ → N′), with arrows (a,b) and
+  (c,d).  The vertical maps satisfy uc = av and vd = bw. The composites [23Xab[123X and
+  [23Xcd[123X  may  be  nonzero.  In the Adelman category these pairs are objects and a
+  morphism  is  represented  by  a  middle  map  admitting both witnesses. The
+  comparison  functor  retains  [23Xv[123X  and  regards  [23Xu,w[123X  as  witnesses.  Its zero
+  criterion is[133X
+  
+  
+  [24X[33X[0;6Yv=xc+by,\qquad x:M\to R',\quad y:N\to M'.[133X
+  
+  [124X
+  
+  [33X[0;0YThe  two  terms  have  different  meanings.  The  first  factors through the
+  relation  of the target and the second through the corelation of the source.
+  In particular a sum can vanish in the quotient even if neither factorization
+  alone is possible for [23Xv[123X.[133X
+  
+  [33X[0;0YLet  [23X\mathcal N[123X consist of diagrams whose identity satisfies this criterion.
+  For  [23XX[123X  this means [23X1_M=\alpha a+b\beta[123X for some [23X\alpha:M\to R[123X and [23X\beta:N\to
+  M[123X.  The  criterion  defines  an  additive  ideal by commutativity of the two
+  squares, so every map through [23X\mathcal N[123X satisfies it. We prove the converse
+  in two ways. Either construction gives[133X
+  
+  
+  [24X[33X[0;6Y\mathcal D/[\mathcal N]\simeq\mathrm{Adel}(\mathcal C).[133X
+  
+  [124X
+  
+  [33X[0;0YRead  each  diagram  from  top  to  bottom.  The  middle row is an object of
+  [23X\mathcal  N[123X and the vertical composites recover [23Xu,v,w[123X. In the formulas below
+  [23X(p,q)[123X denotes a column and [23X[p,q][123X a row.[133X
+  
+  
+  [1X5.2-1 [33X[0;0YLeft approximation[133X[101X
+  
+  [33X[0;0YChoose  the  middle  row  [23XQ_X[123X  and  the  top two squares using only [23XX[123X. For a
+  decomposition  [23Xv=xc+by[123X, the bottom two squares give an extension of [23Xf[123X across
+  the left approximation [23XX\to Q_X[123X.[133X
+  
+  [33X[0;0YThe  middle  row  is  R ⊕ M → M ⊕ N → N ⊕ N. The upper components are (1,0),
+  (1,b), (1,1). The lower components are [u,x], [xc,y], [w−yd,yd].[133X
+  
+  [33X[0;0YThe map r sends (h,m) to (a(h)+m,b(a(h))) and s sends (m,n) to (b(m),n). The
+  first summand of [23XM\oplus N[123X is the image of the second column of [23Xr[123X, while the
+  second  summand is preserved by [23Xs[123X. Thus the two summand projections followed
+  by their inclusions express the middle identity as a sum through [23Xr[123X and [23Xs[123X, so
+  [23XQ_X[123X belongs to [23X\mathcal N[123X.[133X
+  
+  [33X[0;0YFor  the  bottom  left  square, [23Xr[xc,y]=[av,xc]=[u,x]c[123X. For the bottom right
+  square the key equality is[133X
+  
+  
+  [24X[33X[0;6Yb(w-yd)=vd-byd=xcd.[133X
+  
+  [124X
+  
+  [33X[0;0YThis  explains  the  two  copies of [23XN[123X. The first records [23Xw-yd[123X and the second
+  records  [23Xyd[123X.  Their sum recovers [23Xw[123X, even when [23Xxcd[123X is nonzero. Every map into
+  an  object  of [23X\mathcal N[123X satisfies the zero criterion and therefore extends
+  across this approximation.[133X
+  
+  
+  [1X5.2-2 [33X[0;0YRight approximation[133X[101X
+  
+  [33X[0;0YDually,  the  bottom  two squares depend only on [23XY[123X. The upper squares give a
+  lift of [23Xf[123X along the right approximation [23XP_Y\to Y[123X.[133X
+  
+  [33X[0;0YThe  middle  row  is  R′  ⊕ R′ → R′ ⊕ M′ → N′ ⊕ M′. The upper components are
+  (ax,u−ax), (x,by), (w,y). The lower components are [1,1], [c,1], [1,0].[133X
+  
+  [33X[0;0YThe  map  p  sends (h,j) to (h,c(j)) and q sends (h,m) to (d(c(h)+m),m). The
+  first  column  of [23Xp[123X and the second row of [23Xq[123X exhibit the decomposition of the
+  middle  identity,  so  [23XP_Y[123X  belongs  to [23X\mathcal N[123X. The top left square uses
+  [23X(u-ax)c=aby[123X  and the top right uses [23X(xc+by)d=bw[123X. The vertical composites are
+  [23Xu[123X,  [23Xxc+by=v[123X  and  [23Xw[123X.  In  particular, every map from an object of [23X\mathcal N[123X
+  lifts.[133X
+  
+  
+  [1X5.2-3 [33X[0;0YWhy the comparison is an equivalence[133X[101X
+  
+  [33X[0;0YEvery  Adelman object is a composable pair. A representative [23Xv[123X of an Adelman
+  morphism admits witnesses [23Xu,w[123X by definition. Choosing them gives a lift to a
+  diagram  morphism.  Two  choices differ by a map with middle component zero.
+  More  generally,  the  diagrams above show that two representatives give the
+  same  stable  map  exactly  when their difference satisfies the Adelman zero
+  criterion.  This  proves  fullness  and  faithfulness  on the quotient. Both
+  constructions use only biproducts.[133X
+  
+  
+  [1X5.2-4 [33X[0;0YUsing the Adelman comparison functors[133X[101X
+  
+  [33X[0;0YThe analogue of the arrow category here is [10XAdelmanPresentationCategory( V )[110X.
+  Its  objects  are  composable  pairs  in  [10XV[110X  and  its morphisms are pairs of
+  adjacent  commutative  squares. The quotient identifies two parallel ladders
+  when their middle maps differ by a sum [23Xxc+by[123X.[133X
+  
+  [33X[0;0YThe  computations  in  [11Xexamples/Adelman.g[111X  use rational vector spaces. Start
+  with  the  pair  of  zero  maps on a one-dimensional vector space. Apply the
+  inverse equivalence and recover the original presentation.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "FunctorCategories", false );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "FreydCategoriesForCAP", false );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "StableCategories", false );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XV := MatrixCategory( HomalgFieldOfRationals( ) );;[127X[104X
+    [4X[25Xgap>[125X [27XU := 1 / V;;[127X[104X
+    [4X[25Xgap>[125X [27Xz := ZeroMorphism( U, U );;[127X[104X
+    [4X[25Xgap>[125X [27XT := AdelmanCategoryAsStableCategory( V );;[127X[104X
+    [4X[25Xgap>[125X [27XH := StableAdelmanEquivalence( T );;[127X[104X
+    [4X[25Xgap>[125X [27XJ := InverseForMorphisms( H );;[127X[104X
+    [4X[25Xgap>[125X [27Xpresentation := AdelmanCategoryObject( z, z );;[127X[104X
+    [4X[25Xgap>[125X [27XIsEqualForObjects( H( J( presentation ) ), presentation );[127X[104X
+    [4X[28Xtrue[128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YThe  default is colifting. Pass [10X"lifting"[110X as a second argument for the right
+  approximation.  Both  use  [10XAdelmanPresentationCategory(  V  )[110X.  As for Freyd
+  presentations,   the   diagram   category  must  support  the  corresponding
+  factorization  tests. The functor [10XH[110X retains the middle map. Its inverse uses
+  [10XRelationWitness[110X  and  [10XCorelationWitness[110X  to  fill  in  the outer components.
+  Different  choices  give  the same stable class because their difference has
+  zero middle map.[133X
+  
+  
+  [1X5.2-5 [33X[0;0YA sum of two factorizations[133X[101X
+  
+  [33X[0;0YIn  the diagram [23Xk \to k^3 \to k[123X, let the first map include the first summand
+  and  the  second  map  project  onto  the second summand. We compare the two
+  stable models of the Adelman category.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XS := AdelmanCategoryAsStableCategory( V, "lifting" );;[127X[104X
+    [4X[25Xgap>[125X [27XC := AmbientCategory( S );;[127X[104X
+    [4X[25Xgap>[125X [27XIsIdenticalObj( C, AmbientCategory( T ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xsummands := [ U, U, U ];;[127X[104X
+    [4X[25Xgap>[125X [27Xi := n -> InjectionOfCofactorOfDirectSum( summands, n );;[127X[104X
+    [4X[25Xgap>[125X [27Xp := n -> ProjectionInFactorOfDirectSum( summands, n );;[127X[104X
+    [4X[25Xgap>[125X [27Xa := i( 1 );;[127X[104X
+    [4X[25Xgap>[125X [27Xb := p( 2 );;[127X[104X
+    [4X[25Xgap>[125X [27Xdiagram := CreatePreSheafByValues( C,[127X[104X
+    [4X[25X>[125X [27X    Pair( [ U, Target( a ), U ], [ a, b ] ) );;[127X[104X
+    [4X[25Xgap>[125X [27XIsWellDefined( diagram );[127X[104X
+    [4X[28Xtrue[128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YThe  projection onto the first two summands has diagonal [23X(1,1,0)[123X. It neither
+  factors  through  the  inclusion alone nor through the projection alone. Its
+  two summands give the required decomposition.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27Xm := PreCompose( p( 1 ), a ) + PreCompose( b, i( 2 ) );;[127X[104X
+    [4X[25Xgap>[125X [27X[ IsLiftable( m, a ), IsColiftable( b, m ) ];[127X[104X
+    [4X[28X[ false, false ][128X[104X
+    [4X[25Xgap>[125X [27Xid := IdentityMorphism( U );;[127X[104X
+    [4X[25Xgap>[125X [27Xf := CreatePreSheafMorphismByValues( C, diagram, [ id, m, id ], diagram );;[127X[104X
+    [4X[25Xgap>[125X [27X[ IsWellDefined( f ), IsZeroForMorphisms( f ) ];[127X[104X
+    [4X[28X[ true, false ][128X[104X
+    [4X[25Xgap>[125X [27X[ IsZeroForMorphisms( f / S ), IsZeroForMorphisms( f / T ) ];[127X[104X
+    [4X[28X[ true, true ][128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YThe  third  summand  survives.  In  fact,  the  stable endomorphism space is
+  one-dimensional, generated by the class of the identity.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XList( [ S, T ], Q -> Length( BasisOfExternalHom( diagram / Q, diagram / Q ) ) );[127X[104X
+    [4X[28X[ 1, 1 ][128X[104X
+    [4X[25Xgap>[125X [27XF := StableAdelmanEquivalence( S );;[127X[104X
+    [4X[25Xgap>[125X [27XIsZeroForMorphisms( F( f / S ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XIsZeroForMorphisms( F( IdentityMorphism( diagram ) / S ) );[127X[104X
+    [4X[28Xfalse[128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YThe  tests  in [11Xtst/Adelman.tst[111X also cover a nonzero composite and a morphism
+  with only its outer components nonzero.[133X
+  
+  [33X[0;0YA  further test uses the regular module over the dual numbers, with [23Xx[123X acting
+  by  multiplication.  Both  [23X(1,x)[123X  and [23X(x,1)[123X are zero objects in the quotient
+  because  one  adjacent  map is the identity. Their composite is [23Xx\ne 0[123X. This
+  detects   the   error  of  requiring  [23Xb(w-yd)=0[123X  or  [23X(u-ax)c=0[123X  in  the  two
+  constructions.[133X
+  
+  
+  [1X5.3 [33X[0;0YTesting the two equivalences with free presentations[133X[101X
+  
+  [33X[0;0YWe  can test the constructions without choosing numerical matrices. For each
+  quiver  below,  form  the rational linear path category modulo the displayed
+  relations,  apply  [10XAlgebroidFromDataTables[110X, and work in its [10XAdditiveClosure[110X.
+  Both quivers are acyclic. The diagonal arrows are generators, so we know the
+  intended  witnesses  before  invoking  a  solver.  Only  the  horizontal and
+  vertical arrows form the diagram morphism.[133X
+  
+  
+  [1X5.3-1 [33X[0;0YA free Freyd square[133X[101X
+  
+  [33X[0;0YThe  square  has  rows a and b, columns u and v, and diagonal w from M to S.
+  Impose  ub = av and v = wb. The commuting square gives a Freyd morphism, and
+  the  diagonal  kills  it.  Crucially, [23Xu-aw[123X is nonzero even though [23X(u-aw)b=0[123X.
+  This  forces the right approximation to account for a nontrivial weak kernel
+  term.  Write  the  paths  in  traversal order. We now use [10XV[110X for the additive
+  closure of this presentation. First check [23Xv=wb[123X in [10XV[110X.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "FunctorCategories", false );;[127X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "StableCategories", false );;[127X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "FreydCategoriesForCAP", false );;[127X[104X
+    [4X[25Xgap>[125X [27Xk := HomalgFieldOfRationals( );;[127X[104X
+    [4X[25Xgap>[125X [27XB := k[PathCategory( FinQuiver([127X[104X
+    [4X[25X>[125X [27X    "fr(r,m,s,n)[a:r->m,b:s->n,u:r->s,v:m->n,w:m->s]" ) )];;[127X[104X
+    [4X[25Xgap>[125X [27XA := AlgebroidFromDataTables( B / [ B.a * B.v - B.u * B.b,[127X[104X
+    [4X[25X>[125X [27X                                    B.v - B.w * B.b ] );;[127X[104X
+    [4X[25Xgap>[125X [27XV := AdditiveClosure( A );;[127X[104X
+    [4X[25Xgap>[125X [27XIsCongruentForMorphisms( A.v / V, PreCompose( A.w / V, A.b / V ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+  [4X[32X[104X
+  
+  
+  [1X5.3-2 [33X[0;0YThe Freyd morphism in the three quotients[133X[101X
+  
+  [33X[0;0YThe  map  [23Xv:M\to N[123X is nonzero in [10XV[110X. As a morphism from the presentation [23Xa[123X to
+  the  presentation  [23Xb[123X,  it  represents  zero in the Freyd category. Test both
+  statements and recover the diagonal [23Xw[123X.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27Xa := A.a / V;;[127X[104X
+    [4X[25Xgap>[125X [27Xb := A.b / V;;[127X[104X
+    [4X[25Xgap>[125X [27Xu := A.u / V;;[127X[104X
+    [4X[25Xgap>[125X [27Xv := A.v / V;;[127X[104X
+    [4X[25Xgap>[125X [27Xfreyd := FreydCategoryMorphism([127X[104X
+    [4X[25X>[125X [27X    FreydCategoryObject( a ), v, FreydCategoryObject( b ) );;[127X[104X
+    [4X[25Xgap>[125X [27X[ IsZeroForMorphisms( v ), IsZeroForMorphisms( freyd ) ];[127X[104X
+    [4X[28X[ false, true ][128X[104X
+    [4X[25Xgap>[125X [27XIsCongruentForMorphisms( WitnessForBeingCongruentToZero( freyd ), A.w / V );[127X[104X
+    [4X[28Xtrue[128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YFor  the  stable  models  the  input is the entire commutative square [23X(u,v)[123X.
+  Construct  it  independently in the arrow category and check that it is well
+  defined and nonzero there.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XC := FreydPresentationCategory( V );;[127X[104X
+    [4X[25Xgap>[125X [27Xarrow := r -> CreatePreSheafByValues( C,[127X[104X
+    [4X[25X>[125X [27X    Pair( [ Source( r ), Target( r ) ], [ r ] ) );;[127X[104X
+    [4X[25Xgap>[125X [27Xsquare := CreatePreSheafMorphismByValues( C,[127X[104X
+    [4X[25X>[125X [27X    arrow( a ), [ u, v ], arrow( b ) );;[127X[104X
+    [4X[25Xgap>[125X [27X[ IsWellDefined( square ), IsZeroForMorphisms( square ) ];[127X[104X
+    [4X[28X[ true, false ][128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YPass  the  square  to the colifting quotient [10XSc[110X and the lifting quotient [10XSl[110X.
+  The  first  pair of answers tests vanishing in the two quotients. The second
+  checks  that  both  comparison  functors  send the stable class to the Freyd
+  morphism constructed above.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XSc := FreydCategoryAsStableCategory( V, "colifting" );;[127X[104X
+    [4X[25Xgap>[125X [27XSl := FreydCategoryAsStableCategory( V, "lifting" );;[127X[104X
+    [4X[25Xgap>[125X [27X[ IsZeroForMorphisms( square / Sc ), IsZeroForMorphisms( square / Sl ) ];[127X[104X
+    [4X[28X[ true, true ][128X[104X
+    [4X[25Xgap>[125X [27XFc := StableFreydEquivalence( Sc );;[127X[104X
+    [4X[25Xgap>[125X [27XFl := StableFreydEquivalence( Sl );;[127X[104X
+    [4X[25Xgap>[125X [27X[ IsCongruentForMorphisms( Fc( square / Sc ), freyd ),[127X[104X
+    [4X[25X>[125X [27X  IsCongruentForMorphisms( Fl( square / Sl ), freyd ) ];[127X[104X
+    [4X[28X[ true, true ][128X[104X
+  [4X[32X[104X
+  
+  
+  [1X5.3-3 [33X[0;0YA free Adelman diagram[133X[101X
+  
+  [33X[0;0YThe  rows  are (a,b) and (c,d), the columns u,v,w and the diagonals x from M
+  to  S  and  y  from  N  to T. Impose the two commutativity relations and one
+  witness equation[133X
+  
+  
+  [24X[33X[0;6Yuc=av,\qquad vd=bw,\qquad v=xc+by.[133X
+  
+  [124X
+  
+  [33X[0;0YThe  paths  [23Xxc[123X  and [23Xby[123X remain linearly independent. In particular, [23Xv[123X neither
+  lifts along [23Xc[123X nor extends across [23Xb[123X alone. Both [23Xab[123X and [23Xcd[123X remain nonzero.[133X
+  
+  
+  [1X5.3-4 [33X[0;0YChecking the two witness terms[133X[101X
+  
+  [33X[0;0YUsing  the  same  field [10Xk[110X, construct the second quotient and test the middle
+  map before passing to the Adelman category.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XB := k[PathCategory( FinQuiver( Concatenation([127X[104X
+    [4X[25X>[125X [27X    "ad(r,m,n,s,t,p)[a:r->m,b:m->n,c:s->t,d:t->p,",[127X[104X
+    [4X[25X>[125X [27X    "u:r->s,v:m->t,w:n->p,x:m->s,y:n->t]" ) ) )];;[127X[104X
+    [4X[25Xgap>[125X [27XA := AlgebroidFromDataTables( B / [ B.a * B.v - B.u * B.c,[127X[104X
+    [4X[25X>[125X [27X    B.b * B.w - B.v * B.d, B.v - B.x * B.c - B.b * B.y ] );;[127X[104X
+    [4X[25Xgap>[125X [27XV := AdditiveClosure( A );;[127X[104X
+    [4X[25Xgap>[125X [27Xv := A.v / V;;[127X[104X
+    [4X[25Xgap>[125X [27X[ IsLiftable( v, A.c / V ), IsColiftable( A.b / V, v ) ];[127X[104X
+    [4X[28X[ false, false ][128X[104X
+    [4X[25Xgap>[125X [27XIsCongruentForMorphisms( v, PreCompose( A.x / V, A.c / V )[127X[104X
+    [4X[25X>[125X [27X    + PreCompose( A.b / V, A.y / V ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YThe  two  negative  answers rule out the individual factorizations. The last
+  test verifies [23Xv=xc+by[123X in [10XV[110X.[133X
+  
+  
+  [1X5.3-5 [33X[0;0YThe Adelman morphism in the three quotients[133X[101X
+  
+  [33X[0;0YUse  [23Xv[123X as the middle map from [23X(a,b)[123X to [23X(c,d)[123X. The first test compares [23Xv[123X in [10XV[110X
+  with its class in the Adelman category. Then recover both diagonals from the
+  Adelman morphism.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27Xa := A.a / V;;[127X[104X
+    [4X[25Xgap>[125X [27Xb := A.b / V;;[127X[104X
+    [4X[25Xgap>[125X [27Xc := A.c / V;;[127X[104X
+    [4X[25Xgap>[125X [27Xd := A.d / V;;[127X[104X
+    [4X[25Xgap>[125X [27Xu := A.u / V;;[127X[104X
+    [4X[25Xgap>[125X [27Xw := A.w / V;;[127X[104X
+    [4X[25Xgap>[125X [27Xadelman := AdelmanCategoryMorphism([127X[104X
+    [4X[25X>[125X [27X    AdelmanCategoryObject( a, b ), v, AdelmanCategoryObject( c, d ) );;[127X[104X
+    [4X[25Xgap>[125X [27X[ IsZeroForMorphisms( v ), IsZeroForMorphisms( adelman ) ];[127X[104X
+    [4X[28X[ false, true ][128X[104X
+    [4X[25Xgap>[125X [27Xwitnesses := WitnessPairForBeingCongruentToZero( adelman );;[127X[104X
+    [4X[25Xgap>[125X [27X[ IsCongruentForMorphisms( witnesses[1], A.x / V ),[127X[104X
+    [4X[25X>[125X [27X  IsCongruentForMorphisms( witnesses[2], A.y / V ) ];[127X[104X
+    [4X[28X[ true, true ][128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YFor  the stable models, the representative is the ladder [23X(u,v,w)[123X between the
+  two  rows.  The  diagonals  [23Xx,y[123X are witnesses and are not components of this
+  morphism. Check the ladder before quotienting.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XC := AdelmanPresentationCategory( V );;[127X[104X
+    [4X[25Xgap>[125X [27Xrow := { r, s } -> CreatePreSheafByValues( C,[127X[104X
+    [4X[25X>[125X [27X    Pair( [ Source( r ), Target( r ), Target( s ) ], [ r, s ] ) );;[127X[104X
+    [4X[25Xgap>[125X [27Xladder := CreatePreSheafMorphismByValues( C,[127X[104X
+    [4X[25X>[125X [27X    row( a, b ), [ u, v, w ], row( c, d ) );;[127X[104X
+    [4X[25Xgap>[125X [27X[ IsWellDefined( ladder ), IsZeroForMorphisms( ladder ) ];[127X[104X
+    [4X[28X[ true, false ][128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YNow  form  both  stable  categories  for  this  new  [10XV[110X. Test the two classes
+  directly, then compare their images with [10Xadelman[110X.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XSc := AdelmanCategoryAsStableCategory( V, "colifting" );;[127X[104X
+    [4X[25Xgap>[125X [27XSl := AdelmanCategoryAsStableCategory( V, "lifting" );;[127X[104X
+    [4X[25Xgap>[125X [27X[ IsZeroForMorphisms( ladder / Sc ), IsZeroForMorphisms( ladder / Sl ) ];[127X[104X
+    [4X[28X[ true, true ][128X[104X
+    [4X[25Xgap>[125X [27XFc := StableAdelmanEquivalence( Sc );;[127X[104X
+    [4X[25Xgap>[125X [27XFl := StableAdelmanEquivalence( Sl );;[127X[104X
+    [4X[25Xgap>[125X [27X[ IsCongruentForMorphisms( Fc( ladder / Sc ), adelman ),[127X[104X
+    [4X[25X>[125X [27X  IsCongruentForMorphisms( Fl( ladder / Sl ), adelman ) ];[127X[104X
+    [4X[28X[ true, true ][128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YThe  square  and  the  ladder  are  nonzero  as  diagrams. In each case, the
+  corresponding morphism vanishes in the classical category and in both stable
+  models.[133X
+  
+  [33X[0;0YWhat   if   we   impose   only   the  commutativity  relations?  The  script
+  [11Xtst/FreePresentations.tst[111X omits [23Xv=wb[123X in the Freyd example and [23Xv=xc+by[123X in the
+  Adelman  example. Both diagrams still commute, but their classes now survive
+  in all three quotients.[133X
+  
+  
+  [1X5.4 [33X[0;0YGraded rows over an exterior algebra[133X[101X
+  
+  [33X[0;0YWhat  happens  to  multiplication by an exterior generator when we pass to a
+  cokernel?  We compute two maps between the same graded modules, first in the
+  Freyd   category   and   then   in   its   two  stable  models.  The  script
+  [11Xexamples/ExteriorAlgebra.g[111X requires Singular and the [5XGAP[105X package [5XIO[105X.[133X
+  
+  
+  [1X5.4-1 [33X[0;0YTwo maps between shifted presentations[133X[101X
+  
+  [33X[0;0YLet [23X\Lambda=\bigwedge_{\mathbf Q}(e,f)[123X with both generators in degree [23X-1[123X. We
+  construct  it  as  the  Koszul  dual  of the standard graded polynomial ring
+  [23X\mathbf  Q[x,y][123X.  Write  [23XP_i[123X for the rank-one graded row with shift [23Xi[123X. Right
+  multiplication by [23Xe[123X and [23Xf[123X gives degree-zero maps [23Xe_i,f_i:P_{i+1}\to P_i[123X.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[28X#@if Filename( DirectoriesSystemPrograms( ), "Singular" ) <> fail[128X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "FunctorCategories", false );;[127X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "StableCategories", false );;[127X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "FreydCategoriesForCAP", false );;[127X[104X
+    [4X[25Xgap>[125X [27XshowBanners := HOMALG_IO.show_banners;;[127X[104X
+    [4X[25Xgap>[125X [27XHOMALG_IO.show_banners := false;;[127X[104X
+    [4X[25Xgap>[125X [27XQQ := HomalgFieldOfRationalsInSingular( );;[127X[104X
+    [4X[25Xgap>[125X [27XP := GradedRing( QQ * "x,y" );;[127X[104X
+    [4X[25Xgap>[125X [27XSetWeightsOfIndeterminates( P, [ [ 1 ], [ 1 ] ] );;[127X[104X
+    [4X[25Xgap>[125X [27XR := KoszulDualRing( P, "e,f" );;[127X[104X
+    [4X[25Xgap>[125X [27XHOMALG_IO.show_banners := showBanners;;[127X[104X
+    [4X[25Xgap>[125X [27XWeightsOfIndeterminates( R );[127X[104X
+    [4X[28X[ -1, -1 ][128X[104X
+    [4X[25Xgap>[125X [27XV := CategoryOfGradedRows( R );;[127X[104X
+    [4X[25Xgap>[125X [27Xrow := n -> GradedRow( [ [ [ n ], 1 ] ], R );;[127X[104X
+    [4X[25Xgap>[125X [27Xentry := { n, var } -> GradedRowOrColumnMorphism([127X[104X
+    [4X[25X>[125X [27X    row( n + 1 ), HomalgMatrix( var, 1, 1, R ), row( n ) );;[127X[104X
+    [4X[25Xgap>[125X [27Xe0 := entry( 0, "e" );;  e1 := entry( 1, "e" );;[127X[104X
+    [4X[25Xgap>[125X [27Xf0 := entry( 0, "f" );;  f1 := entry( 1, "f" );;[127X[104X
+    [4X[25Xgap>[125X [27XList( [ e0, e1, f0, f1 ], IsWellDefined );[127X[104X
+    [4X[28X[ true, true, true, true ][128X[104X
+    [4X[28X#@fi[128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YPut  [23XM_i=\mathrm{coker}(e_i)[123X.  Thus [23XM_i[123X is a shift of the graded left module
+  [23X\Lambda/\Lambda  e[123X.  To  see  why  both  [23Xe_0[123X and [23Xf_0[123X induce maps [23XM_1\to M_0[123X,
+  consider the squares[133X
+  
+  [33X[0;0YBoth  squares  go  from  the presentation e₁ to e₀. Their vertical pairs are
+  (0,e₀) and (−f₁,f₀). The first square commutes because [23Xe^2=0[123X. In the second,
+  [23Xe_1  f_0=-f_1 e_0[123X because [23Xef=-fe[123X. The minus sign matters since [23Xef[123X is nonzero
+  over [23X\mathbf Q[123X.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[28X#@if Filename( DirectoriesSystemPrograms( ), "Singular" ) <> fail[128X[104X
+    [4X[25Xgap>[125X [27Xeq := IsCongruentForMorphisms;;[127X[104X
+    [4X[25Xgap>[125X [27X[ IsZeroForMorphisms( PreCompose( e1, e0 ) ),[127X[104X
+    [4X[25X>[125X [27X  IsZeroForMorphisms( PreCompose( e1, f0 ) ),[127X[104X
+    [4X[25X>[125X [27X  eq( PreCompose( e1, f0 ), PreCompose( -f1, e0 ) ) ];[127X[104X
+    [4X[28X[ true, false, true ][128X[104X
+    [4X[28X#@fi[128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YThe  Freyd  category  of  graded  rows is the category of finitely presented
+  graded left [23X\Lambda[123X-modules. Let [23X\alpha[123X and [23X\beta[123X be the maps represented by
+  [23Xe_0[123X and [23Xf_0[123X, respectively. The first sends the class of [23X1[123X to the class of [23Xe[123X,
+  which  is  zero  in  [23XM_0[123X.  The  second  sends it to the class of [23Xf[123X, which is
+  nonzero since [23Xf\notin\Lambda e[123X.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[28X#@if Filename( DirectoriesSystemPrograms( ), "Singular" ) <> fail[128X[104X
+    [4X[25Xgap>[125X [27XD := FreydCategory( V );;[127X[104X
+    [4X[25Xgap>[125X [27XM0 := FreydCategoryObject( e0 );;[127X[104X
+    [4X[25Xgap>[125X [27XM1 := FreydCategoryObject( e1 );;[127X[104X
+    [4X[25Xgap>[125X [27Xalpha := FreydCategoryMorphism( M1, e0, M0 );;[127X[104X
+    [4X[25Xgap>[125X [27Xbeta := FreydCategoryMorphism( M1, f0, M0 );;[127X[104X
+    [4X[25Xgap>[125X [27XList( [ alpha, beta ], IsWellDefined );[127X[104X
+    [4X[28X[ true, true ][128X[104X
+    [4X[25Xgap>[125X [27XList( [ alpha, beta ], IsZeroForMorphisms );[127X[104X
+    [4X[28X[ true, false ][128X[104X
+    [4X[28X#@fi[128X[104X
+  [4X[32X[104X
+  
+  
+  [1X5.4-2 [33X[0;0YThe first syzygy[133X[101X
+  
+  [33X[0;0YBefore   taking  the  quotient  of  the  target,  the  same  [23Xe_0[123X  induces  a
+  monomorphism  [23Xi:M_1\to P_0[123X. Indeed, an element of [23X\Lambda[123X is killed by right
+  multiplication   by   [23Xe[123X   exactly   when  it  belongs  to  [23X\Lambda  e[123X.  Thus
+  [23X\ker(e_0)=\mathrm{im}(e_1)[123X, giving the short exact sequence[133X
+  
+  
+  [24X[33X[0;6Y0\longrightarrow                         M_1\stackrel{i}{\longrightarrow}P_0
+  \stackrel{p}{\longrightarrow}M_0\longrightarrow 0.[133X
+  
+  [124X
+  
+  [33X[0;0YIn  particular  [23Xip=\alpha[123X. We check that the induced map [23XM_1\to\ker(p)[123X is an
+  isomorphism.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[28X#@if Filename( DirectoriesSystemPrograms( ), "Singular" ) <> fail[128X[104X
+    [4X[25Xgap>[125X [27XP0 := AsFreydCategoryObject( row( 0 ) );;[127X[104X
+    [4X[25Xgap>[125X [27Xi := FreydCategoryMorphism( M1, e0, P0 );;[127X[104X
+    [4X[25Xgap>[125X [27Xp := FreydCategoryMorphism( P0, IdentityMorphism( row( 0 ) ), M0 );;[127X[104X
+    [4X[25Xgap>[125X [27X[ IsWellDefined( i ), IsWellDefined( p ), eq( PreCompose( i, p ), alpha ) ];[127X[104X
+    [4X[28X[ true, true, true ][128X[104X
+    [4X[25Xgap>[125X [27X[ IsMonomorphism( i ), IsEpimorphism( p ),[127X[104X
+    [4X[25X>[125X [27X  IsIsomorphism( KernelLift( p, i ) ) ];[127X[104X
+    [4X[28X[ true, true, true ][128X[104X
+    [4X[28X#@fi[128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YThe  first  syzygy of [23XM_0[123X is therefore a grading shift of [23XM_0[123X. Repeating the
+  calculation gives a graded free resolution with multiplication by [23Xe[123X at every
+  step.[133X
+  
+  
+  [1X5.4-3 [33X[0;0YThe two squares in the stable models[133X[101X
+  
+  [33X[0;0YReturn  to the category of arrows between graded rows. Its objects [10XX1[110X and [10XX0[110X
+  are the presentations [23Xe_1[123X and [23Xe_0[123X. Both squares are nonzero here.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[28X#@if Filename( DirectoriesSystemPrograms( ), "Singular" ) <> fail[128X[104X
+    [4X[25Xgap>[125X [27XC := FreydPresentationCategory( V );;[127X[104X
+    [4X[25Xgap>[125X [27XasArrow := r -> CreatePreSheafByValues( C,[127X[104X
+    [4X[25X>[125X [27X    Pair( [ Source( r ), Target( r ) ], [ r ] ) );;[127X[104X
+    [4X[25Xgap>[125X [27XX1 := asArrow( e1 );;[127X[104X
+    [4X[25Xgap>[125X [27XX0 := asArrow( e0 );;[127X[104X
+    [4X[25Xgap>[125X [27Xa := CreatePreSheafMorphismByValues( C, X1,[127X[104X
+    [4X[25X>[125X [27X    [ ZeroMorphism( row( 2 ), row( 1 ) ), e0 ], X0 );;[127X[104X
+    [4X[25Xgap>[125X [27Xb := CreatePreSheafMorphismByValues( C, X1, [ -f1, f0 ], X0 );;[127X[104X
+    [4X[25Xgap>[125X [27XList( [ a, b ], IsWellDefined );[127X[104X
+    [4X[28X[ true, true ][128X[104X
+    [4X[25Xgap>[125X [27XList( [ a, b ], IsZeroForMorphisms );[127X[104X
+    [4X[28X[ false, false ][128X[104X
+    [4X[28X#@fi[128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YFor the first square the right component factors through the target relation
+  as  [23Xe_0=1_{P_1}e_0[123X.  In the lifting construction the remaining difference is
+  [23X0-e_1[123X,  which  factors  through  a  weak  kernel  of  [23Xe_0[123X. We check that the
+  intermediate  arrows  are split epimorphisms and that the two factorizations
+  recover the original square.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[28X#@if Filename( DirectoriesSystemPrograms( ), "Singular" ) <> fail[128X[104X
+    [4X[25Xgap>[125X [27X[ IsLiftingObject( LiftingObject( X0 ) ),[127X[104X
+    [4X[25X>[125X [27X  IsColiftingObject( ColiftingObject( X1 ) ) ];[127X[104X
+    [4X[28X[ true, true ][128X[104X
+    [4X[25Xgap>[125X [27Xl := WitnessForBeingLiftableAlongMorphismFromLiftingObject( a );;[127X[104X
+    [4X[25Xgap>[125X [27Xh := WitnessForBeingColiftableAlongMorphismToColiftingObject( a );;[127X[104X
+    [4X[25Xgap>[125X [27X[ IsWellDefined( l ), IsWellDefined( h ) ];[127X[104X
+    [4X[28X[ true, true ][128X[104X
+    [4X[25Xgap>[125X [27X[ eq( PreCompose( l, MorphismFromLiftingObject( X0 ) ), a ),[127X[104X
+    [4X[25X>[125X [27X  eq( PreCompose( MorphismToColiftingObject( X1 ), h ), a ) ];[127X[104X
+    [4X[28X[ true, true ][128X[104X
+    [4X[28X#@fi[128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YIn both stable models we divide out the ideal of squares that factor through
+  split  epimorphisms.  Only  the  first  square  becomes zero. The comparison
+  functors send the two classes to [23X\alpha[123X and [23X\beta[123X in the Freyd category.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[28X#@if Filename( DirectoriesSystemPrograms( ), "Singular" ) <> fail[128X[104X
+    [4X[25Xgap>[125X [27XSc := FreydCategoryAsStableCategory( V, "colifting" );;[127X[104X
+    [4X[25Xgap>[125X [27XSl := FreydCategoryAsStableCategory( V, "lifting" );;[127X[104X
+    [4X[25Xgap>[125X [27XList( [ Sc, Sl ], S -> [ IsZeroForMorphisms( a / S ),[127X[104X
+    [4X[25X>[125X [27X                         IsZeroForMorphisms( b / S ) ] );[127X[104X
+    [4X[28X[ [ true, false ], [ true, false ] ][128X[104X
+    [4X[25Xgap>[125X [27XFc := StableFreydEquivalence( Sc );;[127X[104X
+    [4X[25Xgap>[125X [27XFl := StableFreydEquivalence( Sl );;[127X[104X
+    [4X[25Xgap>[125X [27X[ eq( Fc( a / Sc ), alpha ), eq( Fc( b / Sc ), beta ),[127X[104X
+    [4X[25X>[125X [27X  eq( Fl( a / Sl ), alpha ), eq( Fl( b / Sl ), beta ) ];[127X[104X
+    [4X[28X[ true, true, true, true ][128X[104X
+    [4X[28X#@fi[128X[104X
+  [4X[32X[104X
+  

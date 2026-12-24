@@ -1,0 +1,902 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+         "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<title>GAP (StableCategories) - Chapter 11: Computational checks</title>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="generator" content="GAPDoc2HTML" />
+<link rel="stylesheet" type="text/css" href="manual.css" />
+<script src="manual.js" type="text/javascript"></script>
+<script type="text/javascript">overwriteStyle();</script>
+</head>
+<body class="chap11"  onload="jscontent()">
+
+
+<div class="chlinktop"><span class="chlink1">Goto Chapter: </span><a href="chap0.html">Top</a>  <a href="chap1.html">1</a>  <a href="chap2.html">2</a>  <a href="chap3.html">3</a>  <a href="chap4.html">4</a>  <a href="chap5.html">5</a>  <a href="chap6.html">6</a>  <a href="chap7.html">7</a>  <a href="chap8.html">8</a>  <a href="chap9.html">9</a>  <a href="chap10.html">10</a>  <a href="chap11.html">11</a>  <a href="chapInd.html">Ind</a>  </div>
+
+<div class="chlinkprevnexttop">&nbsp;<a href="chap0.html">[Top of Book]</a>&nbsp;  <a href="chap0.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap10.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chapInd.html">[Next Chapter]</a>&nbsp;  </div>
+
+<p id="mathjaxlink" class="pcenter"><a href="chap11_mj.html">[MathJax on]</a></p>
+<p><a id="X8241302B79948463" name="X8241302B79948463"></a></p>
+<div class="ChapSects"><a href="chap11.html#X8241302B79948463">11 <span class="Heading">Computational checks</span></a>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap11.html#X7F6C57618164EFD6">11.1 <span class="Heading">Bounded Cochains</span></a>
+</span>
+</div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap11.html#X857F5C2A82969E65">11.2 <span class="Heading">Exact Structures</span></a>
+</span>
+</div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap11.html#X83EF659E7B0349A2">11.3 <span class="Heading">Triangle Witnesses</span></a>
+</span>
+</div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap11.html#X7A38400A7D6AA125">11.4 <span class="Heading">Adelman</span></a>
+</span>
+</div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap11.html#X85BBCE9C7E501FF4">11.5 <span class="Heading">Arrows</span></a>
+</span>
+</div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap11.html#X862B46B37C751BC6">11.6 <span class="Heading">Dual Numbers</span></a>
+</span>
+</div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap11.html#X821CA82A841949C1">11.7 <span class="Heading">Free Presentations</span></a>
+</span>
+</div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap11.html#X851284227F1132EA">11.8 <span class="Heading">Freyd</span></a>
+</span>
+</div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap11.html#X80015C78876B4F1E">11.9 <span class="Heading">Hom</span></a>
+</span>
+</div>
+</div>
+
+<h3>11 <span class="Heading">Computational checks</span></h3>
+
+<p><a id="X7F6C57618164EFD6" name="X7F6C57618164EFD6"></a></p>
+
+<h4>11.1 <span class="Heading">Bounded Cochains</span></h4>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "HomotopyCategories", false );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "StableCategories", false );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput"># Finite-dimensional modules over the dual numbers.</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">k := HomalgFieldOfRationals( );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">B := k[PathCategory( FinQuiver( "co(v)[x:v-&gt;v]" ) )];;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">A := AlgebroidFromDataTables( B / [ B.x^2 ] );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">C := PreSheaves( A : check_admissibility := true );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">D := ComplexesCategoryByCochains( C : FinalizeCategory := false );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">AddDegreewiseSplitExactStructure( D );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Finalize( D );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">S := StableCategoryOfFrobeniusCategory( D );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">K := HomotopyCategoryByCochains( C );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsIdenticalObj( AmbientCategory( K ), D );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">eq := IsCongruentForMorphisms;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput"># Multiplication by x up to a nonzero scalar, via the simple M.</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">V := 1 / Target( C );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">M := CreatePreSheafByValues( C, Pair( [ V ], [ ZeroMorphism( V, V ) ] ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">P := IndecomposableProjectiveObjects( C )[1];;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">top := BasisOfExternalHom( P, M )[1];;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">socle := BasisOfExternalHom( M, P )[1];;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">x := PreCompose( top, socle );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">not IsZeroForMorphisms( x ) and IsZeroForMorphisms( PreCompose( x, x ) );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsEpimorphism( top ) and not IsDeflation( CreateComplexMorphism( D, top, 0 ) );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput"># T is concentrated in degrees 0 and 1. The homotopy h^1 = id_P</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput"># gives f = dh + hd, whereas g induces zero on cohomology only.</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">T := CreateComplex( D, [ x ], 0 );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">f := CreateComplexMorphism( D, T, [ x, x ], 0, T );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">g := CreateComplexMorphism( D, T, [ x, ZeroMorphism( P, P ) ], 0, T );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsWellDefined( f ) and IsWellDefined( g );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">not IsZeroForMorphisms( f ) and not IsZeroForMorphisms( g );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">eq( f[0], PreCompose( T^0, IdentityMorphism( P ) ) );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">eq( f[1], PreCompose( IdentityMorphism( P ), T^0 ) );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ForAll( [ 0, 1 ], n -&gt; IsZeroForMorphisms( CohomologyFunctorialAt( g, n ) ) );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput"># StableCategories computes factorizations through sums of disks.</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput"># These are split degree by degree, but not as cochain maps.</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">i := InflationIntoSomeExactInjectiveObject( T );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">p := DeflationFromSomeExactProjectiveObject( T );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsWellDefined( i ) and IsWellDefined( p );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsInflation( i ) and not IsSplitMonomorphism( i );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsDeflation( p ) and not IsSplitEpimorphism( p );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsConflationPair( i, ExactCokernelProjection( i ) );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsConflationPair( ExactKernelEmbedding( p ), p );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">a := LiftAlongDeflationFromSomeExactProjectiveObject( f );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">b := ColiftAlongInflationIntoSomeExactInjectiveObject( f );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">eq( PreCompose( a, p ), f ) and eq( PreCompose( i, b ), f );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput"># Independently check the witness returned by HomotopyCategories.</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsHomotopicToZeroMorphism( f ) and not IsHomotopicToZeroMorphism( g );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">h := WitnessForBeingHomotopicToZeroMorphism( f / K );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">for n in [ 0, 1 ] do</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, eq( f[n], PreCompose( h[n], T^(n-1) ) + PreCompose( T^n, h[n+1] ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">od;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Length( BasisOfExternalHom( T, T ) ) = 3;</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">for Q in [ S, K ] do</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, IsZeroForMorphisms( f / Q ) and not IsZeroForMorphisms( g / Q ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, eq( (g + f) / Q, g / Q ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, IsZeroForObjects( Source( p ) / Q ) and IsZeroForObjects( Target( i ) / Q ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, Length( BasisOfExternalHom( T / Q, T / Q ) ) = 2 );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">od;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">F := StableHomotopyEquivalence( S );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">G := InverseForMorphisms( F );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsIdenticalObj( InverseForMorphisms( G ), F );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">eq( F( (g + f) / S ), g / K ) and eq( G( (g + f) / K ), g / S );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">eta := CommutativityNaturalTransformationWithShiftFunctor( F );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">eps := CommutativityNaturalTransformationWithShiftFunctor( G );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">L := CreateComplex( D, P, 0 );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">a := CreateComplexMorphism( D, T, [ IdentityMorphism( P ) ], 0, L );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsWellDefined( a );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">for v in [ g, a, g + f ] do</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    for b in [ [ F, G, eta, v / S ], [ G, F, eps, v / K ] ] do</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        H := b[1];</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        R := b[2];</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        e := b[3];</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        w := b[4];</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        objX := Source( w );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        Y := Target( w );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        Assert( 0, eq( H( IdentityMorphism( objX ) ), IdentityMorphism( H( objX ) ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        Assert( 0, IsEqualForObjects( R( H( objX ) ), objX ) and eq( R( H( w ) ), w ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        Assert( 0, eq( PreCompose( H( ShiftOfMorphism( w ) ), e( Y ) ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">            PreCompose( e( objX ), ShiftOfMorphism( H( w ) ) ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        Assert( 0, eq( PreCompose( R( e( objX ) ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">            CommutativityNaturalTransformationWithShiftFunctor( R )( H( objX ) ) ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">            IdentityMorphism( ShiftOfObject( objX ) ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    od;</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">od;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput"># Compare suspension with the signed shift. On I(T)^n the map</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput"># (a,b) -&gt; a - d^n b annihilates i, so descends to its cokernel.</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">J := Target( i );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">W := UnderlyingCell( ShiftOfObject( T / K ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">r := CreateComplexMorphism( D, J,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    n -&gt; UniversalMorphismFromDirectSum( [ IdentityMorphism( T[n+1] ), -(T^n) ] ), W );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">sigma := ExactCokernelColift( i, r );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">eq( sigma, UnderlyingCell( eta( T / S ) ) );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">eq( PreCompose( sigma, UnderlyingCell( eps( T / K ) ) ), IdentityMorphism( Source( sigma ) ) );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">eq( PreCompose( UnderlyingCell( eps( T / K ) ), sigma ), IdentityMorphism( W ) );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsEqualForObjects( Source( sigma ), UnderlyingCell( ShiftOfObject( T / S ) ) );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsWellDefined( sigma ) and IsIsomorphism( sigma );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput"># The compatible pair ((a,b) -&gt; (a-db,g b), y -&gt; (0,y))</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput"># identifies the exact pushout with the ordinary mapping cone of g.</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">objZ := UnderlyingCell( StandardConeObject( g / K ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">j := UnderlyingCell( MorphismIntoStandardConeObject( g / K ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">q := UnderlyingCell( MorphismFromStandardConeObject( g / K ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">l := CreateComplexMorphism( D, J, n -&gt; UniversalMorphismIntoDirectSum( [ r[n],</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    PreCompose( ProjectionInFactorOfDirectSum( [ T[n+1], T[n] ], 2 ), g[n] ) ] ), objZ );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">u := UniversalMorphismFromExactPushout( i, g, l, j );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsEqualForObjects( Source( u ), UnderlyingCell( StandardConeObject( g / S ) ) );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsWellDefined( u ) and IsIsomorphism( u );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">eq( PreCompose( UnderlyingCell( MorphismIntoStandardConeObject( g / S ) ), u ), j );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Assert( 0, eq( PreCompose( u, q ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    PreCompose( UnderlyingCell( MorphismFromStandardConeObject( g / S ) ), sigma ) ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput"># Recover a degreewise split conflation and its triangle.</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">tri := ConflationFromExactTriangle( StandardExactTriangle( g / S ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsConflationPair( tri.inflation, tri.deflation );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsWellDefined( tri.toOriginal ) and IsWellDefined( tri.fromOriginal );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">eq( PreCompose( tri.toOriginal, tri.fromOriginal ), IdentityMorphism( tri.triangle ) );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput"># Compare CAP's transported triangles with the standard ones.</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">tri := ExtendFunctorToCategoryOfTriangles( F )( StandardExactTriangle( g / S ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">eq( tri^0, g / K );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">eq( PreCompose( tri^1, u / K ), j / K );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">eq( PreCompose( u / K, q / K ), tri^2 );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">tri := ExtendFunctorToCategoryOfTriangles( G )( StandardExactTriangle( g / K ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">eq( tri^0, g / S );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">eq( PreCompose( MorphismIntoStandardConeObject( g / S ), u / S ), tri^1 );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">eq( PreCompose( u / S, tri^2 ), MorphismFromStandardConeObject( g / S ) );</span>
+true
+</pre></div>
+
+<p><a id="X857F5C2A82969E65" name="X857F5C2A82969E65"></a></p>
+
+<h4>11.2 <span class="Heading">Exact Structures</span></h4>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "StableCategories", false );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">k := HomalgFieldOfRationals( );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">eq := IsCongruentForMorphisms;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput"># Distinct presentations avoid sharing a cached CAP category.</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">for split in [ false, true ] do</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    if split then</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        B := k[PathCategory( FinQuiver( "split(s)[x:s-&gt;s]" ) )];</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    else</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        B := k[PathCategory( FinQuiver( "usual(u)[x:u-&gt;u]" ) )];</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    fi;</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    A := AlgebroidFromDataTables( B / [ B.x^2 ] );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    C := PreSheaves( A : check_admissibility := true, FinalizeCategory := false );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    if split then</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        AddSplitExactStructure( C );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    else</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        AddExactStructureFromAbelianCategory( C );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        AddFrobeniusStructure( C, MonomorphismIntoInjectiveEnvelopeObject, EpimorphismFromProjectiveCoverObject );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    fi;</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Finalize( C );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, IsExactCategory( C ) and IsFrobeniusCategory( C ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, CanCompute( C, "ExactPushout" ) and CanCompute( C, "ExactFiberProduct" ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    V := 1 / Target( C );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    M := CreatePreSheafByValues( C, Pair( [ V ], [ ZeroMorphism( V, V ) ] ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    # The nonsplit self-extension is short exact in the ambient abelian category.</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    e := EpimorphismFromProjectiveCoverObject( M );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    j := KernelEmbedding( e );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, IsMonomorphism( j ) and IsEpimorphism( e ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, IsInflation( j ) = (not split) and IsDeflation( e ) = (not split) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, IsConflationPair( j, e ) = (not split) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, IsExactProjectiveObject( M ) = split and IsExactInjectiveObject( M ) = split );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, IsExactProjectiveObject( Source( e ) ) and IsExactInjectiveObject( Source( e ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, IsConflationPair( Opposite( e ), Opposite( j ) ) = (not split) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    j := InflationIntoSomeExactInjectiveObject( M );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    e := DeflationFromSomeExactProjectiveObject( M );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, IsConflationPair( j, ExactCokernelProjection( j ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, IsConflationPair( ExactKernelEmbedding( e ), e ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, not IsConflationPair( IdentityMorphism( M ), IdentityMorphism( M ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, IsLiftableAlongDeflationFromSomeExactProjectiveObject( e ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, IsColiftableAlongInflationIntoSomeExactInjectiveObject( j ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, eq( PreCompose( LiftAlongDeflationFromSomeExactProjectiveObject( e ), e ), e ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, eq( PreCompose( j, ColiftAlongInflationIntoSomeExactInjectiveObject( j ) ), j ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    u := InjectionOfFirstCofactorOfExactPushout( j, j );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    v := InjectionOfSecondCofactorOfExactPushout( j, j );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, IsInflation( v ) and eq( PreCompose( j, u ), PreCompose( j, v ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    t := UniversalMorphismFromExactPushout( j, j, u, v );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, eq( t, IdentityMorphism( ExactPushout( j, j ) ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    a := ProjectionInFirstFactorOfExactFiberProduct( e, e );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    b := ProjectionInSecondFactorOfExactFiberProduct( e, e );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, IsDeflation( b ) and eq( PreCompose( a, e ), PreCompose( b, e ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    t := UniversalMorphismIntoExactFiberProduct( e, e, a, b );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, eq( t, IdentityMorphism( ExactFiberProduct( e, e ) ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    # Both approximation systems are derived from the exact structure.</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    L := StableCategoryByClassOfLiftingObjects( C );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    J := StableCategoryByClassOfColiftingObjects( C );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    P := LiftingObject( M );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    I := ColiftingObject( M );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, IsEqualForObjects( P, Source( e ) ) and IsEqualForObjects( I, Target( j ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, eq( MorphismFromLiftingObjectWithGivenLiftingObject( M, P ), e ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, eq( MorphismToColiftingObjectWithGivenColiftingObject( M, I ), j ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, eq( PreCompose( SectionOfMorphismFromLiftingObject( P ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        MorphismFromLiftingObject( P ) ), IdentityMorphism( P ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, eq( PreCompose( MorphismToColiftingObject( I ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        RetractionOfMorphismToColiftingObject( I ) ), IdentityMorphism( I ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, IsZeroForObjects( M / L ) = split and IsZeroForObjects( M / J ) = split );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, IsZeroForMorphisms( e / L ) and IsZeroForMorphisms( j / J ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    S := StableCategoryOfFrobeniusCategory( C );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, IsZeroForObjects( M / S ) = split );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    if split then</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        Assert( 0, IsEmpty( BasisOfExternalHom( M / S, M / S ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    else</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        Assert( 0, Length( BasisOfExternalHom( M / S, M / S ) ) = 1 );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    fi;</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, IsZeroForObjects( StandardConeObject( IdentityMorphism( M / S ) ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">od;</span>
+</pre></div>
+
+<p><a id="X83EF659E7B0349A2" name="X83EF659E7B0349A2"></a></p>
+
+<h4>11.3 <span class="Heading">Triangle Witnesses</span></h4>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "StableCategories", false );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">k := HomalgFieldOfRationals( );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">B := k[PathCategory( FinQuiver( "tri(v)[x:v-&gt;v]" ) )];;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">A := AlgebroidFromDataTables( B / [ B.x^3 ] );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">C := PreSheaves( A : check_admissibility := true, FinalizeCategory := false );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">AddExactStructureFromAbelianCategory( C );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">AddFrobeniusStructure( C, MonomorphismIntoInjectiveEnvelopeObject, EpimorphismFromProjectiveCoverObject );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Finalize( C );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">V := 1 / Target( C );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">M := CreatePreSheafByValues( C, Pair( [ V ], [ ZeroMorphism( V, V ) ] ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">S := StableCategoryOfFrobeniusCategory( C );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">objX := M / S;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Y := InverseShiftOfObject( objX );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">f := BasisOfExternalHom( Y, objX )[1];;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">g := BasisOfExternalHom( objX, Y )[1];;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">eq := IsCongruentForMorphisms;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">j := MorphismIntoStandardConeObject;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">q := MorphismFromStandardConeObject;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput"># Compare (a,b,c) to the standard triangle of a, in both directions.</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">check := function ( a, b, c, into, from )</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, IsWellDefined( into ) and IsWellDefined( from ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, eq( PreCompose( into, from ), IdentityMorphism( Target( b ) ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, eq( PreCompose( from, into ), IdentityMorphism( StandardConeObject( a ) ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, eq( PreCompose( b, into ), j( a ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, eq( PreCompose( into, q( a ) ), c ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, eq( PreCompose( j( a ), from ), b ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, eq( PreCompose( from, c ), q( a ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">end;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput"># The identity triangle with a nonzero third object admits a</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput"># comparison with the standard cone, but that map is not invertible.</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput"># With all three arrows zero the comparison system has no solution.</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">for a in [ IdentityMorphism( objX ), ZeroMorphism( objX, objX ) ] do</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    b := ZeroMorphism( objX, objX );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    c := ZeroMorphism( objX, ShiftOfObject( objX ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, not IsExactTriangle( a, b, c ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, WitnessIsomorphismIntoStandardConeObject( a, b, c ) = fail );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, WitnessIsomorphismFromStandardConeObject( a, b, c ) = fail );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    t := ExactTriangle( CategoryOfExactTriangles( S ), a, b, c );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, not IsWellDefined( t ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, ConflationFromExactTriangle( t ) = fail );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, WitnessIsomorphismIntoStandardExactTriangle( t ) = fail );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, WitnessIsomorphismFromStandardExactTriangle( t ) = fail );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">od;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput"># Transport the standard triangle by minus the identity on the cone.</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">a := ZeroMorphism( objX, objX );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">b := -j( a );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">c := -q( a );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsExactTriangle( a, b, c );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">check( a, b, c, WitnessIsomorphismIntoStandardConeObject( a, b, c ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    WitnessIsomorphismFromStandardConeObject( a, b, c ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput"># The chosen injective conflation has connecting map -id, not +id.</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">i := InflationIntoSomeExactInjectiveObject( M );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">p := ExactCokernelProjection( i );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">t := ExactTriangleFromConflation( S, i, p );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">eq( t^2, -IdentityMorphism( ShiftOfObject( objX ) ) );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">eq( t^2, ConnectingMorphismOfConflation( S, i, p ) );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsExactTriangle( t^0, t^1, t^2 );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">m := MorphismOfExactTrianglesFromMorphismOfConflations( t, -IdentityMorphism( M ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    -IdentityMorphism( Target( i ) ), -IdentityMorphism( Target( p ) ), t );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsWellDefined( m );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">for original in [ t, StandardExactTriangle( f ), ExactTriangle( CategoryOfExactTriangles( S ), a, b, c ) ] do</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    data := ConflationFromExactTriangle( original );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, IsConflationPair( data.inflation, data.deflation ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, IsWellDefined( data.toOriginal ) and IsWellDefined( data.fromOriginal ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, eq( PreCompose( data.toOriginal, data.fromOriginal ), IdentityMorphism( data.triangle ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, eq( PreCompose( data.fromOriginal, data.toOriginal ), IdentityMorphism( original ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    check( data.triangle^0, data.triangle^1, data.triangle^2,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        WitnessIsomorphismIntoStandardExactTriangle( data.triangle )[2],</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        WitnessIsomorphismFromStandardExactTriangle( data.triangle )[2] );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">od;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput"># For the nonsplit extension of the simple by itself over Q[x]/(x^3),</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput"># all three stable arrows are nonzero. Compare with the unsigned map</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput"># induced on cokernels by the extension into the injective envelope.</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">i := UnderlyingCell( g );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">p := ExactCokernelProjection( i );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">t := ExactTriangleFromConflation( S, i, p );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">a := InflationIntoSomeExactInjectiveObject( Source( i ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">b := ExactInjectiveColift( i, a );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">c := ColiftAlongDeflation( p, PreCompose( b, ExactCokernelProjection( a ) ) ) / S;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">not IsZeroForMorphisms( t^0 ) and not IsZeroForMorphisms( t^1 );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">eq( t^2, -c ) and not eq( t^2, c );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">check( t^0, t^1, t^2, WitnessIsomorphismIntoStandardExactTriangle( t )[2],</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    WitnessIsomorphismFromStandardExactTriangle( t )[2] );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput"># The split extension has zero connecting class.</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">i := InjectionOfCofactorOfDirectSum( [ M, M ], 1 );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">p := ProjectionInFactorOfDirectSum( [ M, M ], 2 );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsZeroForMorphisms( ConnectingMorphismOfConflation( S, i, p ) );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">rotate := function ( a )</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    check( j( a ), q( a ), -ShiftOfMorphism( a ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        WitnessIsomorphismIntoStandardConeObjectByRotationAxiom( a ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        WitnessIsomorphismFromStandardConeObjectByRotationAxiom( a ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    check( DomainMorphismByInverseRotationAxiom( a ), a, MorphismFromConeObjectByInverseRotationAxiom( a ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        WitnessIsomorphismIntoStandardConeObjectByInverseRotationAxiom( a ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        WitnessIsomorphismFromStandardConeObjectByInverseRotationAxiom( a ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">end;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">octahedron := function ( a, b, c )</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    local u, v, w;</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    u := DomainMorphismByOctahedralAxiom( a, b, c );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    v := MorphismIntoConeObjectByOctahedralAxiom( a, b, c );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    w := MorphismFromConeObjectByOctahedralAxiom( a, b, c );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, eq( PreCompose( j( a ), u ), PreCompose( b, j( c ) ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, eq( PreCompose( u, q( c ) ), q( a ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, eq( PreCompose( j( c ), v ), j( b ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, eq( PreCompose( v, q( b ) ), PreCompose( q( c ), ShiftOfMorphism( a ) ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, eq( w, PreCompose( q( b ), ShiftOfMorphism( j( a ) ) ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    check( u, v, w,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        WitnessIsomorphismIntoStandardConeObjectByOctahedralAxiom( a, b, c ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        WitnessIsomorphismFromStandardConeObjectByOctahedralAxiom( a, b, c ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">end;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">not eq( ShiftOfMorphism( f ), -ShiftOfMorphism( f ) );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">rotate( f );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">rotate( g );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">rotate( IdentityMorphism( objX ) );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">h := PreCompose( f, g );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">not IsZeroForMorphisms( UnderlyingCell( h ) );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsZeroForMorphisms( h );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">octahedron( f, g, h );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">octahedron( f, g, ZeroMorphism( Y, Y ) );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput"># Nonzero connecting map and a non-strict shift adjunction.</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">z := ZeroMorphism( objX, objX );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">octahedron( z, z, z );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">not IsZeroForMorphisms( MorphismFromConeObjectByOctahedralAxiom( z, z, z ) );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">mixed := DirectSum( [ M, Source( EpimorphismFromProjectiveCoverObject( M ) ) ] ) / S;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">rotate( ZeroMorphism( mixed, Y ) );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput"># Exercise the public triangle constructors including their cached witnesses.</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">for t in [ Rotation( StandardExactTriangle( f ) : compute_witnesses := true ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">           InverseRotation( StandardExactTriangle( g ) : compute_witnesses := true ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">           ExactTriangleByOctahedralAxiom( f, g, ZeroMorphism( Y, Y ) : compute_witnesses := true ) ] do</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, HasWitnessIsomorphismIntoStandardExactTriangle( t ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, HasWitnessIsomorphismFromStandardExactTriangle( t ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, IsWellDefined( WitnessIsomorphismIntoStandardExactTriangle( t ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, IsWellDefined( WitnessIsomorphismFromStandardExactTriangle( t ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">od;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput"># Transport along witnesses when the input triangle is not standard.</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">t := Rotation( StandardExactTriangle( f ) : compute_witnesses := true );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">for triangle in [ Rotation( t : compute_witnesses := true ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">               InverseRotation( t : compute_witnesses := true ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">               ExactTriangleByOctahedralAxiom( t, StandardExactTriangle( t ^ 1 ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">                   StandardExactTriangle( PreCompose( t ^ 0, t ^ 1 ) ) : compute_witnesses := true ) ] do</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, IsWellDefined( WitnessIsomorphismIntoStandardExactTriangle( triangle ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, IsWellDefined( WitnessIsomorphismFromStandardExactTriangle( triangle ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">od;</span>
+</pre></div>
+
+<p><a id="X7A38400A7D6AA125" name="X7A38400A7D6AA125"></a></p>
+
+<h4>11.4 <span class="Heading">Adelman</span></h4>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "FreydCategoriesForCAP", false );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "StableCategories", false );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">V := MatrixCategory( HomalgFieldOfRationals( ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">S := AdelmanCategoryAsStableCategory( V, "lifting" );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">T := AdelmanCategoryAsStableCategory( V );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">C := AmbientCategory( S );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsIdenticalObj( C, AmbientCategory( T ) );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">eq := IsCongruentForMorphisms;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">U := 1 / V;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">id := IdentityMorphism( U );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">z := ZeroMorphism( U, U );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">d := [ U, U, U ];;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">i := n -&gt; InjectionOfCofactorOfDirectSum( d, n );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">p := n -&gt; ProjectionInFactorOfDirectSum( d, n );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">diagram := { a, b } -&gt; CreatePreSheafByValues( C,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Pair( [ Source( a ), Target( a ), Target( b ) ], [ a, b ] ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput"># objX is a complex. Y has nonzero composite, as allowed by Adelman.</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">a := i( 1 );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">b := p( 2 );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">objX := diagram( a, b );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Y := diagram( a, p( 1 ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsWellDefined( objX ) and IsWellDefined( Y ) and eq( PreCompose( a, p( 1 ) ), id );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput"># This middle map needs both summands of the Adelman ideal.</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">m := PreCompose( p( 1 ), a ) + PreCompose( b, i( 2 ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">not IsLiftable( m, a ) and not IsColiftable( b, m );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">f := CreatePreSheafMorphismByValues( C, objX, [ id, m, id ], objX );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">g := IdentityMorphism( objX );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">h := CreatePreSheafMorphismByValues( C, objX, [ z, PreCompose( p( 3 ), i( 3 ) ), z ], Y );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsWellDefined( f ) and IsWellDefined( h ) and not IsZeroForMorphisms( f );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">l := MorphismToColiftingObject( objX );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">r := MorphismFromLiftingObject( objX );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsWellDefined( l ) and IsWellDefined( r );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">eq( PreCompose( l, WitnessForBeingColiftableAlongMorphismToColiftingObject( f ) ), f );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">eq( PreCompose( WitnessForBeingLiftableAlongMorphismFromLiftingObject( f ), r ), f );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput"># A zero middle map does not force the outer components to vanish.</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">objZ := diagram( z, z );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">outer := CreatePreSheafMorphismByValues( C, objZ, [ id, z, id ], objZ );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsWellDefined( outer ) and not IsZeroForMorphisms( outer );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Assert( 0, eq( PreCompose( MorphismToColiftingObject( objZ ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    WitnessForBeingColiftableAlongMorphismToColiftingObject( outer ) ), outer ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Assert( 0, eq( PreCompose( WitnessForBeingLiftableAlongMorphismFromLiftingObject( outer ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    MorphismFromLiftingObject( objZ ) ), outer ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">for H in [ S, T ] do</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    F := StableAdelmanEquivalence( H );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    G := InverseForMorphisms( F );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, IsIdenticalObj( InverseForMorphisms( G ), F ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, IsZeroForMorphisms( outer / H ) and not IsZeroForObjects( objZ / H ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, IsZeroForMorphisms( f / H ) and not IsZeroForMorphisms( g / H ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, not IsZeroForMorphisms( h / H ) and eq( (g + f) / H, g / H ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, IsZeroForObjects( Target( l ) / H ) and IsZeroForObjects( Source( r ) / H ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, Length( BasisOfExternalHom( objX / H, objX / H ) ) = 1 );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, eq( F( PreCompose( (g + f) / H, h / H ) ), PreCompose( F( (g + f) / H ), F( h / H ) ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    for w in [ f, g, g + f, h, outer, IdentityMorphism( Y ) ] do</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        v := F( w / H );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        Assert( 0, IsWellDefined( v ) and IsZeroForMorphisms( v ) = IsZeroForMorphisms( w / H ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        Assert( 0, eq( G( v ), w / H ) and eq( F( G( v ) ), v ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    od;</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, IsEqualForObjects( G( F( Y / H ) ), Y / H ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, eq( F( g / H ), IdentityMorphism( F( objX / H ) ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    native := AdelmanCategoryObject( a, b );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    t := AdelmanCategoryMorphism( native, m, native );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, IsZeroForMorphisms( t ) and IsZeroForMorphisms( G( t ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, eq( F( G( t ) ), t ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">od;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput"># A nonsplit map distinguishes arbitrary pairs from complexes even</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput"># when the middle identity factors through just one adjacent arrow.</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">k := HomalgFieldOfRationals( );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">B := k[PathCategory( FinQuiver( "adreg(v)[x:v-&gt;v]" ) )];;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">A := AlgebroidFromDataTables( B / [ B.x^2 ] );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">V := PreSheaves( A : check_admissibility := true );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">P := IndecomposableProjectiveObjects( V )[1];;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">U := 1 / Target( V );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">M := CreatePreSheafByValues( V, Pair( [ U ], [ ZeroMorphism( U, U ) ] ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">x := PreCompose( BasisOfExternalHom( P, M )[1], BasisOfExternalHom( M, P )[1] );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">id := IdentityMorphism( P );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">not IsZeroForMorphisms( x ) and IsZeroForMorphisms( PreCompose( x, x ) );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">S := AdelmanCategoryAsStableCategory( V, "lifting" );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">T := AdelmanCategoryAsStableCategory( V );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">C := AmbientCategory( S );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">pair := { a, b } -&gt; CreatePreSheafByValues( C, Pair( [ P, P, P ], [ a, b ] ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">objX := pair( id, x );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Y := pair( x, id );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsZeroForObjects( objX / T ) and IsZeroForObjects( Y / S );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsZeroForObjects( objX / S ) and IsZeroForObjects( Y / T );</span>
+true
+</pre></div>
+
+<p><a id="X85BBCE9C7E501FF4" name="X85BBCE9C7E501FF4"></a></p>
+
+<h4>11.5 <span class="Heading">Arrows</span></h4>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "StableCategories", false );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">k := HomalgFieldOfRationals( );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">A := AlgebroidFromDataTables( k[PathCategory( FinQuiver( "q(s,t)[a:s-&gt;t]" ) )] );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">C := PreSheaves( A : check_admissibility := true, FinalizeCategory := false );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">AddExactStructureFromAbelianCategory( C );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">AddDeflationFromSomeExactProjectiveObject( C, { cat, objX } -&gt; EpimorphismFromProjectiveCoverObject( objX ) );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">AddInflationIntoSomeExactInjectiveObject( C, { cat, objX } -&gt; MonomorphismIntoInjectiveEnvelopeObject( objX ) );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Finalize( C );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput"># The two quotients kill different indecomposables for the A2 quiver.</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">L := StableCategoryByClassOfLiftingObjects( C, EpimorphismFromProjectiveCoverObject );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">J := StableCategoryByClassOfColiftingObjects( C, MonomorphismIntoInjectiveEnvelopeObject );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">projectives := IndecomposableProjectiveObjects( C );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">injectives := IndecomposableInjectiveObjects( C );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ForAll( projectives, M -&gt; IsZeroForObjects( M / L ) );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">ForAll( injectives, M -&gt; IsZeroForObjects( M / J ) );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Number( projectives, M -&gt; IsZeroForObjects( M / J ) ) = 1;</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Number( injectives, M -&gt; IsZeroForObjects( M / L ) ) = 1;</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput"># No Frobenius assumption. Compare the installed systems with the callbacks.</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">R := StableCategoryByClassOfLiftingObjects( C );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Q := StableCategoryByClassOfColiftingObjects( C );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Assert( 0, ForAll( Concatenation( projectives, injectives ), objX -&gt;</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    IsZeroForObjects( objX / R ) = IsZeroForObjects( objX / L ) and</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    IsZeroForObjects( objX / Q ) = IsZeroForObjects( objX / J ) and</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    IsLiftingObject( objX ) = IsExactProjectiveObject( objX ) and</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    IsColiftingObject( objX ) = IsExactInjectiveObject( objX ) ) );;</span>
+</pre></div>
+
+<p><a id="X862B46B37C751BC6" name="X862B46B37C751BC6"></a></p>
+
+<h4>11.6 <span class="Heading">Dual Numbers</span></h4>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "StableCategories", false );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput"># The simple module over Q[x]/(x^2) has trivial loop action.</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">k := HomalgFieldOfRationals( );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">q := FinQuiver( "q(o)[x:o-&gt;o]" );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">B := k[PathCategory( q )];;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">A := AlgebroidFromDataTables( B / [ B.x^2 ] );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">C := PreSheaves( A : check_admissibility := true );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">V := 1 / Target( C );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">M := CreatePreSheafByValues( C, Pair( [ V ], [ ZeroMorphism( V, V ) ] ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">i := MonomorphismIntoInjectiveEnvelopeObject;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">p := EpimorphismFromProjectiveCoverObject;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">S := StableCategoryOfFrobeniusCategory( C, i, p );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">objX := M / S;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">P := Source( p( M ) ) / S;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">f := IdentityMorphism( objX );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">not IsZeroForMorphisms( f );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsZeroForObjects( P );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsCongruentForMorphisms( ShiftOfMorphism( f ), IdentityMorphism( ShiftOfObject( objX ) ) );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsCongruentForMorphisms( InverseShiftOfMorphism( f ), IdentityMorphism( InverseShiftOfObject( objX ) ) );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">for a in [ -2, 0, 2 ] do</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, IsCongruentForMorphisms( ShiftOfMorphismByInteger( f, a ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        IdentityMorphism( ShiftOfObjectByInteger( objX, a ) ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">od;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsZeroForObjects( StandardConeObject( f ) );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsWellDefined( MorphismIntoStandardConeObject( f ) );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsWellDefined( MorphismFromStandardConeObject( f ) );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Length( BasisOfExternalHom( objX, objX ) ) = 1;</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsZeroForObjects( HomomorphismStructureOnObjects( objX, P ) );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsWellDefined( HomomorphismStructureOnMorphisms( f, f ) );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">T := DirectSum( [ M, Source( p( M ) ) ] ) / S;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">for u in [ [ UnitOfShiftAdjunction( T ), InverseOfUnitOfShiftAdjunction( T ) ],</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">           [ InverseOfCounitOfShiftAdjunction( T ), CounitOfShiftAdjunction( T ) ] ] do</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, IsCongruentForMorphisms( PreCompose( u ), IdentityMorphism( T ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, IsCongruentForMorphisms( PreCompose( Reversed( u ) ), IdentityMorphism( Target( u[1] ) ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">od;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">L := StableCategoryByClassOfLiftingObjects( C, p );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">J := StableCategoryByClassOfColiftingObjects( C, i );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">for a in [ L, J ] do</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, IsZeroForMorphisms( i( M ) / a ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, not IsZeroForObjects( M / a ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, Length( BasisOfExternalHom( M / a, M / a ) ) = 1 );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">od;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput"># A square commuting only in the quotient. The left edge is zero</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput"># and the right edge is the identity on the projective.</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">a := i( M ) / S;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">b := ZeroMorphism( objX, objX );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">v := MorphismBetweenStandardConeObjects( a, b, IdentityMorphism( Target( a ) ), a );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsWellDefined( v );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsZeroForMorphisms( v );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">not IsZeroForObjects( StandardConeObject( a ) );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">not IsZeroForObjects( StandardConeObject( b ) );</span>
+true
+</pre></div>
+
+<p><a id="X821CA82A841949C1" name="X821CA82A841949C1"></a></p>
+
+<h4>11.7 <span class="Heading">Free Presentations</span></h4>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "FreydCategoriesForCAP", false );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "StableCategories", false );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">k := HomalgFieldOfRationals( );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">eq := IsCongruentForMorphisms;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput"># Compare independently constructed representatives. Only the quotient</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput"># should kill the map, and only when its witness equation is imposed.</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">check := function ( f, native, kill, model, equivalence )</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    local side, S, F, g, l, r, q, v;</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, IsWellDefined( f ) and not IsZeroForMorphisms( f ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, IsWellDefined( native ) and IsZeroForMorphisms( native ) = kill );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    for side in [ "colifting", "lifting" ] do</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        S := model( V, side );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        F := equivalence( S );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        g := f / S;</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        Assert( 0, IsWellDefined( g ) and IsZeroForMorphisms( g ) = kill );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        # Test the quotient in the range of the Hom structure as well.</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        q := StableHomProjection( Source( g ), Target( g ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        v := InterpretMorphismAsMorphismFromDistinguishedObjectToHomomorphismStructure( f );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        Assert( 0, IsZeroForMorphisms( PreCompose( v, q ) ) = kill );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        Assert( 0, not IsZeroForObjects( Source( g ) ) and not IsZeroForObjects( Target( g ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        Assert( 0, eq( F( g ), native ) and eq( InverseForMorphisms( F )( native ), g ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    od;</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    if kill then</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        l := WitnessForBeingLiftableAlongMorphismFromLiftingObject( f );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        r := WitnessForBeingColiftableAlongMorphismToColiftingObject( f );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        Assert( 0, eq( PreCompose( l, MorphismFromLiftingObject( Target( f ) ) ), f ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        Assert( 0, eq( PreCompose( MorphismToColiftingObject( Source( f ) ), r ), f ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    fi;</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">end;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput"># Freyd square. GAP writes paths in traversal order.</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">B := k[PathCategory( FinQuiver( "fr(r,m,s,n)[a:r-&gt;m,b:s-&gt;n,u:r-&gt;s,v:m-&gt;n,w:m-&gt;s]" ) )];;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">for kill in [ true, false ] do</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    relations := [ B.a * B.v - B.u * B.b ];</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    if kill then</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        relations := Concatenation( relations, [ B.v - B.w * B.b ] );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    fi;</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    A := AlgebroidFromDataTables( B / relations );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    V := AdditiveClosure( A );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    a := A.a / V; b := A.b / V;</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    u := A.u / V; v := A.v / V; w := A.w / V;</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, not IsZeroForMorphisms( v ) and eq( v, PreCompose( w, b ) ) = kill );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, not eq( u, PreCompose( a, w ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    C := FreydPresentationCategory( V );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    arrow := a -&gt; CreatePreSheafByValues( C, Pair( [ Source( a ), Target( a ) ], [ a ] ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    objX := arrow( a );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Y := arrow( b );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    f := CreatePreSheafMorphismByValues( C, objX, [ u, v ], Y );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    native := FreydCategoryMorphism( FreydCategoryObject( a ), v, FreydCategoryObject( b ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    check( f, native, kill, FreydCategoryAsStableCategory, StableFreydEquivalence );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    if kill then</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        Assert( 0, eq( WitnessForBeingCongruentToZero( native ), w ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    fi;</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">od;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput"># Adelman ladder. Neither diagonal alone accounts for v.</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">B := k[PathCategory( FinQuiver( Concatenation(</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    "ad(r,m,n,s,t,p)[a:r-&gt;m,b:m-&gt;n,c:s-&gt;t,d:t-&gt;p,",</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    "u:r-&gt;s,v:m-&gt;t,w:n-&gt;p,x:m-&gt;s,y:n-&gt;t]" ) ) )];;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">for kill in [ true, false ] do</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    relations := [ B.a * B.v - B.u * B.c, B.b * B.w - B.v * B.d ];</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    if kill then</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        relations := Concatenation( relations, [ B.v - B.x * B.c - B.b * B.y ] );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    fi;</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    A := AlgebroidFromDataTables( B / relations );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    V := AdditiveClosure( A );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    a := A.a / V; b := A.b / V; c := A.c / V; d := A.d / V;</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    u := A.u / V; v := A.v / V; w := A.w / V;</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    x := A.x / V; y := A.y / V;</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, not IsZeroForMorphisms( v ) and eq( v, PreCompose( x, c ) + PreCompose( b, y ) ) = kill );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, not IsLiftable( v, c ) and not IsColiftable( b, v ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, not IsZeroForMorphisms( PreCompose( a, b ) ) and</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        not IsZeroForMorphisms( PreCompose( c, d ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    C := AdelmanPresentationCategory( V );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    pair := { a, b } -&gt; CreatePreSheafByValues( C,</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        Pair( [ Source( a ), Target( a ), Target( b ) ], [ a, b ] ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    objX := pair( a, b );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Y := pair( c, d );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    f := CreatePreSheafMorphismByValues( C, objX, [ u, v, w ], Y );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    native := AdelmanCategoryMorphism( AdelmanCategoryObject( a, b ), v, AdelmanCategoryObject( c, d ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    check( f, native, kill, AdelmanCategoryAsStableCategory, StableAdelmanEquivalence );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    if kill then</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        witnesses := WitnessPairForBeingCongruentToZero( native );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        Assert( 0, eq( witnesses[1], x ) and eq( witnesses[2], y ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    fi;</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">od;</span>
+</pre></div>
+
+<p><a id="X851284227F1132EA" name="X851284227F1132EA"></a></p>
+
+<h4>11.8 <span class="Heading">Freyd</span></h4>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "FreydCategoriesForCAP", false );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "StableCategories", false );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">V := MatrixCategory( HomalgFieldOfRationals( ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">S := FreydCategoryAsStableCategory( V, "lifting" );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">T := FreydCategoryAsStableCategory( V );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">C := AmbientCategory( S );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsIdenticalObj( C, AmbientCategory( T ) );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">arrow := a -&gt; CreatePreSheafByValues( C, Pair( [ Source( a ), Target( a ) ], [ a ] ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">square := { objX, u, v, Y } -&gt; CreatePreSheafMorphismByValues( C, objX, [ u, v ], Y );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">eq := IsCongruentForMorphisms;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput"># The rank-one endomorphism of k^2 presents a one-dimensional cokernel.</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">U := 1 / V;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">id := IdentityMorphism( U );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">z := ZeroMorphism( U, U );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">a := MorphismBetweenDirectSums( [ [ id, z ], [ z, z ] ] );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">objX := arrow( a );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">f := square( objX, IdentityMorphism( Source( a ) ), a, objX );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">g := IdentityMorphism( objX );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsWellDefined( objX ) and IsWellDefined( f ) and not IsZeroForMorphisms( f );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">p := MorphismFromLiftingObject( objX );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">q := MorphismToColiftingObject( objX );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsWellDefined( p ) and IsWellDefined( q );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsLiftingObject( Source( p ) ) and IsColiftingObject( Target( q ) );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">not IsLiftingObject( objX ) and not IsColiftingObject( objX );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">eq( PreCompose( WitnessForBeingLiftableAlongMorphismFromLiftingObject( f ), p ), f );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">eq( PreCompose( q, WitnessForBeingColiftableAlongMorphismToColiftingObject( f ) ), f );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">eq( PreCompose( LiftingMorphism( f ), p ), PreCompose( p, f ) );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">eq( PreCompose( q, ColiftingMorphism( f ) ), PreCompose( f, q ) );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Y := arrow( ZeroMorphism( U, U ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">b := square( objX, ZeroMorphism( Source( a ), U ), ProjectionInFactorOfDirectSum( [ U, U ], 2 ), Y );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsWellDefined( b ) and not IsZeroForMorphisms( b / S );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Assert( 0, eq( PreCompose( LiftingMorphismWithGivenLiftingObjects( LiftingObject( objX ), b, LiftingObject( Y ) ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    MorphismFromLiftingObject( Y ) ), PreCompose( p, b ) ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Assert( 0, eq( PreCompose( q, ColiftingMorphismWithGivenColiftingObjects( ColiftingObject( objX ), b, ColiftingObject( Y ) ) ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    PreCompose( b, MorphismToColiftingObject( Y ) ) ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">eq( Opposite( p ), MorphismToColiftingObject( Opposite( objX ) ) );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">eq( Opposite( q ), MorphismFromLiftingObject( Opposite( objX ) ) );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">for H in [ S, T ] do</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, Length( BasisOfExternalHom( objX / H, objX / H ) ) = 1 );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, IsZeroForMorphisms( f / H ) and not IsZeroForMorphisms( g / H ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, eq( (g + f) / H, g / H ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    F := StableFreydEquivalence( H );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    G := InverseForMorphisms( F );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, IsIdenticalObj( InverseForMorphisms( G ), F ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, eq( F( PreCompose( (g + f) / H, b / H ) ), PreCompose( F( (g + f) / H ), F( b / H ) ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    for w in [ f, g, g + f, b ] do</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        h := F( w / H );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        Assert( 0, IsWellDefined( h ) and IsZeroForMorphisms( h ) = IsZeroForMorphisms( w / T ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        Assert( 0, eq( G( h ), w / H ) and eq( F( G( h ) ), h ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    od;</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">od;</span>
+</pre></div>
+
+<p><a id="X80015C78876B4F1E" name="X80015C78876B4F1E"></a></p>
+
+<h4>11.9 <span class="Heading">Hom</span></h4>
+
+
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "StableCategories", false );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">k := HomalgFieldOfRationals( );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">B := k[PathCategory( FinQuiver( "stableHom(o)[x:o-&gt;o]" ) )];;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">A := AlgebroidFromDataTables( B / [ B.x^2 ] );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">C := PreSheaves( A : check_admissibility := true, FinalizeCategory := false );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">AddExactStructureFromAbelianCategory( C );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">AddFrobeniusStructure( C, MonomorphismIntoInjectiveEnvelopeObject, EpimorphismFromProjectiveCoverObject );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Finalize( C );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">V := 1 / Target( C );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">M := CreatePreSheafByValues( C, Pair( [ V ], [ ZeroMorphism( V, V ) ] ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">P := Source( DeflationFromSomeExactProjectiveObject( M ) );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">objZ := DirectSum( [ M, P ] );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">i := InjectionOfCofactorOfDirectSum( [ M, P ], 1 );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">p := ProjectionInFactorOfDirectSum( [ M, P ], 1 );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">e := PreCompose( p, i );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">eq := IsCongruentForMorphisms;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">encode := InterpretMorphismAsMorphismFromDistinguishedObjectToHomomorphismStructure;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">decode := InterpretMorphismFromDistinguishedObjectToHomomorphismStructureAsMorphism;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Length( BasisOfExternalHom( objZ, objZ ) ) = 5 and not eq( e, IdentityMorphism( objZ ) );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">for S in [ StableCategoryByClassOfLiftingObjects( C ), StableCategoryByClassOfColiftingObjects( C ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">           StableCategoryOfFrobeniusCategory( C ) ] do</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    objX := objZ / S;</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Y := M / S;</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    q := StableHomProjection( objX, objX );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    r := StableHomRelation( objX, objX );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, IsEpimorphism( q ) and IsZeroForMorphisms( PreCompose( r, q ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, IsEqualForObjects( Target( q ), HomomorphismStructureOnObjects( objX, objX ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, Length( BasisOfExternalHom( objX, objX ) ) = 1 );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    v := encode( e / S );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, eq( v, encode( IdentityMorphism( objX ) ) ) and eq( v, PreCompose( encode( e ), q ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, eq( decode( objX, objX, v ), e / S ) and eq( encode( decode( objX, objX, v ) ), v ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    # Contravariance in the first variable and covariance in the second.</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    f := i / S;</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    g := p / S;</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    h := HomomorphismStructureOnMorphisms( f, g );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, eq( PreCompose( q, h ), PreCompose( HomomorphismStructureOnMorphisms( i, p ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        StableHomProjection( Y, Y ) ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, eq( PreCompose( v, h ), encode( IdentityMorphism( Y ) ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">    Assert( 0, eq( PreCompose( h, HomomorphismStructureOnMorphisms( g, f ) ),</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">        IdentityMorphism( Target( q ) ) ) );</span>
+<span class="GAPprompt">&gt;</span> <span class="GAPinput">od;</span>
+</pre></div>
+
+
+<div class="chlinkprevnextbot">&nbsp;<a href="chap0.html">[Top of Book]</a>&nbsp;  <a href="chap0.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap10.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chapInd.html">[Next Chapter]</a>&nbsp;  </div>
+
+
+<div class="chlinkbot"><span class="chlink1">Goto Chapter: </span><a href="chap0.html">Top</a>  <a href="chap1.html">1</a>  <a href="chap2.html">2</a>  <a href="chap3.html">3</a>  <a href="chap4.html">4</a>  <a href="chap5.html">5</a>  <a href="chap6.html">6</a>  <a href="chap7.html">7</a>  <a href="chap8.html">8</a>  <a href="chap9.html">9</a>  <a href="chap10.html">10</a>  <a href="chap11.html">11</a>  <a href="chapInd.html">Ind</a>  </div>
+
+<hr />
+<p class="foot">generated by <a href="https://www.math.rwth-aachen.de/~Frank.Luebeck/GAPDoc">GAPDoc2HTML</a></p>
+</body>
+</html>

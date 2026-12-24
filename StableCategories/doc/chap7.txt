@@ -1,0 +1,154 @@
+  
+  [1X7 [33X[0;0YBounded cochain complexes[133X[101X
+  
+  
+  [1X7.1 [33X[0;0YThe degreewise split exact structure[133X[101X
+  
+  [33X[0;0YWe  illustrate  Theorem  3.29  of  the thesis and then compare the triangles
+  computed  in the two models. A bounded cochain complex [23XT[123X has maps [23Xd^n:T^n\to
+  T^{n+1}[123X  with [23Xd^n d^{n+1}=0[123X, and only finitely many nonzero terms. A cochain
+  map  commutes with all differentials. We take conflations to be sequences of
+  cochain  maps  that split in every degree. For each adjacent pair of degrees
+  this gives a diagram with split rows.[133X
+  
+  [33X[0;0YThe  rows  are split conflations in the base category. The vertical maps are
+  the  differentials.  The splittings need not commute with the differentials.
+  The  homotopy category identifies two maps if their difference is a boundary
+  [23Xd_X  h+h  d_Y[123X  for a family [23Xh^n:X^n\to Y^{n-1}[123X. A complex is contractible if
+  its identity is a boundary.[133X
+  
+  
+  [1X7.2 [33X[0;0YContractible approximations[133X[101X
+  
+  [33X[0;0YUse  finite  bounds  and  a base for which the component split tests and the
+  required  kernels,  cokernels  and  lifts of complexes are computable. For a
+  complex  [23XT[123X,  the  chosen contractible complexes are [23XI(T)^n=T^{n+1}\oplus T^n[123X
+  and  [23XP(T)^n=T^n\oplus  T^{n-1}[123X.  Both differentials send [23X(a,b)[123X to [23X(0,a)[123X. The
+  inflation   is   [23Xt\mapsto(d^n(t),t)[123X   and   the  deflation  is  [23X(a,b)\mapsto
+  a+d^{n-1}(b)[123X.[133X
+  
+  [33X[0;0YThe  contractible  approximations are cochain maps. Project to T on the left
+  and  include T on the right. Each [23Xp^n[123X has the section [23Xa\mapsto(a,0)[123X and each
+  [23Xi^n[123X  has  the  retraction  [23X(a,b)\mapsto  b[123X.  The  homotopy [23X(a,b)\mapsto(b,0)[123X
+  contracts both approximations. A map out of [23XP(T)[123X is determined by its values
+  on  the  first  summands and a map into [23XI(T)[123X by its components in the second
+  summands.  These components lift or extend using degreewise splittings. Thus
+  [23XP(T)[123X   is  projective  and  [23XI(T)[123X  is  injective.  Writing  [23XB^n=T^{n-1}[123X  with
+  differential   [23X-d_T^{n-1}[123X   gives  [23XP(T)=I(B)[123X  on  terms  and  differentials.
+  Consequently  both  types  are projective-injective. Their retracts give all
+  projectives and all injectives.[133X
+  
+  [33X[0;0YLoading     both     StableCategories    and    ComplexesCategories    makes
+  [10XAddDegreewiseSplitExactStructure[110X  available.  On  a  fresh  base category [10XC[110X,
+  construct its cochain category before the homotopy category, since the first
+  call  caches the result. In [11Xexamples/Cochains.g[111X take [10XC[110X to be the category of
+  modules  over  the  dual  numbers.  Loading  HomotopyCategories  also  loads
+  ComplexesCategories.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "FunctorCategories", false );;[127X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "StableCategories", false );;[127X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "HomotopyCategories", false );;[127X[104X
+    [4X[25Xgap>[125X [27Xk := HomalgFieldOfRationals( );;[127X[104X
+    [4X[25Xgap>[125X [27XB := k[PathCategory( FinQuiver( "cochainManual(v)[x:v->v]" ) )];;[127X[104X
+    [4X[25Xgap>[125X [27XA := AlgebroidFromDataTables( B / [ B.x^2 ] );;[127X[104X
+    [4X[25Xgap>[125X [27XC := PreSheaves( A : check_admissibility := true );;[127X[104X
+    [4X[25Xgap>[125X [27XD := ComplexesCategoryByCochains( C : FinalizeCategory := false );;[127X[104X
+    [4X[25Xgap>[125X [27XAddDegreewiseSplitExactStructure( D );[127X[104X
+    [4X[25Xgap>[125X [27XFinalize( D );;[127X[104X
+    [4X[25Xgap>[125X [27XS := StableCategoryOfFrobeniusCategory( D );;[127X[104X
+    [4X[25Xgap>[125X [27XK := HomotopyCategoryByCochains( C );;[127X[104X
+    [4X[25Xgap>[125X [27XIsIdenticalObj( AmbientCategory( K ), D );[127X[104X
+    [4X[28Xtrue[128X[104X
+  [4X[32X[104X
+  
+  
+  [1X7.2-1 [33X[0;0YA map invisible on cohomology[133X[101X
+  
+  [33X[0;0YLet  [23XM[123X  be the simple module and [23XP[123X the regular module over the dual numbers.
+  Composing  a  projection  onto  [23XM[123X  with  an  inclusion  of  [23XM[123X  into  [23XP[123X gives
+  multiplication  by  [23Xx[123X  up  to  a  nonzero  scalar. Form the two-term complex
+  [23XT=(P\to P)[123X in degrees zero and one.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XV := 1 / Target( C );;[127X[104X
+    [4X[25Xgap>[125X [27XM := CreatePreSheafByValues( C, Pair( [ V ], [ ZeroMorphism( V, V ) ] ) );;[127X[104X
+    [4X[25Xgap>[125X [27XP := IndecomposableProjectiveObjects( C )[1];;[127X[104X
+    [4X[25Xgap>[125X [27Xtop := BasisOfExternalHom( P, M )[1];;[127X[104X
+    [4X[25Xgap>[125X [27Xsocle := BasisOfExternalHom( M, P )[1];;[127X[104X
+    [4X[25Xgap>[125X [27Xx := PreCompose( top, socle );;[127X[104X
+    [4X[25Xgap>[125X [27XT := CreateComplex( D, [ x ], 0 );;[127X[104X
+    [4X[25Xgap>[125X [27Xf := CreateComplexMorphism( D, T, [ x, x ], 0, T );;[127X[104X
+    [4X[25Xgap>[125X [27Xg := CreateComplexMorphism( D, T, [ x, ZeroMorphism( P, P ) ], 0, T );;[127X[104X
+    [4X[25Xgap>[125X [27XForAll( [ 0, 1 ], n -> IsZeroForMorphisms( CohomologyFunctorialAt( g, n ) ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27X[ IsZeroForMorphisms( f / S ), IsZeroForMorphisms( g / S ) ];[127X[104X
+    [4X[28X[ true, false ][128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YThe  map  [23Xf=(x,x)[123X  is  a  boundary  with  [23Xh^1=1_P[123X.  It  factors through both
+  contractible  approximations.  The  map [23Xg=(x,0)[123X acts trivially on cohomology
+  but  cannot  be  a  boundary,  since multiplication by [23Xx[123X commutes with every
+  endomorphism  of  [23XP[123X.  The  endomorphism  space  has  dimension  three before
+  quotienting    and   dimension   two   in   both   quotients.   The   script
+  [11Xtst/BoundedCochains.tst[111X  also  verifies the homotopies and the comparison of
+  cones.[133X
+  
+  
+  [1X7.3 [33X[0;0YFrom the pushout to the mapping cone[133X[101X
+  
+  [33X[0;0YUse  the  signed  shift  [23XT[1]^n=T^{n+1}[123X  with  differential  [23X-d^{n+1}[123X. For a
+  cochain  map  [23Xg:T\to T[123X, order the terms of its mapping cone as [23XT^{n+1}\oplus
+  T^n[123X  with  differential  [23X(a,y)\mapsto(-d^{n+1}(a),g^{n+1}(a)+d^n(y))[123X.  Write
+  [23X\sigma:\Sigma  T\to  T[1][123X  for the comparison. The map [23X(a,b)\mapsto a-d^n(b)[123X
+  identifies  the  cokernel  of  the inflation with the signed shift. Together
+  with  the  identity on the target of [23Xg[123X, it induces an isomorphism [23XU[123X from the
+  exact  pushout  to  the mapping cone by [23X((a,b),y)\mapsto(a-d^n(b),g^n(b)+y)[123X.
+  The example verifies both triangle squares as equalities of cochain maps.[133X
+  
+  [33X[0;0YThe  comparison U takes the pushout to the mapping cone. It fixes the target
+  and induces the signed shift comparison sigma. Here [23Xj(y)=(0,y)[123X and [23Xq(a,y)=a[123X.
+  The formula for [23XU[123X is well defined because the two descriptions of a point in
+  the  pushout,  via [23Xi_T(t)[123X and via [23Xg(t)[123X, both give [23X(0,g(t))[123X. An inverse sends
+  [23X(a,y)[123X to the class of [23X((a,0),y)[123X.[133X
+  
+  
+  [1X7.4 [33X[0;0YThe triangulated equivalence[133X[101X
+  
+  [33X[0;0YWith  [23XS[123X  and  [23XK[123X constructed above, the following CAP functors act by keeping
+  the underlying cochain complexes and cochain maps.[133X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XF := StableHomotopyEquivalence( S );;[127X[104X
+    [4X[25Xgap>[125X [27XG := InverseForMorphisms( F );;[127X[104X
+    [4X[25Xgap>[125X [27Xeta := CommutativityNaturalTransformationWithShiftFunctor( F );;[127X[104X
+    [4X[25Xgap>[125X [27Xeps := CommutativityNaturalTransformationWithShiftFunctor( G );;[127X[104X
+    [4X[25Xgap>[125X [27XTF := ExtendFunctorToCategoryOfTriangles( F );;[127X[104X
+    [4X[25Xgap>[125X [27XTG := ExtendFunctorToCategoryOfTriangles( G );;[127X[104X
+    [4X[25Xgap>[125X [27XIsCongruentForMorphisms( F( g / S ), g / K );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XIsCongruentForMorphisms( G( g / K ), g / S );[127X[104X
+    [4X[28Xtrue[128X[104X
+  [4X[32X[104X
+  
+  [33X[0;0YA  map  through  a contractible complex is null-homotopic. Conversely, given
+  [23Xf^n=d_X^n      h^{n+1}+h^n      d_Y^{n-1}[123X,     the     maps     [23X(a,b)\mapsto
+  h^{n+1}(a)+d_Y^{n-1}(h^n(b))[123X define a cochain map from [23XI(X)[123X to [23XY[123X extending [23Xf[123X
+  along  the  inflation  of  [23XX[123X.  Thus both quotients identify exactly the same
+  maps, so the functors are mutually inverse.[133X
+  
+  [33X[0;0YThe    component    [23X\eta_X:F(\Sigma    X)\to    F(X)[1][123X    is   induced   by
+  [23Xr_X^n(a,b)=a-d_X^n(b)[123X. It is natural because a cochain map commutes with the
+  differentials.  The  reverse  comparison  [23XG(Y[1])\to\Sigma G(Y)[123X descends the
+  cokernel  projection  along [23Xr_Y[123X. Consequently the comparisons cancel on each
+  round  trip.  On  a  triangle with last arrow [23Xc:Z\to\Sigma X[123X, the functor on
+  triangles  uses  [23XF(c)\eta_X[123X.  The  pushout  comparison  above  works for any
+  cochain  map  in  place  of [23Xg[123X, identifying this triangle with a mapping cone
+  triangle. The example checks the two transported triangles explicitly.[133X
+  
+  [33X[0;0YAfter  applying  F,  the  comparison  on  the third object is U and the last
+  comparison  is  the  natural  shift  isomorphism  eta. The top row becomes a
+  triangle  in  the  homotopy  category  after postcomposing its last map with
+  [23X\eta_X[123X. The diagram then exhibits its isomorphism to a standard mapping cone
+  triangle.[133X
+  

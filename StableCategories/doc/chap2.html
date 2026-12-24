@@ -5,7 +5,7 @@
 
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
 <head>
-<title>GAP (StableCategories) - Chapter 2: Lifting and Colifting systems</title>
+<title>GAP (StableCategories) - Chapter 2: Computable exact categories</title>
 <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
 <meta name="generator" content="GAPDoc2HTML" />
 <link rel="stylesheet" type="text/css" href="manual.css" />
@@ -15,273 +15,187 @@
 <body class="chap2"  onload="jscontent()">
 
 
-<div class="chlinktop"><span class="chlink1">Goto Chapter: </span><a href="chap0.html">Top</a>  <a href="chap1.html">1</a>  <a href="chap2.html">2</a>  <a href="chap3.html">3</a>  <a href="chap4.html">4</a>  <a href="chapInd.html">Ind</a>  </div>
+<div class="chlinktop"><span class="chlink1">Goto Chapter: </span><a href="chap0.html">Top</a>  <a href="chap1.html">1</a>  <a href="chap2.html">2</a>  <a href="chap3.html">3</a>  <a href="chap4.html">4</a>  <a href="chap5.html">5</a>  <a href="chap6.html">6</a>  <a href="chap7.html">7</a>  <a href="chap8.html">8</a>  <a href="chap9.html">9</a>  <a href="chap10.html">10</a>  <a href="chap11.html">11</a>  <a href="chapInd.html">Ind</a>  </div>
 
 <div class="chlinkprevnexttop">&nbsp;<a href="chap0.html">[Top of Book]</a>&nbsp;  <a href="chap0.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap1.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chap3.html">[Next Chapter]</a>&nbsp;  </div>
 
 <p id="mathjaxlink" class="pcenter"><a href="chap2_mj.html">[MathJax on]</a></p>
-<p><a id="X7962FB67785B8E60" name="X7962FB67785B8E60"></a></p>
-<div class="ChapSects"><a href="chap2.html#X7962FB67785B8E60">2 <span class="Heading">Lifting and Colifting systems</span></a>
-<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap2.html#X7F8905E27A9B84E2">2.1 <span class="Heading">Systems of lifting objects</span></a>
-</span>
-<div class="ContSSBlock">
-<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap2.html#X7F5E79427F0B733E">2.1-1 IsLiftingObject</a></span>
-<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap2.html#X83010A6081D0CF64">2.1-2 LiftingObject</a></span>
-<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap2.html#X7F9A22EC8404FAD7">2.1-3 MorphismFromLiftingObject</a></span>
-<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap2.html#X86A2476280248CF1">2.1-4 MorphismFromLiftingObjectWithGivenLiftingObject</a></span>
-<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap2.html#X87781E0A86143070">2.1-5 SectionOfMorphismFromLiftingObjectWithGivenLiftingObject</a></span>
-<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap2.html#X86039B8F7E01B6F1">2.1-6 SectionOfMorphismFromLiftingObject</a></span>
-<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap2.html#X7A336A3081B06CD6">2.1-7 LiftingMorphismWithGivenLiftingObjects</a></span>
-<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap2.html#X83D7411579DD1A24">2.1-8 LiftingMorphism</a></span>
-<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap2.html#X7B86DA8785162F39">2.1-9 IsLiftableAlongMorphismFromLiftingObject</a></span>
-<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap2.html#X7B28DE0986A9AF1C">2.1-10 WitnessForBeingLiftableAlongMorphismFromLiftingObject</a></span>
-</div></div>
-<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap2.html#X7FFFE70F85F5D78B">2.2 <span class="Heading">Systems of colifting objects</span></a>
-</span>
-<div class="ContSSBlock">
-<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap2.html#X7D9ABDF987324823">2.2-1 IsColiftingObject</a></span>
-<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap2.html#X8284D2047F61587A">2.2-2 ColiftingObject</a></span>
-<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap2.html#X861B2E0A7F608C18">2.2-3 MorphismToColiftingObject</a></span>
-<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap2.html#X84C9595178285765">2.2-4 MorphismToColiftingObjectWithGivenColiftingObject</a></span>
-<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap2.html#X7F794AF47E32AB25">2.2-5 RetractionOfMorphismToColiftingObjectWithGivenColiftingObject</a></span>
-<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap2.html#X7F2F93B27EC37B0B">2.2-6 RetractionOfMorphismToColiftingObject</a></span>
-<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap2.html#X7EAFD4A987677C52">2.2-7 ColiftingMorphismWithGivenColiftingObjects</a></span>
-<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap2.html#X8687F652860FC7A1">2.2-8 ColiftingMorphism</a></span>
-<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap2.html#X846C71BE7EEF2A1B">2.2-9 IsColiftableAlongMorphismToColiftingObject</a></span>
-<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap2.html#X7834AF28855A853F">2.2-10 WitnessForBeingColiftableAlongMorphismToColiftingObject</a></span>
-</div></div>
-<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap2.html#X7CCB94F57BF99801">2.3 <span class="Heading">Examples for systems of colifting objects</span></a>
+<p><a id="X816CE0EF858EC68A" name="X816CE0EF858EC68A"></a></p>
+<div class="ChapSects"><a href="chap2.html#X816CE0EF858EC68A">2 <span class="Heading">Computable exact categories</span></a>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap2.html#X831E41AA82F16B93">2.1 <span class="Heading">Conflations, inflations and deflations</span></a>
 </span>
 </div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap2.html#X7C2A12507A92CBCE">2.2 <span class="Heading">Recognizing and completing a conflation</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap2.html#X82739F8C81CCD024">2.2-1 <span class="Heading">Universal factorizations</span></a>
+</span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap2.html#X820D09418780B14B">2.3 <span class="Heading">Pullbacks and pushouts</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap2.html#X85CDC5377C4229C8">2.3-1 <span class="Heading">Pulling back a deflation</span></a>
+</span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap2.html#X8313CF147CF43417">2.3-2 <span class="Heading">Pushing out an inflation</span></a>
+</span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap2.html#X83E18D237E924F33">2.3-3 <span class="Heading">Transporting a conflation</span></a>
+</span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap2.html#X7BC106B987CFC020">2.3-4 <span class="Heading">A lifting problem as a splitting problem</span></a>
+</span>
+</div></div>
 </div>
 
-<h3>2 <span class="Heading">Lifting and Colifting systems</span></h3>
+<h3>2 <span class="Heading">Computable exact categories</span></h3>
 
-<p><a id="X7F8905E27A9B84E2" name="X7F8905E27A9B84E2"></a></p>
+<p><a id="X831E41AA82F16B93" name="X831E41AA82F16B93"></a></p>
 
-<h4>2.1 <span class="Heading">Systems of lifting objects</span></h4>
+<h4>2.1 <span class="Heading">Conflations, inflations and deflations</span></h4>
 
-<p>Let <span class="Math">\CC</span> be an additive category. A system of lifting objects in <span class="Math">\CC</span> consists of the following data:</p>
+<p>We now specify which kernel-cokernel pairs are admissible. We follow Definitions 5.20 and 5.21 in Section 5.3 of the thesis.</p>
+
+<p>Let <span class="Math">\mathcal C</span> be additive. An exact structure <span class="Math">\mathcal E</span> selects kernel-cokernel pairs</p>
+
+<p class="pcenter">A \mathop{\longrightarrow}^{j} B \mathop{\longrightarrow}^{e} D.</p>
+
+<p>Such a pair is a <em>conflation</em>. Its first map is an <em>inflation</em> and its second a <em>deflation</em>. Thus <span class="Math">j</span> is a kernel of <span class="Math">e</span> and <span class="Math">e</span> is a cokernel of <span class="Math">j</span>. This formulation only requires kernels and cokernels for the indicated maps.</p>
+
+<p>A pushout of two maps with common source completes them to a commutative square through which every other such completion factors uniquely. A pullback, also called a fiber product, is the dual construction for two maps with common target. The seven axioms in the thesis can be read as follows.</p>
 
 
 <ul>
-<li><p>A distinguished class <span class="Math">\LL</span> of objects.</p>
+<li><p>E1. A pair isomorphic to a conflation is a conflation.</p>
 
 </li>
-<li><p>Every object <span class="Math">A</span> is equipped with a distinguished object <span class="Math">L_A</span> in <span class="Math">\LL</span> and a distinguished morphism <span class="Math">\ell_A:L_A \to A</span>. Furthermore, if <span class="Math">A</span> belongs to <span class="Math">\LL</span>, then <span class="Math">\ell_A</span> is a split-epimorphism.</p>
+<li><p>E2. Composites of inflations are inflations, and composites of deflations are deflations.</p>
 
 </li>
-<li><p>For every morphism <span class="Math">\alpha:A\to B</span>, there exists a morphism <span class="Math">L_{\alpha}</span> with <span class="Math">\comp{L_\alpha}{\ell_B} \sim \comp{\ell_A}{\alpha}</span>, i.e., we get a commutative diagram:</p>
+<li><p>E3. The canonical inclusion and projection <span class="Math">A\to A\oplus D\to D</span> form a conflation.</p>
 
 </li>
-</ul>
-<p><a id="X7F5E79427F0B733E" name="X7F5E79427F0B733E"></a></p>
-
-<h5>2.1-1 IsLiftingObject</h5>
-
-<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; IsLiftingObject</code>( <var class="Arg">A</var> )</td><td class="tdright">(&nbsp;property&nbsp;)</td></tr></table></div>
-<p>Returns: <code class="keyw">true</code> or <code class="keyw">false</code></p>
-
-<p>The argument is an object <span class="Math">A</span>. The output is whether or not <span class="Math">A</span> belongs to <span class="Math">\LL</span>.</p>
-
-<p><a id="X83010A6081D0CF64" name="X83010A6081D0CF64"></a></p>
-
-<h5>2.1-2 LiftingObject</h5>
-
-<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; LiftingObject</code>( <var class="Arg">A</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
-<p>Returns: an object in <span class="Math">\LL</span></p>
-
-<p>The argument is an object <span class="Math">A</span>. The output is an object <span class="Math">L_A</span> in <span class="Math">\LL</span>.</p>
-
-<p><a id="X7F9A22EC8404FAD7" name="X7F9A22EC8404FAD7"></a></p>
-
-<h5>2.1-3 MorphismFromLiftingObject</h5>
-
-<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; MorphismFromLiftingObject</code>( <var class="Arg">A</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
-<p>Returns: a morphism <span class="Math">L_A \to A</span></p>
-
-<p>The argument is an object <span class="Math">A</span>. The output is the distinguished morphism <span class="Math">\ell_A:L_A \to A</span> where <span class="Math">L_A=\mathrm{LiftingObject}(A)</span>.</p>
-
-<p><a id="X86A2476280248CF1" name="X86A2476280248CF1"></a></p>
-
-<h5>2.1-4 MorphismFromLiftingObjectWithGivenLiftingObject</h5>
-
-<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; MorphismFromLiftingObjectWithGivenLiftingObject</code>( <var class="Arg">A</var>, <var class="Arg">L_A</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
-<p>Returns: a morphism <span class="Math">L_A \to A</span></p>
-
-<p>The arguments are two objects <span class="Math">A</span> and <span class="Math">L_A=\mathrm{LiftingObject}(A)</span>. The output is the distinguished morphism <span class="Math">\ell_A:L_A \to A</span>.</p>
-
-<p><a id="X87781E0A86143070" name="X87781E0A86143070"></a></p>
-
-<h5>2.1-5 SectionOfMorphismFromLiftingObjectWithGivenLiftingObject</h5>
-
-<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; SectionOfMorphismFromLiftingObjectWithGivenLiftingObject</code>( <var class="Arg">A</var>, <var class="Arg">L_A</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
-<p>Returns: a morphism <span class="Math">A \to L_A</span></p>
-
-<p>The argument is a lifting object <span class="Math">A</span> in <span class="Math">\LL</span> and <span class="Math">L_A=\mathrm{LiftingObject}(A)</span>. The output is a section morphism <span class="Math">s_A:A \to L_A</span> of <span class="Math">\ell_A = \mathrm{MorphismFromLiftingObjectWithGivenLiftingObject}(A,L_A)</span>.</p>
-
-<p><a id="X86039B8F7E01B6F1" name="X86039B8F7E01B6F1"></a></p>
-
-<h5>2.1-6 SectionOfMorphismFromLiftingObject</h5>
-
-<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; SectionOfMorphismFromLiftingObject</code>( <var class="Arg">A</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
-<p>Returns: a morphism <span class="Math">A \to L_A</span></p>
-
-<p>The argument is a lifting object <span class="Math">A</span> in <span class="Math">\LL</span>. The output is a section morphism <span class="Math">s_A:A \to L_A</span> of <span class="Math">\ell_A = \mathrm{MorphismFromLiftingObject}(A)</span>.</p>
-
-<p><a id="X7A336A3081B06CD6" name="X7A336A3081B06CD6"></a></p>
-
-<h5>2.1-7 LiftingMorphismWithGivenLiftingObjects</h5>
-
-<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; LiftingMorphismWithGivenLiftingObjects</code>( <var class="Arg">L_A</var>, <var class="Arg">alpha</var>, <var class="Arg">L_B</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
-<p>Returns: a morphism <span class="Math">L_A \to L_B</span></p>
-
-<p>The arguments are an object <span class="Math">L_A=\mathrm{LiftingObject}(A)</span>, a morphism <span class="Math">\alpha:A \to B</span> and an object <span class="Math">L_B=\mathrm{LiftingObject}(B)</span>. The output is a morphism <span class="Math">L_{\alpha}:L_A \to L_B</span> with <span class="Math">\comp{L_\alpha}{\ell_B} \sim \comp{\ell_A}{\alpha}</span> where <span class="Math">\ell_A=\mathrm{MorphismFromLiftingObject}(A)</span> and <span class="Math">\ell_B=\mathrm{MorphismFromLiftingObject}(B)</span>.</p>
-
-<p><a id="X83D7411579DD1A24" name="X83D7411579DD1A24"></a></p>
-
-<h5>2.1-8 LiftingMorphism</h5>
-
-<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; LiftingMorphism</code>( <var class="Arg">alpha</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
-<p>Returns: a morphism <span class="Math">L_A \to L_B</span></p>
-
-<p>The argument is a morphism <span class="Math">\alpha:A \to B</span>. The output is a morphism <span class="Math">L_{\alpha}:L_A \to L_B</span> with <span class="Math">\comp{L_\alpha}{\ell_B} \sim \comp{\ell_A}{\alpha}</span> where <span class="Math">L_A=\mathrm{LiftingObject}(A)</span>, <span class="Math">L_B=\mathrm{LiftingObject}(B)</span>, <span class="Math">\ell_A=\mathrm{MorphismFromLiftingObject}(A)</span> and <span class="Math">\ell_B=\mathrm{MorphismFromLiftingObject}(B)</span>.</p>
-
-<p><a id="X7B86DA8785162F39" name="X7B86DA8785162F39"></a></p>
-
-<h5>2.1-9 IsLiftableAlongMorphismFromLiftingObject</h5>
-
-<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; IsLiftableAlongMorphismFromLiftingObject</code>( <var class="Arg">alpha</var> )</td><td class="tdright">(&nbsp;property&nbsp;)</td></tr></table></div>
-<p>Returns: <code class="keyw">true</code> or <code class="keyw">false</code></p>
-
-<p>The argument is a morphism <span class="Math">\alpha:A \to B</span>. The output is whether or not <span class="Math">\alpha</span> lifts along <span class="Math">\ell_B: L_B \to B</span> where <span class="Math">\ell_B=\mathrm{MorphismFromLiftingObject}(B)</span>.</p>
-
-<p><a id="X7B28DE0986A9AF1C" name="X7B28DE0986A9AF1C"></a></p>
-
-<h5>2.1-10 WitnessForBeingLiftableAlongMorphismFromLiftingObject</h5>
-
-<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; WitnessForBeingLiftableAlongMorphismFromLiftingObject</code>( <var class="Arg">alpha</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
-<p>Returns: a morphism <span class="Math">\lambda:A \to L_B</span></p>
-
-<p>The argument is a morphism <span class="Math">\alpha:A \to B</span> which lifts along <span class="Math">\ell_B:L_B \to B</span>, where <span class="Math">\ell_B=\mathrm{MorphismFromLiftingObject}(B)</span>. The output is a lift morphism <span class="Math">\lambda:A \to L_B</span> of <span class="Math">\alpha</span> along <span class="Math">\ell_B</span>, i.e., <span class="Math">\comp{\lambda}{\ell_B} \sim \alpha</span>.</p>
-
-<p><a id="X7FFFE70F85F5D78B" name="X7FFFE70F85F5D78B"></a></p>
-
-<h4>2.2 <span class="Heading">Systems of colifting objects</span></h4>
-
-<p>Let <span class="Math">\CC</span> be an additive category. A system of colifting objects in <span class="Math">\CC</span> consists of the following data:</p>
-
-
-<ul>
-<li><p>A distinguished class <span class="Math">\QQ</span> of objects.</p>
+<li><p>E4. Pulling back a deflation along any map to its target is possible and gives a deflation.</p>
 
 </li>
-<li><p>Every object <span class="Math">A</span> is equipped with a distinguished object <span class="Math">Q_A</span> in <span class="Math">\QQ</span> and a distinguished morphism <span class="Math">q_A:A \to Q_A</span>. Furthermore, if <span class="Math">A</span> belongs to <span class="Math">\QQ</span>, then <span class="Math">q_A</span> is a split-monomorphism.</p>
+<li><p>E5. Pushing out an inflation along any map from its source is possible and gives an inflation.</p>
 
 </li>
-<li><p>For every morphism <span class="Math">\alpha:A\to B</span>, there exists a morphism <span class="Math">Q_{\alpha}</span> with <span class="Math">\comp{q_A}{Q_\alpha} \sim \comp{\alpha}{q_B}</span>, i.e., we get a commutative diagram:</p>
+<li><p>E6. If <span class="Math">a</span> has a kernel and <span class="Math">ba</span> is a deflation, then <span class="Math">a</span> is a deflation.</p>
+
+</li>
+<li><p>E7. If <span class="Math">a</span> has a cokernel and <span class="Math">ab</span> is an inflation, then <span class="Math">a</span> is an inflation.</p>
 
 </li>
 </ul>
-<p><a id="X7D9ABDF987324823" name="X7D9ABDF987324823"></a></p>
+<p><a id="X7C2A12507A92CBCE" name="X7C2A12507A92CBCE"></a></p>
 
-<h5>2.2-1 IsColiftingObject</h5>
+<h4>2.2 <span class="Heading">Recognizing and completing a conflation</span></h4>
 
-<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; IsColiftingObject</code>( <var class="Arg">A</var> )</td><td class="tdright">(&nbsp;property&nbsp;)</td></tr></table></div>
-<p>Returns: <code class="keyw">true</code> or <code class="keyw">false</code></p>
+<p>Computability requires algorithms for the existence statements, a decision procedure for conflations and a way to complete either admissible map to a conflation. In <code class="file">examples/Exact.g</code> we work over <span class="Math">R=\mathbf Q[x]/(x^2)</span> with the usual short exact sequences. The simple module <span class="Math">M</span> has a projective cover <span class="Math">e:R\to M</span>. Take its kernel embedding <span class="Math">j</span> and compare the given pair with the two pairs obtained by completing one of its maps.</p>
 
-<p>The argument is an object <span class="Math">A</span>. The output is whether or not <span class="Math">A</span> belongs to <span class="Math">\QQ</span>.</p>
 
-<p><a id="X8284D2047F61587A" name="X8284D2047F61587A"></a></p>
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "FunctorCategories", false );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">LoadPackage( "StableCategories", false );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">k := HomalgFieldOfRationals( );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">B := k[PathCategory( FinQuiver( "exactManual(v)[x:v-&gt;v]" ) )];;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">A := AlgebroidFromDataTables( B / [ B.x^2 ] );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">C := PreSheaves( A : check_admissibility := true, FinalizeCategory := false );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">AddExactStructureFromAbelianCategory( C );</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Finalize( C );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">V := 1 / Target( C );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">M := CreatePreSheafByValues( C, Pair( [ V ], [ ZeroMorphism( V, V ) ] ) );;</span>
+</pre></div>
 
-<h5>2.2-2 ColiftingObject</h5>
+<p>The loop acts by zero on the one-dimensional space <code class="code">V</code>.</p>
 
-<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; ColiftingObject</code>( <var class="Arg">A</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
-<p>Returns: an object in <span class="Math">\QQ</span></p>
 
-<p>The argument is an object <span class="Math">A</span>. The output is an object <span class="Math">Q_A</span> in <span class="Math">\QQ</span>.</p>
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">e := EpimorphismFromProjectiveCoverObject( M );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">j := KernelEmbedding( e );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsConflationPair( j, e );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsConflationPair( j, ExactCokernelProjection( j ) );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsConflationPair( ExactKernelEmbedding( e ), e );</span>
+true
+</pre></div>
 
-<p><a id="X861B2E0A7F608C18" name="X861B2E0A7F608C18"></a></p>
+<p>All three tests succeed here. In general the first can fail even when <span class="Math">je=0</span>. For instance, take <span class="Math">0\to B\to 0</span> with <span class="Math">B</span> nonzero. The default test checks admissibility and vanishing of the composite, then asks whether the induced map <code class="code">ExactKernelLift( e, j )</code> from <span class="Math">A</span> to the chosen kernel of <span class="Math">e</span> is an isomorphism. This implements invariance under a change of kernel representative.</p>
 
-<h5>2.2-3 MorphismToColiftingObject</h5>
+<p><a id="X82739F8C81CCD024" name="X82739F8C81CCD024"></a></p>
 
-<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; MorphismToColiftingObject</code>( <var class="Arg">A</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
-<p>Returns: a morphism <span class="Math">A \to Q_A</span></p>
+<h5>2.2-1 <span class="Heading">Universal factorizations</span></h5>
 
-<p>The argument is an object <span class="Math">A</span>. The output is the distinguished morphism <span class="Math">q_A:A \to Q_A</span> where <span class="Math">Q_A=\mathrm{ColiftingObject}(A)</span>.</p>
+<p>For a conflation <span class="Math">(j,e)</span>, maps <span class="Math">b:W\to B</span> with <span class="Math">be=0</span> and <span class="Math">c:B\to T</span> with <span class="Math">jc=0</span> determine unique arrows <span class="Math">l</span> and <span class="Math">h</span>.</p>
 
-<p><a id="X84C9595178285765" name="X84C9595178285765"></a></p>
+<p>The two factorizations are l j = b through the kernel and e h = c through the cokernel. Use <code class="code">LiftAlongInflation( j, b )</code> and <code class="code">ColiftAlongDeflation( e, c )</code> when the two representatives are specified. Use <code class="code">ExactKernelLift( e, b )</code> or <code class="code">ExactCokernelColift( j, c )</code> to use the chosen representatives.</p>
 
-<h5>2.2-4 MorphismToColiftingObjectWithGivenColiftingObject</h5>
+<p><a id="X820D09418780B14B" name="X820D09418780B14B"></a></p>
 
-<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; MorphismToColiftingObjectWithGivenColiftingObject</code>( <var class="Arg">A</var>, <var class="Arg">Q_A</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
-<p>Returns: a morphism <span class="Math">A \to Q_A</span></p>
+<h4>2.3 <span class="Heading">Pullbacks and pushouts</span></h4>
 
-<p>The arguments are two objects <span class="Math">A</span> and <span class="Math">Q_A=\mathrm{ColiftingObject}(A)</span>. The output is the distinguished morphism <span class="Math">q_A:A \to Q_A</span>.</p>
+<p>Here are EX 4 and EX 5 of Definition 5.20. On the left pull back the deflation <span class="Math">e</span> along <span class="Math">g</span>. On the right push out the inflation <span class="Math">j</span> along <span class="Math">f</span>. The new deflation is <span class="Math">t</span> and the new inflation is <span class="Math">v</span>.</p>
 
-<p><a id="X7F794AF47E32AB25" name="X7F794AF47E32AB25"></a></p>
+<p>The left square is the pullback with s e = t g and t a deflation. The right square is the pushout with j u = f v and v an inflation.</p>
 
-<h5>2.2-5 RetractionOfMorphismToColiftingObjectWithGivenColiftingObject</h5>
+<p><a id="X85CDC5377C4229C8" name="X85CDC5377C4229C8"></a></p>
 
-<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; RetractionOfMorphismToColiftingObjectWithGivenColiftingObject</code>( <var class="Arg">A</var>, <var class="Arg">Q_A</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
-<p>Returns: a morphism <span class="Math">Q_A \to A</span></p>
+<h5>2.3-1 <span class="Heading">Pulling back a deflation</span></h5>
 
-<p>The argument is a colifting object <span class="Math">A</span> in <span class="Math">\QQ</span> and <span class="Math">Q_A=\mathrm{ColiftingObject}(A)</span>. The output is a retraction morphism <span class="Math">r_A:Q_A \to A</span> of <span class="Math">q_A = \mathrm{MorphismToColiftingObjectWithGivenColiftingObject}(A,Q_A)</span>.</p>
+<p>The exact kernel of <span class="Math">[e,-g]:B\oplus Y\to D</span> has components <span class="Math">s,t</span>. A pair <span class="Math">(a,b)</span> with <span class="Math">ae=bg</span> factors uniquely through this kernel. This computes the universal map into <span class="Math">F</span>. Pull the cover <code class="code">e</code> back along itself, so <span class="Math">Y=R</span> and <span class="Math">g=e</span>.</p>
 
-<p><a id="X7F2F93B27EC37B0B" name="X7F2F93B27EC37B0B"></a></p>
 
-<h5>2.2-6 RetractionOfMorphismToColiftingObject</h5>
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">g := e;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">F := ExactFiberProduct( e, g );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">s := ProjectionInFirstFactorOfExactFiberProduct( e, g );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">t := ProjectionInSecondFactorOfExactFiberProduct( e, g );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsDeflation( t );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsCongruentForMorphisms( PreCompose( s, e ), PreCompose( t, g ) );</span>
+true
+</pre></div>
 
-<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; RetractionOfMorphismToColiftingObject</code>( <var class="Arg">A</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
-<p>Returns: a morphism <span class="Math">Q_A \to A</span></p>
+<p><a id="X8313CF147CF43417" name="X8313CF147CF43417"></a></p>
 
-<p>The argument is a colifting object <span class="Math">A</span> in <span class="Math">\QQ</span>. The output is a retraction morphism <span class="Math">r_A:Q_A \to A</span> of <span class="Math">q_A = \mathrm{MorphismToColiftingObject}(A)</span>.</p>
+<h5>2.3-2 <span class="Heading">Pushing out an inflation</span></h5>
 
-<p><a id="X7EAFD4A987677C52" name="X7EAFD4A987677C52"></a></p>
+<p>For <span class="Math">j:A\to B</span> an inflation and <span class="Math">f:A\to Y</span>, the map <span class="Math">(j,-f):A\to B\oplus Y</span> is an inflation. Indeed it factors through the split graph inclusion <span class="Math">(1,-f)</span> followed by <span class="Math">j\oplus 1_Y</span>. Its exact cokernel is the pushout. The two summand inclusions followed by the cokernel projection give <span class="Math">u:B\to Q</span> and <span class="Math">v:Y\to Q</span>. Now push the kernel embedding <code class="code">j</code> out along itself.</p>
 
-<h5>2.2-7 ColiftingMorphismWithGivenColiftingObjects</h5>
 
-<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; ColiftingMorphismWithGivenColiftingObjects</code>( <var class="Arg">Q_A</var>, <var class="Arg">alpha</var>, <var class="Arg">Q_B</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
-<p>Returns: a morphism <span class="Math">Q_A \to Q_B</span></p>
+<div class="example"><pre>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">f := j;;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">Q := ExactPushout( j, f );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">u := InjectionOfFirstCofactorOfExactPushout( j, f );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">v := InjectionOfSecondCofactorOfExactPushout( j, f );;</span>
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsInflation( v );</span>
+true
+<span class="GAPprompt">gap&gt;</span> <span class="GAPinput">IsCongruentForMorphisms( PreCompose( j, u ), PreCompose( f, v ) );</span>
+true
+</pre></div>
 
-<p>The arguments are an object <span class="Math">Q_A=\mathrm{ColiftingObject}(A)</span>, a morphism <span class="Math">\alpha:A \to B</span> and an object <span class="Math">Q_B=\mathrm{ColiftingObject}(B)</span>. The output is a morphism <span class="Math">Q_{\alpha}:Q_A \to Q_B</span> with <span class="Math">\comp{q_A}{Q_\alpha} \sim \comp{\alpha}{q_B}</span> where <span class="Math">q_A=\mathrm{MorphismToColiftingObject}(A)</span> and <span class="Math">q_B=\mathrm{MorphismToColiftingObject}(B)</span>.</p>
+<p>For <span class="Math">c:B\to Z</span> and <span class="Math">d:Y\to Z</span> with <span class="Math">jc=fd</span>, the row <span class="Math">[c,d]</span> annihilates <span class="Math">(j,-f)</span>. Its unique descent is <code class="code">UniversalMorphismFromExactPushout( j, f, c, d )</code>.</p>
 
-<p><a id="X8687F652860FC7A1" name="X8687F652860FC7A1"></a></p>
+<p><a id="X83E18D237E924F33" name="X83E18D237E924F33"></a></p>
 
-<h5>2.2-8 ColiftingMorphism</h5>
+<h5>2.3-3 <span class="Heading">Transporting a conflation</span></h5>
 
-<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; ColiftingMorphism</code>( <var class="Arg">alpha</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
-<p>Returns: a morphism <span class="Math">Q_A \to Q_B</span></p>
+<p>Because <span class="Math">je=0</span>, the compatible maps <span class="Math">e</span> and <span class="Math">0</span> induce <span class="Math">\bar e:Q\to D</span>. Dually the pullback gives <span class="Math">\bar j:A\to F</span>. The two constructions preserve the unchanged end of the conflation.</p>
 
-<p>The argument is a morphism <span class="Math">\alpha : A \to B</span>. The output is a morphism <span class="Math">Q_{\alpha}:Q_A \to Q_B</span> with <span class="Math">\comp{q_A}{Q_\alpha} \sim \comp{\alpha}{q_B}</span> where <span class="Math">Q_A=\mathrm{ColiftingObject}(A)</span>, <span class="Math">Q_B=\mathrm{ColiftingObject}(B)</span>, <span class="Math">q_A=\mathrm{MorphismToColiftingObject}(A)</span> and <span class="Math">q_B=\mathrm{MorphismToColiftingObject}(B)</span>.</p>
+<p>Pushing out changes the first term from A to Y, with D fixed. Pulling back changes the last term from D to Y, with A fixed. In both diagrams each row is a conflation. In particular a conflation splits if its deflation has a section, or equivalently if its inflation has a retraction. Indeed, given a section <span class="Math">s</span> of <span class="Math">e</span>, the difference <span class="Math">1_B-es</span> factors through <span class="Math">j</span> and induces a retraction of <span class="Math">j</span>. The reverse argument is dual.</p>
 
-<p><a id="X846C71BE7EEF2A1B" name="X846C71BE7EEF2A1B"></a></p>
+<p><a id="X7BC106B987CFC020" name="X7BC106B987CFC020"></a></p>
 
-<h5>2.2-9 IsColiftableAlongMorphismToColiftingObject</h5>
+<h5>2.3-4 <span class="Heading">A lifting problem as a splitting problem</span></h5>
 
-<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; IsColiftableAlongMorphismToColiftingObject</code>( <var class="Arg">alpha</var> )</td><td class="tdright">(&nbsp;property&nbsp;)</td></tr></table></div>
-<p>Returns: <code class="keyw">true</code> or <code class="keyw">false</code></p>
+<p>Let <span class="Math">g:Y\to D</span> and form the pullback of <span class="Math">e</span> along <span class="Math">g</span>. If <span class="Math">b:Y\to B</span> satisfies <span class="Math">be=g</span>, the universal property gives a section <span class="Math">\sigma</span> of <span class="Math">t</span> with <span class="Math">\sigma s=b</span>. Conversely, any section gives the lift <span class="Math">\sigma s</span>. Dually, a map <span class="Math">f:A\to Y</span> extends across <span class="Math">j</span> precisely when the pushout inflation <span class="Math">v</span> admits a retraction.</p>
 
-<p>The argument is a morphism <span class="Math">\alpha:A \to B</span>. The output is whether or not <span class="Math">\alpha</span> colifts along <span class="Math">q_A: A \to Q_A</span> where <span class="Math">q_A=\mathrm{MorphismToColiftingObject}(A)</span>.</p>
-
-<p><a id="X7834AF28855A853F" name="X7834AF28855A853F"></a></p>
-
-<h5>2.2-10 WitnessForBeingColiftableAlongMorphismToColiftingObject</h5>
-
-<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; WitnessForBeingColiftableAlongMorphismToColiftingObject</code>( <var class="Arg">alpha</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
-<p>Returns: a morphism <span class="Math">\lambda:A \to L_B</span></p>
-
-<p>The argument is a morphism <span class="Math">\alpha:A \to B</span> which colifts along <span class="Math">q_A:A \to Q_A</span>, where <span class="Math">q_A=\mathrm{MorphismToColiftingObject}(A)</span>. The output is a colift morphism <span class="Math">\lambda:Q_A \to B</span> of <span class="Math">\alpha</span> along <span class="Math">q_A</span>, i.e., <span class="Math">\comp{q_A}{\lambda} \sim \alpha</span>.</p>
-
-<p><a id="X7CCB94F57BF99801" name="X7CCB94F57BF99801"></a></p>
-
-<h4>2.3 <span class="Heading">Examples for systems of colifting objects</span></h4>
+<p>The section satisfies sigma t = 1. The retraction satisfies v rho = 1. The resulting lift is sigma s and the extension is u rho. In the second square the extension is <span class="Math">u\rho</span>, since <span class="Math">ju\rho=fv\rho=f</span>. These two tests use only the selected conflations and the universal squares.</p>
 
 
 <div class="chlinkprevnextbot">&nbsp;<a href="chap0.html">[Top of Book]</a>&nbsp;  <a href="chap0.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap1.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chap3.html">[Next Chapter]</a>&nbsp;  </div>
 
 
-<div class="chlinkbot"><span class="chlink1">Goto Chapter: </span><a href="chap0.html">Top</a>  <a href="chap1.html">1</a>  <a href="chap2.html">2</a>  <a href="chap3.html">3</a>  <a href="chap4.html">4</a>  <a href="chapInd.html">Ind</a>  </div>
+<div class="chlinkbot"><span class="chlink1">Goto Chapter: </span><a href="chap0.html">Top</a>  <a href="chap1.html">1</a>  <a href="chap2.html">2</a>  <a href="chap3.html">3</a>  <a href="chap4.html">4</a>  <a href="chap5.html">5</a>  <a href="chap6.html">6</a>  <a href="chap7.html">7</a>  <a href="chap8.html">8</a>  <a href="chap9.html">9</a>  <a href="chap10.html">10</a>  <a href="chap11.html">11</a>  <a href="chapInd.html">Ind</a>  </div>
 
 <hr />
 <p class="foot">generated by <a href="https://www.math.rwth-aachen.de/~Frank.Luebeck/GAPDoc">GAPDoc2HTML</a></p>

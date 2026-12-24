@@ -1,0 +1,822 @@
+  
+  [1X11 [33X[0;0YComputational checks[133X[101X
+  
+  
+  [1X11.1 [33X[0;0YBounded Cochains[133X[101X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "HomotopyCategories", false );;[127X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "StableCategories", false );;[127X[104X
+    [4X[25Xgap>[125X [27X# Finite-dimensional modules over the dual numbers.[127X[104X
+    [4X[25Xgap>[125X [27Xk := HomalgFieldOfRationals( );;[127X[104X
+    [4X[25Xgap>[125X [27XB := k[PathCategory( FinQuiver( "co(v)[x:v->v]" ) )];;[127X[104X
+    [4X[25Xgap>[125X [27XA := AlgebroidFromDataTables( B / [ B.x^2 ] );;[127X[104X
+    [4X[25Xgap>[125X [27XC := PreSheaves( A : check_admissibility := true );;[127X[104X
+    [4X[25Xgap>[125X [27XD := ComplexesCategoryByCochains( C : FinalizeCategory := false );;[127X[104X
+    [4X[25Xgap>[125X [27XAddDegreewiseSplitExactStructure( D );[127X[104X
+    [4X[25Xgap>[125X [27XFinalize( D );;[127X[104X
+    [4X[25Xgap>[125X [27XS := StableCategoryOfFrobeniusCategory( D );;[127X[104X
+    [4X[25Xgap>[125X [27XK := HomotopyCategoryByCochains( C );;[127X[104X
+    [4X[25Xgap>[125X [27XIsIdenticalObj( AmbientCategory( K ), D );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xeq := IsCongruentForMorphisms;;[127X[104X
+    [4X[25Xgap>[125X [27X# Multiplication by x up to a nonzero scalar, via the simple M.[127X[104X
+    [4X[25Xgap>[125X [27XV := 1 / Target( C );;[127X[104X
+    [4X[25Xgap>[125X [27XM := CreatePreSheafByValues( C, Pair( [ V ], [ ZeroMorphism( V, V ) ] ) );;[127X[104X
+    [4X[25Xgap>[125X [27XP := IndecomposableProjectiveObjects( C )[1];;[127X[104X
+    [4X[25Xgap>[125X [27Xtop := BasisOfExternalHom( P, M )[1];;[127X[104X
+    [4X[25Xgap>[125X [27Xsocle := BasisOfExternalHom( M, P )[1];;[127X[104X
+    [4X[25Xgap>[125X [27Xx := PreCompose( top, socle );;[127X[104X
+    [4X[25Xgap>[125X [27Xnot IsZeroForMorphisms( x ) and IsZeroForMorphisms( PreCompose( x, x ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XIsEpimorphism( top ) and not IsDeflation( CreateComplexMorphism( D, top, 0 ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27X# T is concentrated in degrees 0 and 1. The homotopy h^1 = id_P[127X[104X
+    [4X[25Xgap>[125X [27X# gives f = dh + hd, whereas g induces zero on cohomology only.[127X[104X
+    [4X[25Xgap>[125X [27XT := CreateComplex( D, [ x ], 0 );;[127X[104X
+    [4X[25Xgap>[125X [27Xf := CreateComplexMorphism( D, T, [ x, x ], 0, T );;[127X[104X
+    [4X[25Xgap>[125X [27Xg := CreateComplexMorphism( D, T, [ x, ZeroMorphism( P, P ) ], 0, T );;[127X[104X
+    [4X[25Xgap>[125X [27XIsWellDefined( f ) and IsWellDefined( g );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xnot IsZeroForMorphisms( f ) and not IsZeroForMorphisms( g );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xeq( f[0], PreCompose( T^0, IdentityMorphism( P ) ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xeq( f[1], PreCompose( IdentityMorphism( P ), T^0 ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XForAll( [ 0, 1 ], n -> IsZeroForMorphisms( CohomologyFunctorialAt( g, n ) ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27X# StableCategories computes factorizations through sums of disks.[127X[104X
+    [4X[25Xgap>[125X [27X# These are split degree by degree, but not as cochain maps.[127X[104X
+    [4X[25Xgap>[125X [27Xi := InflationIntoSomeExactInjectiveObject( T );;[127X[104X
+    [4X[25Xgap>[125X [27Xp := DeflationFromSomeExactProjectiveObject( T );;[127X[104X
+    [4X[25Xgap>[125X [27XIsWellDefined( i ) and IsWellDefined( p );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XIsInflation( i ) and not IsSplitMonomorphism( i );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XIsDeflation( p ) and not IsSplitEpimorphism( p );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XIsConflationPair( i, ExactCokernelProjection( i ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XIsConflationPair( ExactKernelEmbedding( p ), p );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xa := LiftAlongDeflationFromSomeExactProjectiveObject( f );;[127X[104X
+    [4X[25Xgap>[125X [27Xb := ColiftAlongInflationIntoSomeExactInjectiveObject( f );;[127X[104X
+    [4X[25Xgap>[125X [27Xeq( PreCompose( a, p ), f ) and eq( PreCompose( i, b ), f );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27X# Independently check the witness returned by HomotopyCategories.[127X[104X
+    [4X[25Xgap>[125X [27XIsHomotopicToZeroMorphism( f ) and not IsHomotopicToZeroMorphism( g );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xh := WitnessForBeingHomotopicToZeroMorphism( f / K );;[127X[104X
+    [4X[25Xgap>[125X [27Xfor n in [ 0, 1 ] do[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, eq( f[n], PreCompose( h[n], T^(n-1) ) + PreCompose( T^n, h[n+1] ) ) );[127X[104X
+    [4X[25X>[125X [27Xod;[127X[104X
+    [4X[25Xgap>[125X [27XLength( BasisOfExternalHom( T, T ) ) = 3;[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xfor Q in [ S, K ] do[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, IsZeroForMorphisms( f / Q ) and not IsZeroForMorphisms( g / Q ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, eq( (g + f) / Q, g / Q ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, IsZeroForObjects( Source( p ) / Q ) and IsZeroForObjects( Target( i ) / Q ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, Length( BasisOfExternalHom( T / Q, T / Q ) ) = 2 );[127X[104X
+    [4X[25X>[125X [27Xod;[127X[104X
+    [4X[25Xgap>[125X [27XF := StableHomotopyEquivalence( S );;[127X[104X
+    [4X[25Xgap>[125X [27XG := InverseForMorphisms( F );;[127X[104X
+    [4X[25Xgap>[125X [27XIsIdenticalObj( InverseForMorphisms( G ), F );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xeq( F( (g + f) / S ), g / K ) and eq( G( (g + f) / K ), g / S );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xeta := CommutativityNaturalTransformationWithShiftFunctor( F );;[127X[104X
+    [4X[25Xgap>[125X [27Xeps := CommutativityNaturalTransformationWithShiftFunctor( G );;[127X[104X
+    [4X[25Xgap>[125X [27XL := CreateComplex( D, P, 0 );;[127X[104X
+    [4X[25Xgap>[125X [27Xa := CreateComplexMorphism( D, T, [ IdentityMorphism( P ) ], 0, L );;[127X[104X
+    [4X[25Xgap>[125X [27XIsWellDefined( a );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xfor v in [ g, a, g + f ] do[127X[104X
+    [4X[25X>[125X [27X    for b in [ [ F, G, eta, v / S ], [ G, F, eps, v / K ] ] do[127X[104X
+    [4X[25X>[125X [27X        H := b[1];[127X[104X
+    [4X[25X>[125X [27X        R := b[2];[127X[104X
+    [4X[25X>[125X [27X        e := b[3];[127X[104X
+    [4X[25X>[125X [27X        w := b[4];[127X[104X
+    [4X[25X>[125X [27X        objX := Source( w );[127X[104X
+    [4X[25X>[125X [27X        Y := Target( w );[127X[104X
+    [4X[25X>[125X [27X        Assert( 0, eq( H( IdentityMorphism( objX ) ), IdentityMorphism( H( objX ) ) ) );[127X[104X
+    [4X[25X>[125X [27X        Assert( 0, IsEqualForObjects( R( H( objX ) ), objX ) and eq( R( H( w ) ), w ) );[127X[104X
+    [4X[25X>[125X [27X        Assert( 0, eq( PreCompose( H( ShiftOfMorphism( w ) ), e( Y ) ),[127X[104X
+    [4X[25X>[125X [27X            PreCompose( e( objX ), ShiftOfMorphism( H( w ) ) ) ) );[127X[104X
+    [4X[25X>[125X [27X        Assert( 0, eq( PreCompose( R( e( objX ) ),[127X[104X
+    [4X[25X>[125X [27X            CommutativityNaturalTransformationWithShiftFunctor( R )( H( objX ) ) ),[127X[104X
+    [4X[25X>[125X [27X            IdentityMorphism( ShiftOfObject( objX ) ) ) );[127X[104X
+    [4X[25X>[125X [27X    od;[127X[104X
+    [4X[25X>[125X [27Xod;[127X[104X
+    [4X[25Xgap>[125X [27X# Compare suspension with the signed shift. On I(T)^n the map[127X[104X
+    [4X[25Xgap>[125X [27X# (a,b) -> a - d^n b annihilates i, so descends to its cokernel.[127X[104X
+    [4X[25Xgap>[125X [27XJ := Target( i );;[127X[104X
+    [4X[25Xgap>[125X [27XW := UnderlyingCell( ShiftOfObject( T / K ) );;[127X[104X
+    [4X[25Xgap>[125X [27Xr := CreateComplexMorphism( D, J,[127X[104X
+    [4X[25X>[125X [27X    n -> UniversalMorphismFromDirectSum( [ IdentityMorphism( T[n+1] ), -(T^n) ] ), W );;[127X[104X
+    [4X[25Xgap>[125X [27Xsigma := ExactCokernelColift( i, r );;[127X[104X
+    [4X[25Xgap>[125X [27Xeq( sigma, UnderlyingCell( eta( T / S ) ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xeq( PreCompose( sigma, UnderlyingCell( eps( T / K ) ) ), IdentityMorphism( Source( sigma ) ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xeq( PreCompose( UnderlyingCell( eps( T / K ) ), sigma ), IdentityMorphism( W ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XIsEqualForObjects( Source( sigma ), UnderlyingCell( ShiftOfObject( T / S ) ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XIsWellDefined( sigma ) and IsIsomorphism( sigma );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27X# The compatible pair ((a,b) -> (a-db,g b), y -> (0,y))[127X[104X
+    [4X[25Xgap>[125X [27X# identifies the exact pushout with the ordinary mapping cone of g.[127X[104X
+    [4X[25Xgap>[125X [27XobjZ := UnderlyingCell( StandardConeObject( g / K ) );;[127X[104X
+    [4X[25Xgap>[125X [27Xj := UnderlyingCell( MorphismIntoStandardConeObject( g / K ) );;[127X[104X
+    [4X[25Xgap>[125X [27Xq := UnderlyingCell( MorphismFromStandardConeObject( g / K ) );;[127X[104X
+    [4X[25Xgap>[125X [27Xl := CreateComplexMorphism( D, J, n -> UniversalMorphismIntoDirectSum( [ r[n],[127X[104X
+    [4X[25X>[125X [27X    PreCompose( ProjectionInFactorOfDirectSum( [ T[n+1], T[n] ], 2 ), g[n] ) ] ), objZ );;[127X[104X
+    [4X[25Xgap>[125X [27Xu := UniversalMorphismFromExactPushout( i, g, l, j );;[127X[104X
+    [4X[25Xgap>[125X [27XIsEqualForObjects( Source( u ), UnderlyingCell( StandardConeObject( g / S ) ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XIsWellDefined( u ) and IsIsomorphism( u );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xeq( PreCompose( UnderlyingCell( MorphismIntoStandardConeObject( g / S ) ), u ), j );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XAssert( 0, eq( PreCompose( u, q ),[127X[104X
+    [4X[25X>[125X [27X    PreCompose( UnderlyingCell( MorphismFromStandardConeObject( g / S ) ), sigma ) ) );;[127X[104X
+    [4X[25Xgap>[125X [27X# Recover a degreewise split conflation and its triangle.[127X[104X
+    [4X[25Xgap>[125X [27Xtri := ConflationFromExactTriangle( StandardExactTriangle( g / S ) );;[127X[104X
+    [4X[25Xgap>[125X [27XIsConflationPair( tri.inflation, tri.deflation );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XIsWellDefined( tri.toOriginal ) and IsWellDefined( tri.fromOriginal );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xeq( PreCompose( tri.toOriginal, tri.fromOriginal ), IdentityMorphism( tri.triangle ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27X# Compare CAP's transported triangles with the standard ones.[127X[104X
+    [4X[25Xgap>[125X [27Xtri := ExtendFunctorToCategoryOfTriangles( F )( StandardExactTriangle( g / S ) );;[127X[104X
+    [4X[25Xgap>[125X [27Xeq( tri^0, g / K );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xeq( PreCompose( tri^1, u / K ), j / K );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xeq( PreCompose( u / K, q / K ), tri^2 );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xtri := ExtendFunctorToCategoryOfTriangles( G )( StandardExactTriangle( g / K ) );;[127X[104X
+    [4X[25Xgap>[125X [27Xeq( tri^0, g / S );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xeq( PreCompose( MorphismIntoStandardConeObject( g / S ), u / S ), tri^1 );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xeq( PreCompose( u / S, tri^2 ), MorphismFromStandardConeObject( g / S ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+  [4X[32X[104X
+  
+  
+  [1X11.2 [33X[0;0YExact Structures[133X[101X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "StableCategories", false );;[127X[104X
+    [4X[25Xgap>[125X [27Xk := HomalgFieldOfRationals( );;[127X[104X
+    [4X[25Xgap>[125X [27Xeq := IsCongruentForMorphisms;;[127X[104X
+    [4X[25Xgap>[125X [27X# Distinct presentations avoid sharing a cached CAP category.[127X[104X
+    [4X[25Xgap>[125X [27Xfor split in [ false, true ] do[127X[104X
+    [4X[25X>[125X [27X    if split then[127X[104X
+    [4X[25X>[125X [27X        B := k[PathCategory( FinQuiver( "split(s)[x:s->s]" ) )];[127X[104X
+    [4X[25X>[125X [27X    else[127X[104X
+    [4X[25X>[125X [27X        B := k[PathCategory( FinQuiver( "usual(u)[x:u->u]" ) )];[127X[104X
+    [4X[25X>[125X [27X    fi;[127X[104X
+    [4X[25X>[125X [27X    A := AlgebroidFromDataTables( B / [ B.x^2 ] );[127X[104X
+    [4X[25X>[125X [27X    C := PreSheaves( A : check_admissibility := true, FinalizeCategory := false );[127X[104X
+    [4X[25X>[125X [27X    if split then[127X[104X
+    [4X[25X>[125X [27X        AddSplitExactStructure( C );[127X[104X
+    [4X[25X>[125X [27X    else[127X[104X
+    [4X[25X>[125X [27X        AddExactStructureFromAbelianCategory( C );[127X[104X
+    [4X[25X>[125X [27X        AddFrobeniusStructure( C, MonomorphismIntoInjectiveEnvelopeObject, EpimorphismFromProjectiveCoverObject );[127X[104X
+    [4X[25X>[125X [27X    fi;[127X[104X
+    [4X[25X>[125X [27X    Finalize( C );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, IsExactCategory( C ) and IsFrobeniusCategory( C ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, CanCompute( C, "ExactPushout" ) and CanCompute( C, "ExactFiberProduct" ) );[127X[104X
+    [4X[25X>[125X [27X    V := 1 / Target( C );[127X[104X
+    [4X[25X>[125X [27X    M := CreatePreSheafByValues( C, Pair( [ V ], [ ZeroMorphism( V, V ) ] ) );[127X[104X
+    [4X[25X>[125X [27X    # The nonsplit self-extension is short exact in the ambient abelian category.[127X[104X
+    [4X[25X>[125X [27X    e := EpimorphismFromProjectiveCoverObject( M );[127X[104X
+    [4X[25X>[125X [27X    j := KernelEmbedding( e );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, IsMonomorphism( j ) and IsEpimorphism( e ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, IsInflation( j ) = (not split) and IsDeflation( e ) = (not split) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, IsConflationPair( j, e ) = (not split) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, IsExactProjectiveObject( M ) = split and IsExactInjectiveObject( M ) = split );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, IsExactProjectiveObject( Source( e ) ) and IsExactInjectiveObject( Source( e ) ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, IsConflationPair( Opposite( e ), Opposite( j ) ) = (not split) );[127X[104X
+    [4X[25X>[125X [27X    j := InflationIntoSomeExactInjectiveObject( M );[127X[104X
+    [4X[25X>[125X [27X    e := DeflationFromSomeExactProjectiveObject( M );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, IsConflationPair( j, ExactCokernelProjection( j ) ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, IsConflationPair( ExactKernelEmbedding( e ), e ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, not IsConflationPair( IdentityMorphism( M ), IdentityMorphism( M ) ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, IsLiftableAlongDeflationFromSomeExactProjectiveObject( e ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, IsColiftableAlongInflationIntoSomeExactInjectiveObject( j ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, eq( PreCompose( LiftAlongDeflationFromSomeExactProjectiveObject( e ), e ), e ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, eq( PreCompose( j, ColiftAlongInflationIntoSomeExactInjectiveObject( j ) ), j ) );[127X[104X
+    [4X[25X>[125X [27X    u := InjectionOfFirstCofactorOfExactPushout( j, j );[127X[104X
+    [4X[25X>[125X [27X    v := InjectionOfSecondCofactorOfExactPushout( j, j );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, IsInflation( v ) and eq( PreCompose( j, u ), PreCompose( j, v ) ) );[127X[104X
+    [4X[25X>[125X [27X    t := UniversalMorphismFromExactPushout( j, j, u, v );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, eq( t, IdentityMorphism( ExactPushout( j, j ) ) ) );[127X[104X
+    [4X[25X>[125X [27X    a := ProjectionInFirstFactorOfExactFiberProduct( e, e );[127X[104X
+    [4X[25X>[125X [27X    b := ProjectionInSecondFactorOfExactFiberProduct( e, e );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, IsDeflation( b ) and eq( PreCompose( a, e ), PreCompose( b, e ) ) );[127X[104X
+    [4X[25X>[125X [27X    t := UniversalMorphismIntoExactFiberProduct( e, e, a, b );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, eq( t, IdentityMorphism( ExactFiberProduct( e, e ) ) ) );[127X[104X
+    [4X[25X>[125X [27X    # Both approximation systems are derived from the exact structure.[127X[104X
+    [4X[25X>[125X [27X    L := StableCategoryByClassOfLiftingObjects( C );[127X[104X
+    [4X[25X>[125X [27X    J := StableCategoryByClassOfColiftingObjects( C );[127X[104X
+    [4X[25X>[125X [27X    P := LiftingObject( M );[127X[104X
+    [4X[25X>[125X [27X    I := ColiftingObject( M );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, IsEqualForObjects( P, Source( e ) ) and IsEqualForObjects( I, Target( j ) ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, eq( MorphismFromLiftingObjectWithGivenLiftingObject( M, P ), e ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, eq( MorphismToColiftingObjectWithGivenColiftingObject( M, I ), j ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, eq( PreCompose( SectionOfMorphismFromLiftingObject( P ),[127X[104X
+    [4X[25X>[125X [27X        MorphismFromLiftingObject( P ) ), IdentityMorphism( P ) ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, eq( PreCompose( MorphismToColiftingObject( I ),[127X[104X
+    [4X[25X>[125X [27X        RetractionOfMorphismToColiftingObject( I ) ), IdentityMorphism( I ) ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, IsZeroForObjects( M / L ) = split and IsZeroForObjects( M / J ) = split );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, IsZeroForMorphisms( e / L ) and IsZeroForMorphisms( j / J ) );[127X[104X
+    [4X[25X>[125X [27X    S := StableCategoryOfFrobeniusCategory( C );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, IsZeroForObjects( M / S ) = split );[127X[104X
+    [4X[25X>[125X [27X    if split then[127X[104X
+    [4X[25X>[125X [27X        Assert( 0, IsEmpty( BasisOfExternalHom( M / S, M / S ) ) );[127X[104X
+    [4X[25X>[125X [27X    else[127X[104X
+    [4X[25X>[125X [27X        Assert( 0, Length( BasisOfExternalHom( M / S, M / S ) ) = 1 );[127X[104X
+    [4X[25X>[125X [27X    fi;[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, IsZeroForObjects( StandardConeObject( IdentityMorphism( M / S ) ) ) );[127X[104X
+    [4X[25X>[125X [27Xod;[127X[104X
+  [4X[32X[104X
+  
+  
+  [1X11.3 [33X[0;0YTriangle Witnesses[133X[101X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "StableCategories", false );;[127X[104X
+    [4X[25Xgap>[125X [27Xk := HomalgFieldOfRationals( );;[127X[104X
+    [4X[25Xgap>[125X [27XB := k[PathCategory( FinQuiver( "tri(v)[x:v->v]" ) )];;[127X[104X
+    [4X[25Xgap>[125X [27XA := AlgebroidFromDataTables( B / [ B.x^3 ] );;[127X[104X
+    [4X[25Xgap>[125X [27XC := PreSheaves( A : check_admissibility := true, FinalizeCategory := false );;[127X[104X
+    [4X[25Xgap>[125X [27XAddExactStructureFromAbelianCategory( C );[127X[104X
+    [4X[25Xgap>[125X [27XAddFrobeniusStructure( C, MonomorphismIntoInjectiveEnvelopeObject, EpimorphismFromProjectiveCoverObject );[127X[104X
+    [4X[25Xgap>[125X [27XFinalize( C );;[127X[104X
+    [4X[25Xgap>[125X [27XV := 1 / Target( C );;[127X[104X
+    [4X[25Xgap>[125X [27XM := CreatePreSheafByValues( C, Pair( [ V ], [ ZeroMorphism( V, V ) ] ) );;[127X[104X
+    [4X[25Xgap>[125X [27XS := StableCategoryOfFrobeniusCategory( C );;[127X[104X
+    [4X[25Xgap>[125X [27XobjX := M / S;;[127X[104X
+    [4X[25Xgap>[125X [27XY := InverseShiftOfObject( objX );;[127X[104X
+    [4X[25Xgap>[125X [27Xf := BasisOfExternalHom( Y, objX )[1];;[127X[104X
+    [4X[25Xgap>[125X [27Xg := BasisOfExternalHom( objX, Y )[1];;[127X[104X
+    [4X[25Xgap>[125X [27Xeq := IsCongruentForMorphisms;;[127X[104X
+    [4X[25Xgap>[125X [27Xj := MorphismIntoStandardConeObject;;[127X[104X
+    [4X[25Xgap>[125X [27Xq := MorphismFromStandardConeObject;;[127X[104X
+    [4X[25Xgap>[125X [27X# Compare (a,b,c) to the standard triangle of a, in both directions.[127X[104X
+    [4X[25Xgap>[125X [27Xcheck := function ( a, b, c, into, from )[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, IsWellDefined( into ) and IsWellDefined( from ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, eq( PreCompose( into, from ), IdentityMorphism( Target( b ) ) ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, eq( PreCompose( from, into ), IdentityMorphism( StandardConeObject( a ) ) ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, eq( PreCompose( b, into ), j( a ) ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, eq( PreCompose( into, q( a ) ), c ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, eq( PreCompose( j( a ), from ), b ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, eq( PreCompose( from, c ), q( a ) ) );[127X[104X
+    [4X[25X>[125X [27Xend;;[127X[104X
+    [4X[25Xgap>[125X [27X# The identity triangle with a nonzero third object admits a[127X[104X
+    [4X[25Xgap>[125X [27X# comparison with the standard cone, but that map is not invertible.[127X[104X
+    [4X[25Xgap>[125X [27X# With all three arrows zero the comparison system has no solution.[127X[104X
+    [4X[25Xgap>[125X [27Xfor a in [ IdentityMorphism( objX ), ZeroMorphism( objX, objX ) ] do[127X[104X
+    [4X[25X>[125X [27X    b := ZeroMorphism( objX, objX );[127X[104X
+    [4X[25X>[125X [27X    c := ZeroMorphism( objX, ShiftOfObject( objX ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, not IsExactTriangle( a, b, c ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, WitnessIsomorphismIntoStandardConeObject( a, b, c ) = fail );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, WitnessIsomorphismFromStandardConeObject( a, b, c ) = fail );[127X[104X
+    [4X[25X>[125X [27X    t := ExactTriangle( CategoryOfExactTriangles( S ), a, b, c );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, not IsWellDefined( t ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, ConflationFromExactTriangle( t ) = fail );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, WitnessIsomorphismIntoStandardExactTriangle( t ) = fail );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, WitnessIsomorphismFromStandardExactTriangle( t ) = fail );[127X[104X
+    [4X[25X>[125X [27Xod;[127X[104X
+    [4X[25Xgap>[125X [27X# Transport the standard triangle by minus the identity on the cone.[127X[104X
+    [4X[25Xgap>[125X [27Xa := ZeroMorphism( objX, objX );;[127X[104X
+    [4X[25Xgap>[125X [27Xb := -j( a );;[127X[104X
+    [4X[25Xgap>[125X [27Xc := -q( a );;[127X[104X
+    [4X[25Xgap>[125X [27XIsExactTriangle( a, b, c );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xcheck( a, b, c, WitnessIsomorphismIntoStandardConeObject( a, b, c ),[127X[104X
+    [4X[25X>[125X [27X    WitnessIsomorphismFromStandardConeObject( a, b, c ) );;[127X[104X
+    [4X[25Xgap>[125X [27X# The chosen injective conflation has connecting map -id, not +id.[127X[104X
+    [4X[25Xgap>[125X [27Xi := InflationIntoSomeExactInjectiveObject( M );;[127X[104X
+    [4X[25Xgap>[125X [27Xp := ExactCokernelProjection( i );;[127X[104X
+    [4X[25Xgap>[125X [27Xt := ExactTriangleFromConflation( S, i, p );;[127X[104X
+    [4X[25Xgap>[125X [27Xeq( t^2, -IdentityMorphism( ShiftOfObject( objX ) ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xeq( t^2, ConnectingMorphismOfConflation( S, i, p ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XIsExactTriangle( t^0, t^1, t^2 );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xm := MorphismOfExactTrianglesFromMorphismOfConflations( t, -IdentityMorphism( M ),[127X[104X
+    [4X[25X>[125X [27X    -IdentityMorphism( Target( i ) ), -IdentityMorphism( Target( p ) ), t );;[127X[104X
+    [4X[25Xgap>[125X [27XIsWellDefined( m );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xfor original in [ t, StandardExactTriangle( f ), ExactTriangle( CategoryOfExactTriangles( S ), a, b, c ) ] do[127X[104X
+    [4X[25X>[125X [27X    data := ConflationFromExactTriangle( original );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, IsConflationPair( data.inflation, data.deflation ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, IsWellDefined( data.toOriginal ) and IsWellDefined( data.fromOriginal ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, eq( PreCompose( data.toOriginal, data.fromOriginal ), IdentityMorphism( data.triangle ) ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, eq( PreCompose( data.fromOriginal, data.toOriginal ), IdentityMorphism( original ) ) );[127X[104X
+    [4X[25X>[125X [27X    check( data.triangle^0, data.triangle^1, data.triangle^2,[127X[104X
+    [4X[25X>[125X [27X        WitnessIsomorphismIntoStandardExactTriangle( data.triangle )[2],[127X[104X
+    [4X[25X>[125X [27X        WitnessIsomorphismFromStandardExactTriangle( data.triangle )[2] );[127X[104X
+    [4X[25X>[125X [27Xod;[127X[104X
+    [4X[25Xgap>[125X [27X# For the nonsplit extension of the simple by itself over Q[x]/(x^3),[127X[104X
+    [4X[25Xgap>[125X [27X# all three stable arrows are nonzero. Compare with the unsigned map[127X[104X
+    [4X[25Xgap>[125X [27X# induced on cokernels by the extension into the injective envelope.[127X[104X
+    [4X[25Xgap>[125X [27Xi := UnderlyingCell( g );;[127X[104X
+    [4X[25Xgap>[125X [27Xp := ExactCokernelProjection( i );;[127X[104X
+    [4X[25Xgap>[125X [27Xt := ExactTriangleFromConflation( S, i, p );;[127X[104X
+    [4X[25Xgap>[125X [27Xa := InflationIntoSomeExactInjectiveObject( Source( i ) );;[127X[104X
+    [4X[25Xgap>[125X [27Xb := ExactInjectiveColift( i, a );;[127X[104X
+    [4X[25Xgap>[125X [27Xc := ColiftAlongDeflation( p, PreCompose( b, ExactCokernelProjection( a ) ) ) / S;;[127X[104X
+    [4X[25Xgap>[125X [27Xnot IsZeroForMorphisms( t^0 ) and not IsZeroForMorphisms( t^1 );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xeq( t^2, -c ) and not eq( t^2, c );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xcheck( t^0, t^1, t^2, WitnessIsomorphismIntoStandardExactTriangle( t )[2],[127X[104X
+    [4X[25X>[125X [27X    WitnessIsomorphismFromStandardExactTriangle( t )[2] );;[127X[104X
+    [4X[25Xgap>[125X [27X# The split extension has zero connecting class.[127X[104X
+    [4X[25Xgap>[125X [27Xi := InjectionOfCofactorOfDirectSum( [ M, M ], 1 );;[127X[104X
+    [4X[25Xgap>[125X [27Xp := ProjectionInFactorOfDirectSum( [ M, M ], 2 );;[127X[104X
+    [4X[25Xgap>[125X [27XIsZeroForMorphisms( ConnectingMorphismOfConflation( S, i, p ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xrotate := function ( a )[127X[104X
+    [4X[25X>[125X [27X    check( j( a ), q( a ), -ShiftOfMorphism( a ),[127X[104X
+    [4X[25X>[125X [27X        WitnessIsomorphismIntoStandardConeObjectByRotationAxiom( a ),[127X[104X
+    [4X[25X>[125X [27X        WitnessIsomorphismFromStandardConeObjectByRotationAxiom( a ) );[127X[104X
+    [4X[25X>[125X [27X    check( DomainMorphismByInverseRotationAxiom( a ), a, MorphismFromConeObjectByInverseRotationAxiom( a ),[127X[104X
+    [4X[25X>[125X [27X        WitnessIsomorphismIntoStandardConeObjectByInverseRotationAxiom( a ),[127X[104X
+    [4X[25X>[125X [27X        WitnessIsomorphismFromStandardConeObjectByInverseRotationAxiom( a ) );[127X[104X
+    [4X[25X>[125X [27Xend;;[127X[104X
+    [4X[25Xgap>[125X [27Xoctahedron := function ( a, b, c )[127X[104X
+    [4X[25X>[125X [27X    local u, v, w;[127X[104X
+    [4X[25X>[125X [27X    u := DomainMorphismByOctahedralAxiom( a, b, c );[127X[104X
+    [4X[25X>[125X [27X    v := MorphismIntoConeObjectByOctahedralAxiom( a, b, c );[127X[104X
+    [4X[25X>[125X [27X    w := MorphismFromConeObjectByOctahedralAxiom( a, b, c );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, eq( PreCompose( j( a ), u ), PreCompose( b, j( c ) ) ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, eq( PreCompose( u, q( c ) ), q( a ) ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, eq( PreCompose( j( c ), v ), j( b ) ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, eq( PreCompose( v, q( b ) ), PreCompose( q( c ), ShiftOfMorphism( a ) ) ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, eq( w, PreCompose( q( b ), ShiftOfMorphism( j( a ) ) ) ) );[127X[104X
+    [4X[25X>[125X [27X    check( u, v, w,[127X[104X
+    [4X[25X>[125X [27X        WitnessIsomorphismIntoStandardConeObjectByOctahedralAxiom( a, b, c ),[127X[104X
+    [4X[25X>[125X [27X        WitnessIsomorphismFromStandardConeObjectByOctahedralAxiom( a, b, c ) );[127X[104X
+    [4X[25X>[125X [27Xend;;[127X[104X
+    [4X[25Xgap>[125X [27Xnot eq( ShiftOfMorphism( f ), -ShiftOfMorphism( f ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xrotate( f );[127X[104X
+    [4X[25Xgap>[125X [27Xrotate( g );[127X[104X
+    [4X[25Xgap>[125X [27Xrotate( IdentityMorphism( objX ) );[127X[104X
+    [4X[25Xgap>[125X [27Xh := PreCompose( f, g );;[127X[104X
+    [4X[25Xgap>[125X [27Xnot IsZeroForMorphisms( UnderlyingCell( h ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XIsZeroForMorphisms( h );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xoctahedron( f, g, h );[127X[104X
+    [4X[25Xgap>[125X [27Xoctahedron( f, g, ZeroMorphism( Y, Y ) );[127X[104X
+    [4X[25Xgap>[125X [27X# Nonzero connecting map and a non-strict shift adjunction.[127X[104X
+    [4X[25Xgap>[125X [27Xz := ZeroMorphism( objX, objX );;[127X[104X
+    [4X[25Xgap>[125X [27Xoctahedron( z, z, z );[127X[104X
+    [4X[25Xgap>[125X [27Xnot IsZeroForMorphisms( MorphismFromConeObjectByOctahedralAxiom( z, z, z ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xmixed := DirectSum( [ M, Source( EpimorphismFromProjectiveCoverObject( M ) ) ] ) / S;;[127X[104X
+    [4X[25Xgap>[125X [27Xrotate( ZeroMorphism( mixed, Y ) );[127X[104X
+    [4X[25Xgap>[125X [27X# Exercise the public triangle constructors including their cached witnesses.[127X[104X
+    [4X[25Xgap>[125X [27Xfor t in [ Rotation( StandardExactTriangle( f ) : compute_witnesses := true ),[127X[104X
+    [4X[25X>[125X [27X           InverseRotation( StandardExactTriangle( g ) : compute_witnesses := true ),[127X[104X
+    [4X[25X>[125X [27X           ExactTriangleByOctahedralAxiom( f, g, ZeroMorphism( Y, Y ) : compute_witnesses := true ) ] do[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, HasWitnessIsomorphismIntoStandardExactTriangle( t ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, HasWitnessIsomorphismFromStandardExactTriangle( t ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, IsWellDefined( WitnessIsomorphismIntoStandardExactTriangle( t ) ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, IsWellDefined( WitnessIsomorphismFromStandardExactTriangle( t ) ) );[127X[104X
+    [4X[25X>[125X [27Xod;[127X[104X
+    [4X[25Xgap>[125X [27X# Transport along witnesses when the input triangle is not standard.[127X[104X
+    [4X[25Xgap>[125X [27Xt := Rotation( StandardExactTriangle( f ) : compute_witnesses := true );;[127X[104X
+    [4X[25Xgap>[125X [27Xfor triangle in [ Rotation( t : compute_witnesses := true ),[127X[104X
+    [4X[25X>[125X [27X               InverseRotation( t : compute_witnesses := true ),[127X[104X
+    [4X[25X>[125X [27X               ExactTriangleByOctahedralAxiom( t, StandardExactTriangle( t ^ 1 ),[127X[104X
+    [4X[25X>[125X [27X                   StandardExactTriangle( PreCompose( t ^ 0, t ^ 1 ) ) : compute_witnesses := true ) ] do[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, IsWellDefined( WitnessIsomorphismIntoStandardExactTriangle( triangle ) ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, IsWellDefined( WitnessIsomorphismFromStandardExactTriangle( triangle ) ) );[127X[104X
+    [4X[25X>[125X [27Xod;[127X[104X
+  [4X[32X[104X
+  
+  
+  [1X11.4 [33X[0;0YAdelman[133X[101X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "FreydCategoriesForCAP", false );;[127X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "StableCategories", false );;[127X[104X
+    [4X[25Xgap>[125X [27XV := MatrixCategory( HomalgFieldOfRationals( ) );;[127X[104X
+    [4X[25Xgap>[125X [27XS := AdelmanCategoryAsStableCategory( V, "lifting" );;[127X[104X
+    [4X[25Xgap>[125X [27XT := AdelmanCategoryAsStableCategory( V );;[127X[104X
+    [4X[25Xgap>[125X [27XC := AmbientCategory( S );;[127X[104X
+    [4X[25Xgap>[125X [27XIsIdenticalObj( C, AmbientCategory( T ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xeq := IsCongruentForMorphisms;;[127X[104X
+    [4X[25Xgap>[125X [27XU := 1 / V;;[127X[104X
+    [4X[25Xgap>[125X [27Xid := IdentityMorphism( U );;[127X[104X
+    [4X[25Xgap>[125X [27Xz := ZeroMorphism( U, U );;[127X[104X
+    [4X[25Xgap>[125X [27Xd := [ U, U, U ];;[127X[104X
+    [4X[25Xgap>[125X [27Xi := n -> InjectionOfCofactorOfDirectSum( d, n );;[127X[104X
+    [4X[25Xgap>[125X [27Xp := n -> ProjectionInFactorOfDirectSum( d, n );;[127X[104X
+    [4X[25Xgap>[125X [27Xdiagram := { a, b } -> CreatePreSheafByValues( C,[127X[104X
+    [4X[25X>[125X [27X    Pair( [ Source( a ), Target( a ), Target( b ) ], [ a, b ] ) );;[127X[104X
+    [4X[25Xgap>[125X [27X# objX is a complex. Y has nonzero composite, as allowed by Adelman.[127X[104X
+    [4X[25Xgap>[125X [27Xa := i( 1 );;[127X[104X
+    [4X[25Xgap>[125X [27Xb := p( 2 );;[127X[104X
+    [4X[25Xgap>[125X [27XobjX := diagram( a, b );;[127X[104X
+    [4X[25Xgap>[125X [27XY := diagram( a, p( 1 ) );;[127X[104X
+    [4X[25Xgap>[125X [27XIsWellDefined( objX ) and IsWellDefined( Y ) and eq( PreCompose( a, p( 1 ) ), id );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27X# This middle map needs both summands of the Adelman ideal.[127X[104X
+    [4X[25Xgap>[125X [27Xm := PreCompose( p( 1 ), a ) + PreCompose( b, i( 2 ) );;[127X[104X
+    [4X[25Xgap>[125X [27Xnot IsLiftable( m, a ) and not IsColiftable( b, m );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xf := CreatePreSheafMorphismByValues( C, objX, [ id, m, id ], objX );;[127X[104X
+    [4X[25Xgap>[125X [27Xg := IdentityMorphism( objX );;[127X[104X
+    [4X[25Xgap>[125X [27Xh := CreatePreSheafMorphismByValues( C, objX, [ z, PreCompose( p( 3 ), i( 3 ) ), z ], Y );;[127X[104X
+    [4X[25Xgap>[125X [27XIsWellDefined( f ) and IsWellDefined( h ) and not IsZeroForMorphisms( f );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xl := MorphismToColiftingObject( objX );;[127X[104X
+    [4X[25Xgap>[125X [27Xr := MorphismFromLiftingObject( objX );;[127X[104X
+    [4X[25Xgap>[125X [27XIsWellDefined( l ) and IsWellDefined( r );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xeq( PreCompose( l, WitnessForBeingColiftableAlongMorphismToColiftingObject( f ) ), f );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xeq( PreCompose( WitnessForBeingLiftableAlongMorphismFromLiftingObject( f ), r ), f );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27X# A zero middle map does not force the outer components to vanish.[127X[104X
+    [4X[25Xgap>[125X [27XobjZ := diagram( z, z );;[127X[104X
+    [4X[25Xgap>[125X [27Xouter := CreatePreSheafMorphismByValues( C, objZ, [ id, z, id ], objZ );;[127X[104X
+    [4X[25Xgap>[125X [27XIsWellDefined( outer ) and not IsZeroForMorphisms( outer );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XAssert( 0, eq( PreCompose( MorphismToColiftingObject( objZ ),[127X[104X
+    [4X[25X>[125X [27X    WitnessForBeingColiftableAlongMorphismToColiftingObject( outer ) ), outer ) );;[127X[104X
+    [4X[25Xgap>[125X [27XAssert( 0, eq( PreCompose( WitnessForBeingLiftableAlongMorphismFromLiftingObject( outer ),[127X[104X
+    [4X[25X>[125X [27X    MorphismFromLiftingObject( objZ ) ), outer ) );;[127X[104X
+    [4X[25Xgap>[125X [27Xfor H in [ S, T ] do[127X[104X
+    [4X[25X>[125X [27X    F := StableAdelmanEquivalence( H );[127X[104X
+    [4X[25X>[125X [27X    G := InverseForMorphisms( F );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, IsIdenticalObj( InverseForMorphisms( G ), F ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, IsZeroForMorphisms( outer / H ) and not IsZeroForObjects( objZ / H ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, IsZeroForMorphisms( f / H ) and not IsZeroForMorphisms( g / H ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, not IsZeroForMorphisms( h / H ) and eq( (g + f) / H, g / H ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, IsZeroForObjects( Target( l ) / H ) and IsZeroForObjects( Source( r ) / H ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, Length( BasisOfExternalHom( objX / H, objX / H ) ) = 1 );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, eq( F( PreCompose( (g + f) / H, h / H ) ), PreCompose( F( (g + f) / H ), F( h / H ) ) ) );[127X[104X
+    [4X[25X>[125X [27X    for w in [ f, g, g + f, h, outer, IdentityMorphism( Y ) ] do[127X[104X
+    [4X[25X>[125X [27X        v := F( w / H );[127X[104X
+    [4X[25X>[125X [27X        Assert( 0, IsWellDefined( v ) and IsZeroForMorphisms( v ) = IsZeroForMorphisms( w / H ) );[127X[104X
+    [4X[25X>[125X [27X        Assert( 0, eq( G( v ), w / H ) and eq( F( G( v ) ), v ) );[127X[104X
+    [4X[25X>[125X [27X    od;[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, IsEqualForObjects( G( F( Y / H ) ), Y / H ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, eq( F( g / H ), IdentityMorphism( F( objX / H ) ) ) );[127X[104X
+    [4X[25X>[125X [27X    native := AdelmanCategoryObject( a, b );[127X[104X
+    [4X[25X>[125X [27X    t := AdelmanCategoryMorphism( native, m, native );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, IsZeroForMorphisms( t ) and IsZeroForMorphisms( G( t ) ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, eq( F( G( t ) ), t ) );[127X[104X
+    [4X[25X>[125X [27Xod;[127X[104X
+    [4X[25Xgap>[125X [27X# A nonsplit map distinguishes arbitrary pairs from complexes even[127X[104X
+    [4X[25Xgap>[125X [27X# when the middle identity factors through just one adjacent arrow.[127X[104X
+    [4X[25Xgap>[125X [27Xk := HomalgFieldOfRationals( );;[127X[104X
+    [4X[25Xgap>[125X [27XB := k[PathCategory( FinQuiver( "adreg(v)[x:v->v]" ) )];;[127X[104X
+    [4X[25Xgap>[125X [27XA := AlgebroidFromDataTables( B / [ B.x^2 ] );;[127X[104X
+    [4X[25Xgap>[125X [27XV := PreSheaves( A : check_admissibility := true );;[127X[104X
+    [4X[25Xgap>[125X [27XP := IndecomposableProjectiveObjects( V )[1];;[127X[104X
+    [4X[25Xgap>[125X [27XU := 1 / Target( V );;[127X[104X
+    [4X[25Xgap>[125X [27XM := CreatePreSheafByValues( V, Pair( [ U ], [ ZeroMorphism( U, U ) ] ) );;[127X[104X
+    [4X[25Xgap>[125X [27Xx := PreCompose( BasisOfExternalHom( P, M )[1], BasisOfExternalHom( M, P )[1] );;[127X[104X
+    [4X[25Xgap>[125X [27Xid := IdentityMorphism( P );;[127X[104X
+    [4X[25Xgap>[125X [27Xnot IsZeroForMorphisms( x ) and IsZeroForMorphisms( PreCompose( x, x ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XS := AdelmanCategoryAsStableCategory( V, "lifting" );;[127X[104X
+    [4X[25Xgap>[125X [27XT := AdelmanCategoryAsStableCategory( V );;[127X[104X
+    [4X[25Xgap>[125X [27XC := AmbientCategory( S );;[127X[104X
+    [4X[25Xgap>[125X [27Xpair := { a, b } -> CreatePreSheafByValues( C, Pair( [ P, P, P ], [ a, b ] ) );;[127X[104X
+    [4X[25Xgap>[125X [27XobjX := pair( id, x );;[127X[104X
+    [4X[25Xgap>[125X [27XY := pair( x, id );;[127X[104X
+    [4X[25Xgap>[125X [27XIsZeroForObjects( objX / T ) and IsZeroForObjects( Y / S );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XIsZeroForObjects( objX / S ) and IsZeroForObjects( Y / T );[127X[104X
+    [4X[28Xtrue[128X[104X
+  [4X[32X[104X
+  
+  
+  [1X11.5 [33X[0;0YArrows[133X[101X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "StableCategories", false );;[127X[104X
+    [4X[25Xgap>[125X [27Xk := HomalgFieldOfRationals( );;[127X[104X
+    [4X[25Xgap>[125X [27XA := AlgebroidFromDataTables( k[PathCategory( FinQuiver( "q(s,t)[a:s->t]" ) )] );;[127X[104X
+    [4X[25Xgap>[125X [27XC := PreSheaves( A : check_admissibility := true, FinalizeCategory := false );;[127X[104X
+    [4X[25Xgap>[125X [27XAddExactStructureFromAbelianCategory( C );[127X[104X
+    [4X[25Xgap>[125X [27XAddDeflationFromSomeExactProjectiveObject( C, { cat, objX } -> EpimorphismFromProjectiveCoverObject( objX ) );[127X[104X
+    [4X[25Xgap>[125X [27XAddInflationIntoSomeExactInjectiveObject( C, { cat, objX } -> MonomorphismIntoInjectiveEnvelopeObject( objX ) );[127X[104X
+    [4X[25Xgap>[125X [27XFinalize( C );;[127X[104X
+    [4X[25Xgap>[125X [27X# The two quotients kill different indecomposables for the A2 quiver.[127X[104X
+    [4X[25Xgap>[125X [27XL := StableCategoryByClassOfLiftingObjects( C, EpimorphismFromProjectiveCoverObject );;[127X[104X
+    [4X[25Xgap>[125X [27XJ := StableCategoryByClassOfColiftingObjects( C, MonomorphismIntoInjectiveEnvelopeObject );;[127X[104X
+    [4X[25Xgap>[125X [27Xprojectives := IndecomposableProjectiveObjects( C );;[127X[104X
+    [4X[25Xgap>[125X [27Xinjectives := IndecomposableInjectiveObjects( C );;[127X[104X
+    [4X[25Xgap>[125X [27XForAll( projectives, M -> IsZeroForObjects( M / L ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XForAll( injectives, M -> IsZeroForObjects( M / J ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XNumber( projectives, M -> IsZeroForObjects( M / J ) ) = 1;[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XNumber( injectives, M -> IsZeroForObjects( M / L ) ) = 1;[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27X# No Frobenius assumption. Compare the installed systems with the callbacks.[127X[104X
+    [4X[25Xgap>[125X [27XR := StableCategoryByClassOfLiftingObjects( C );;[127X[104X
+    [4X[25Xgap>[125X [27XQ := StableCategoryByClassOfColiftingObjects( C );;[127X[104X
+    [4X[25Xgap>[125X [27XAssert( 0, ForAll( Concatenation( projectives, injectives ), objX ->[127X[104X
+    [4X[25X>[125X [27X    IsZeroForObjects( objX / R ) = IsZeroForObjects( objX / L ) and[127X[104X
+    [4X[25X>[125X [27X    IsZeroForObjects( objX / Q ) = IsZeroForObjects( objX / J ) and[127X[104X
+    [4X[25X>[125X [27X    IsLiftingObject( objX ) = IsExactProjectiveObject( objX ) and[127X[104X
+    [4X[25X>[125X [27X    IsColiftingObject( objX ) = IsExactInjectiveObject( objX ) ) );;[127X[104X
+  [4X[32X[104X
+  
+  
+  [1X11.6 [33X[0;0YDual Numbers[133X[101X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "StableCategories", false );;[127X[104X
+    [4X[25Xgap>[125X [27X# The simple module over Q[x]/(x^2) has trivial loop action.[127X[104X
+    [4X[25Xgap>[125X [27Xk := HomalgFieldOfRationals( );;[127X[104X
+    [4X[25Xgap>[125X [27Xq := FinQuiver( "q(o)[x:o->o]" );;[127X[104X
+    [4X[25Xgap>[125X [27XB := k[PathCategory( q )];;[127X[104X
+    [4X[25Xgap>[125X [27XA := AlgebroidFromDataTables( B / [ B.x^2 ] );;[127X[104X
+    [4X[25Xgap>[125X [27XC := PreSheaves( A : check_admissibility := true );;[127X[104X
+    [4X[25Xgap>[125X [27XV := 1 / Target( C );;[127X[104X
+    [4X[25Xgap>[125X [27XM := CreatePreSheafByValues( C, Pair( [ V ], [ ZeroMorphism( V, V ) ] ) );;[127X[104X
+    [4X[25Xgap>[125X [27Xi := MonomorphismIntoInjectiveEnvelopeObject;;[127X[104X
+    [4X[25Xgap>[125X [27Xp := EpimorphismFromProjectiveCoverObject;;[127X[104X
+    [4X[25Xgap>[125X [27XS := StableCategoryOfFrobeniusCategory( C, i, p );;[127X[104X
+    [4X[25Xgap>[125X [27XobjX := M / S;;[127X[104X
+    [4X[25Xgap>[125X [27XP := Source( p( M ) ) / S;;[127X[104X
+    [4X[25Xgap>[125X [27Xf := IdentityMorphism( objX );;[127X[104X
+    [4X[25Xgap>[125X [27Xnot IsZeroForMorphisms( f );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XIsZeroForObjects( P );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XIsCongruentForMorphisms( ShiftOfMorphism( f ), IdentityMorphism( ShiftOfObject( objX ) ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XIsCongruentForMorphisms( InverseShiftOfMorphism( f ), IdentityMorphism( InverseShiftOfObject( objX ) ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xfor a in [ -2, 0, 2 ] do[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, IsCongruentForMorphisms( ShiftOfMorphismByInteger( f, a ),[127X[104X
+    [4X[25X>[125X [27X        IdentityMorphism( ShiftOfObjectByInteger( objX, a ) ) ) );[127X[104X
+    [4X[25X>[125X [27Xod;[127X[104X
+    [4X[25Xgap>[125X [27XIsZeroForObjects( StandardConeObject( f ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XIsWellDefined( MorphismIntoStandardConeObject( f ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XIsWellDefined( MorphismFromStandardConeObject( f ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XLength( BasisOfExternalHom( objX, objX ) ) = 1;[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XIsZeroForObjects( HomomorphismStructureOnObjects( objX, P ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XIsWellDefined( HomomorphismStructureOnMorphisms( f, f ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XT := DirectSum( [ M, Source( p( M ) ) ] ) / S;;[127X[104X
+    [4X[25Xgap>[125X [27Xfor u in [ [ UnitOfShiftAdjunction( T ), InverseOfUnitOfShiftAdjunction( T ) ],[127X[104X
+    [4X[25X>[125X [27X           [ InverseOfCounitOfShiftAdjunction( T ), CounitOfShiftAdjunction( T ) ] ] do[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, IsCongruentForMorphisms( PreCompose( u ), IdentityMorphism( T ) ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, IsCongruentForMorphisms( PreCompose( Reversed( u ) ), IdentityMorphism( Target( u[1] ) ) ) );[127X[104X
+    [4X[25X>[125X [27Xod;[127X[104X
+    [4X[25Xgap>[125X [27XL := StableCategoryByClassOfLiftingObjects( C, p );;[127X[104X
+    [4X[25Xgap>[125X [27XJ := StableCategoryByClassOfColiftingObjects( C, i );;[127X[104X
+    [4X[25Xgap>[125X [27Xfor a in [ L, J ] do[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, IsZeroForMorphisms( i( M ) / a ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, not IsZeroForObjects( M / a ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, Length( BasisOfExternalHom( M / a, M / a ) ) = 1 );[127X[104X
+    [4X[25X>[125X [27Xod;[127X[104X
+    [4X[25Xgap>[125X [27X# A square commuting only in the quotient. The left edge is zero[127X[104X
+    [4X[25Xgap>[125X [27X# and the right edge is the identity on the projective.[127X[104X
+    [4X[25Xgap>[125X [27Xa := i( M ) / S;;[127X[104X
+    [4X[25Xgap>[125X [27Xb := ZeroMorphism( objX, objX );;[127X[104X
+    [4X[25Xgap>[125X [27Xv := MorphismBetweenStandardConeObjects( a, b, IdentityMorphism( Target( a ) ), a );;[127X[104X
+    [4X[25Xgap>[125X [27XIsWellDefined( v );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XIsZeroForMorphisms( v );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xnot IsZeroForObjects( StandardConeObject( a ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xnot IsZeroForObjects( StandardConeObject( b ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+  [4X[32X[104X
+  
+  
+  [1X11.7 [33X[0;0YFree Presentations[133X[101X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "FreydCategoriesForCAP", false );;[127X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "StableCategories", false );;[127X[104X
+    [4X[25Xgap>[125X [27Xk := HomalgFieldOfRationals( );;[127X[104X
+    [4X[25Xgap>[125X [27Xeq := IsCongruentForMorphisms;;[127X[104X
+    [4X[25Xgap>[125X [27X# Compare independently constructed representatives. Only the quotient[127X[104X
+    [4X[25Xgap>[125X [27X# should kill the map, and only when its witness equation is imposed.[127X[104X
+    [4X[25Xgap>[125X [27Xcheck := function ( f, native, kill, model, equivalence )[127X[104X
+    [4X[25X>[125X [27X    local side, S, F, g, l, r, q, v;[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, IsWellDefined( f ) and not IsZeroForMorphisms( f ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, IsWellDefined( native ) and IsZeroForMorphisms( native ) = kill );[127X[104X
+    [4X[25X>[125X [27X    for side in [ "colifting", "lifting" ] do[127X[104X
+    [4X[25X>[125X [27X        S := model( V, side );[127X[104X
+    [4X[25X>[125X [27X        F := equivalence( S );[127X[104X
+    [4X[25X>[125X [27X        g := f / S;[127X[104X
+    [4X[25X>[125X [27X        Assert( 0, IsWellDefined( g ) and IsZeroForMorphisms( g ) = kill );[127X[104X
+    [4X[25X>[125X [27X        # Test the quotient in the range of the Hom structure as well.[127X[104X
+    [4X[25X>[125X [27X        q := StableHomProjection( Source( g ), Target( g ) );[127X[104X
+    [4X[25X>[125X [27X        v := InterpretMorphismAsMorphismFromDistinguishedObjectToHomomorphismStructure( f );[127X[104X
+    [4X[25X>[125X [27X        Assert( 0, IsZeroForMorphisms( PreCompose( v, q ) ) = kill );[127X[104X
+    [4X[25X>[125X [27X        Assert( 0, not IsZeroForObjects( Source( g ) ) and not IsZeroForObjects( Target( g ) ) );[127X[104X
+    [4X[25X>[125X [27X        Assert( 0, eq( F( g ), native ) and eq( InverseForMorphisms( F )( native ), g ) );[127X[104X
+    [4X[25X>[125X [27X    od;[127X[104X
+    [4X[25X>[125X [27X    if kill then[127X[104X
+    [4X[25X>[125X [27X        l := WitnessForBeingLiftableAlongMorphismFromLiftingObject( f );[127X[104X
+    [4X[25X>[125X [27X        r := WitnessForBeingColiftableAlongMorphismToColiftingObject( f );[127X[104X
+    [4X[25X>[125X [27X        Assert( 0, eq( PreCompose( l, MorphismFromLiftingObject( Target( f ) ) ), f ) );[127X[104X
+    [4X[25X>[125X [27X        Assert( 0, eq( PreCompose( MorphismToColiftingObject( Source( f ) ), r ), f ) );[127X[104X
+    [4X[25X>[125X [27X    fi;[127X[104X
+    [4X[25X>[125X [27Xend;;[127X[104X
+    [4X[25Xgap>[125X [27X# Freyd square. GAP writes paths in traversal order.[127X[104X
+    [4X[25Xgap>[125X [27XB := k[PathCategory( FinQuiver( "fr(r,m,s,n)[a:r->m,b:s->n,u:r->s,v:m->n,w:m->s]" ) )];;[127X[104X
+    [4X[25Xgap>[125X [27Xfor kill in [ true, false ] do[127X[104X
+    [4X[25X>[125X [27X    relations := [ B.a * B.v - B.u * B.b ];[127X[104X
+    [4X[25X>[125X [27X    if kill then[127X[104X
+    [4X[25X>[125X [27X        relations := Concatenation( relations, [ B.v - B.w * B.b ] );[127X[104X
+    [4X[25X>[125X [27X    fi;[127X[104X
+    [4X[25X>[125X [27X    A := AlgebroidFromDataTables( B / relations );[127X[104X
+    [4X[25X>[125X [27X    V := AdditiveClosure( A );[127X[104X
+    [4X[25X>[125X [27X    a := A.a / V; b := A.b / V;[127X[104X
+    [4X[25X>[125X [27X    u := A.u / V; v := A.v / V; w := A.w / V;[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, not IsZeroForMorphisms( v ) and eq( v, PreCompose( w, b ) ) = kill );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, not eq( u, PreCompose( a, w ) ) );[127X[104X
+    [4X[25X>[125X [27X    C := FreydPresentationCategory( V );[127X[104X
+    [4X[25X>[125X [27X    arrow := a -> CreatePreSheafByValues( C, Pair( [ Source( a ), Target( a ) ], [ a ] ) );[127X[104X
+    [4X[25X>[125X [27X    objX := arrow( a );[127X[104X
+    [4X[25X>[125X [27X    Y := arrow( b );[127X[104X
+    [4X[25X>[125X [27X    f := CreatePreSheafMorphismByValues( C, objX, [ u, v ], Y );[127X[104X
+    [4X[25X>[125X [27X    native := FreydCategoryMorphism( FreydCategoryObject( a ), v, FreydCategoryObject( b ) );[127X[104X
+    [4X[25X>[125X [27X    check( f, native, kill, FreydCategoryAsStableCategory, StableFreydEquivalence );[127X[104X
+    [4X[25X>[125X [27X    if kill then[127X[104X
+    [4X[25X>[125X [27X        Assert( 0, eq( WitnessForBeingCongruentToZero( native ), w ) );[127X[104X
+    [4X[25X>[125X [27X    fi;[127X[104X
+    [4X[25X>[125X [27Xod;[127X[104X
+    [4X[25Xgap>[125X [27X# Adelman ladder. Neither diagonal alone accounts for v.[127X[104X
+    [4X[25Xgap>[125X [27XB := k[PathCategory( FinQuiver( Concatenation([127X[104X
+    [4X[25X>[125X [27X    "ad(r,m,n,s,t,p)[a:r->m,b:m->n,c:s->t,d:t->p,",[127X[104X
+    [4X[25X>[125X [27X    "u:r->s,v:m->t,w:n->p,x:m->s,y:n->t]" ) ) )];;[127X[104X
+    [4X[25Xgap>[125X [27Xfor kill in [ true, false ] do[127X[104X
+    [4X[25X>[125X [27X    relations := [ B.a * B.v - B.u * B.c, B.b * B.w - B.v * B.d ];[127X[104X
+    [4X[25X>[125X [27X    if kill then[127X[104X
+    [4X[25X>[125X [27X        relations := Concatenation( relations, [ B.v - B.x * B.c - B.b * B.y ] );[127X[104X
+    [4X[25X>[125X [27X    fi;[127X[104X
+    [4X[25X>[125X [27X    A := AlgebroidFromDataTables( B / relations );[127X[104X
+    [4X[25X>[125X [27X    V := AdditiveClosure( A );[127X[104X
+    [4X[25X>[125X [27X    a := A.a / V; b := A.b / V; c := A.c / V; d := A.d / V;[127X[104X
+    [4X[25X>[125X [27X    u := A.u / V; v := A.v / V; w := A.w / V;[127X[104X
+    [4X[25X>[125X [27X    x := A.x / V; y := A.y / V;[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, not IsZeroForMorphisms( v ) and eq( v, PreCompose( x, c ) + PreCompose( b, y ) ) = kill );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, not IsLiftable( v, c ) and not IsColiftable( b, v ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, not IsZeroForMorphisms( PreCompose( a, b ) ) and[127X[104X
+    [4X[25X>[125X [27X        not IsZeroForMorphisms( PreCompose( c, d ) ) );[127X[104X
+    [4X[25X>[125X [27X    C := AdelmanPresentationCategory( V );[127X[104X
+    [4X[25X>[125X [27X    pair := { a, b } -> CreatePreSheafByValues( C,[127X[104X
+    [4X[25X>[125X [27X        Pair( [ Source( a ), Target( a ), Target( b ) ], [ a, b ] ) );[127X[104X
+    [4X[25X>[125X [27X    objX := pair( a, b );[127X[104X
+    [4X[25X>[125X [27X    Y := pair( c, d );[127X[104X
+    [4X[25X>[125X [27X    f := CreatePreSheafMorphismByValues( C, objX, [ u, v, w ], Y );[127X[104X
+    [4X[25X>[125X [27X    native := AdelmanCategoryMorphism( AdelmanCategoryObject( a, b ), v, AdelmanCategoryObject( c, d ) );[127X[104X
+    [4X[25X>[125X [27X    check( f, native, kill, AdelmanCategoryAsStableCategory, StableAdelmanEquivalence );[127X[104X
+    [4X[25X>[125X [27X    if kill then[127X[104X
+    [4X[25X>[125X [27X        witnesses := WitnessPairForBeingCongruentToZero( native );[127X[104X
+    [4X[25X>[125X [27X        Assert( 0, eq( witnesses[1], x ) and eq( witnesses[2], y ) );[127X[104X
+    [4X[25X>[125X [27X    fi;[127X[104X
+    [4X[25X>[125X [27Xod;[127X[104X
+  [4X[32X[104X
+  
+  
+  [1X11.8 [33X[0;0YFreyd[133X[101X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "FreydCategoriesForCAP", false );;[127X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "StableCategories", false );;[127X[104X
+    [4X[25Xgap>[125X [27XV := MatrixCategory( HomalgFieldOfRationals( ) );;[127X[104X
+    [4X[25Xgap>[125X [27XS := FreydCategoryAsStableCategory( V, "lifting" );;[127X[104X
+    [4X[25Xgap>[125X [27XT := FreydCategoryAsStableCategory( V );;[127X[104X
+    [4X[25Xgap>[125X [27XC := AmbientCategory( S );;[127X[104X
+    [4X[25Xgap>[125X [27XIsIdenticalObj( C, AmbientCategory( T ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xarrow := a -> CreatePreSheafByValues( C, Pair( [ Source( a ), Target( a ) ], [ a ] ) );;[127X[104X
+    [4X[25Xgap>[125X [27Xsquare := { objX, u, v, Y } -> CreatePreSheafMorphismByValues( C, objX, [ u, v ], Y );;[127X[104X
+    [4X[25Xgap>[125X [27Xeq := IsCongruentForMorphisms;;[127X[104X
+    [4X[25Xgap>[125X [27X# The rank-one endomorphism of k^2 presents a one-dimensional cokernel.[127X[104X
+    [4X[25Xgap>[125X [27XU := 1 / V;;[127X[104X
+    [4X[25Xgap>[125X [27Xid := IdentityMorphism( U );;[127X[104X
+    [4X[25Xgap>[125X [27Xz := ZeroMorphism( U, U );;[127X[104X
+    [4X[25Xgap>[125X [27Xa := MorphismBetweenDirectSums( [ [ id, z ], [ z, z ] ] );;[127X[104X
+    [4X[25Xgap>[125X [27XobjX := arrow( a );;[127X[104X
+    [4X[25Xgap>[125X [27Xf := square( objX, IdentityMorphism( Source( a ) ), a, objX );;[127X[104X
+    [4X[25Xgap>[125X [27Xg := IdentityMorphism( objX );;[127X[104X
+    [4X[25Xgap>[125X [27XIsWellDefined( objX ) and IsWellDefined( f ) and not IsZeroForMorphisms( f );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xp := MorphismFromLiftingObject( objX );;[127X[104X
+    [4X[25Xgap>[125X [27Xq := MorphismToColiftingObject( objX );;[127X[104X
+    [4X[25Xgap>[125X [27XIsWellDefined( p ) and IsWellDefined( q );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XIsLiftingObject( Source( p ) ) and IsColiftingObject( Target( q ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xnot IsLiftingObject( objX ) and not IsColiftingObject( objX );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xeq( PreCompose( WitnessForBeingLiftableAlongMorphismFromLiftingObject( f ), p ), f );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xeq( PreCompose( q, WitnessForBeingColiftableAlongMorphismToColiftingObject( f ) ), f );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xeq( PreCompose( LiftingMorphism( f ), p ), PreCompose( p, f ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xeq( PreCompose( q, ColiftingMorphism( f ) ), PreCompose( f, q ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XY := arrow( ZeroMorphism( U, U ) );;[127X[104X
+    [4X[25Xgap>[125X [27Xb := square( objX, ZeroMorphism( Source( a ), U ), ProjectionInFactorOfDirectSum( [ U, U ], 2 ), Y );;[127X[104X
+    [4X[25Xgap>[125X [27XIsWellDefined( b ) and not IsZeroForMorphisms( b / S );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27XAssert( 0, eq( PreCompose( LiftingMorphismWithGivenLiftingObjects( LiftingObject( objX ), b, LiftingObject( Y ) ),[127X[104X
+    [4X[25X>[125X [27X    MorphismFromLiftingObject( Y ) ), PreCompose( p, b ) ) );;[127X[104X
+    [4X[25Xgap>[125X [27XAssert( 0, eq( PreCompose( q, ColiftingMorphismWithGivenColiftingObjects( ColiftingObject( objX ), b, ColiftingObject( Y ) ) ),[127X[104X
+    [4X[25X>[125X [27X    PreCompose( b, MorphismToColiftingObject( Y ) ) ) );;[127X[104X
+    [4X[25Xgap>[125X [27Xeq( Opposite( p ), MorphismToColiftingObject( Opposite( objX ) ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xeq( Opposite( q ), MorphismFromLiftingObject( Opposite( objX ) ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xfor H in [ S, T ] do[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, Length( BasisOfExternalHom( objX / H, objX / H ) ) = 1 );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, IsZeroForMorphisms( f / H ) and not IsZeroForMorphisms( g / H ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, eq( (g + f) / H, g / H ) );[127X[104X
+    [4X[25X>[125X [27X    F := StableFreydEquivalence( H );[127X[104X
+    [4X[25X>[125X [27X    G := InverseForMorphisms( F );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, IsIdenticalObj( InverseForMorphisms( G ), F ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, eq( F( PreCompose( (g + f) / H, b / H ) ), PreCompose( F( (g + f) / H ), F( b / H ) ) ) );[127X[104X
+    [4X[25X>[125X [27X    for w in [ f, g, g + f, b ] do[127X[104X
+    [4X[25X>[125X [27X        h := F( w / H );[127X[104X
+    [4X[25X>[125X [27X        Assert( 0, IsWellDefined( h ) and IsZeroForMorphisms( h ) = IsZeroForMorphisms( w / T ) );[127X[104X
+    [4X[25X>[125X [27X        Assert( 0, eq( G( h ), w / H ) and eq( F( G( h ) ), h ) );[127X[104X
+    [4X[25X>[125X [27X    od;[127X[104X
+    [4X[25X>[125X [27Xod;[127X[104X
+  [4X[32X[104X
+  
+  
+  [1X11.9 [33X[0;0YHom[133X[101X
+  
+  [4X[32X  Example  [32X[104X
+    [4X[25Xgap>[125X [27XLoadPackage( "StableCategories", false );;[127X[104X
+    [4X[25Xgap>[125X [27Xk := HomalgFieldOfRationals( );;[127X[104X
+    [4X[25Xgap>[125X [27XB := k[PathCategory( FinQuiver( "stableHom(o)[x:o->o]" ) )];;[127X[104X
+    [4X[25Xgap>[125X [27XA := AlgebroidFromDataTables( B / [ B.x^2 ] );;[127X[104X
+    [4X[25Xgap>[125X [27XC := PreSheaves( A : check_admissibility := true, FinalizeCategory := false );;[127X[104X
+    [4X[25Xgap>[125X [27XAddExactStructureFromAbelianCategory( C );[127X[104X
+    [4X[25Xgap>[125X [27XAddFrobeniusStructure( C, MonomorphismIntoInjectiveEnvelopeObject, EpimorphismFromProjectiveCoverObject );[127X[104X
+    [4X[25Xgap>[125X [27XFinalize( C );;[127X[104X
+    [4X[25Xgap>[125X [27XV := 1 / Target( C );;[127X[104X
+    [4X[25Xgap>[125X [27XM := CreatePreSheafByValues( C, Pair( [ V ], [ ZeroMorphism( V, V ) ] ) );;[127X[104X
+    [4X[25Xgap>[125X [27XP := Source( DeflationFromSomeExactProjectiveObject( M ) );;[127X[104X
+    [4X[25Xgap>[125X [27XobjZ := DirectSum( [ M, P ] );;[127X[104X
+    [4X[25Xgap>[125X [27Xi := InjectionOfCofactorOfDirectSum( [ M, P ], 1 );;[127X[104X
+    [4X[25Xgap>[125X [27Xp := ProjectionInFactorOfDirectSum( [ M, P ], 1 );;[127X[104X
+    [4X[25Xgap>[125X [27Xe := PreCompose( p, i );;[127X[104X
+    [4X[25Xgap>[125X [27Xeq := IsCongruentForMorphisms;;[127X[104X
+    [4X[25Xgap>[125X [27Xencode := InterpretMorphismAsMorphismFromDistinguishedObjectToHomomorphismStructure;;[127X[104X
+    [4X[25Xgap>[125X [27Xdecode := InterpretMorphismFromDistinguishedObjectToHomomorphismStructureAsMorphism;;[127X[104X
+    [4X[25Xgap>[125X [27XLength( BasisOfExternalHom( objZ, objZ ) ) = 5 and not eq( e, IdentityMorphism( objZ ) );[127X[104X
+    [4X[28Xtrue[128X[104X
+    [4X[25Xgap>[125X [27Xfor S in [ StableCategoryByClassOfLiftingObjects( C ), StableCategoryByClassOfColiftingObjects( C ),[127X[104X
+    [4X[25X>[125X [27X           StableCategoryOfFrobeniusCategory( C ) ] do[127X[104X
+    [4X[25X>[125X [27X    objX := objZ / S;[127X[104X
+    [4X[25X>[125X [27X    Y := M / S;[127X[104X
+    [4X[25X>[125X [27X    q := StableHomProjection( objX, objX );[127X[104X
+    [4X[25X>[125X [27X    r := StableHomRelation( objX, objX );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, IsEpimorphism( q ) and IsZeroForMorphisms( PreCompose( r, q ) ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, IsEqualForObjects( Target( q ), HomomorphismStructureOnObjects( objX, objX ) ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, Length( BasisOfExternalHom( objX, objX ) ) = 1 );[127X[104X
+    [4X[25X>[125X [27X    v := encode( e / S );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, eq( v, encode( IdentityMorphism( objX ) ) ) and eq( v, PreCompose( encode( e ), q ) ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, eq( decode( objX, objX, v ), e / S ) and eq( encode( decode( objX, objX, v ) ), v ) );[127X[104X
+    [4X[25X>[125X [27X    # Contravariance in the first variable and covariance in the second.[127X[104X
+    [4X[25X>[125X [27X    f := i / S;[127X[104X
+    [4X[25X>[125X [27X    g := p / S;[127X[104X
+    [4X[25X>[125X [27X    h := HomomorphismStructureOnMorphisms( f, g );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, eq( PreCompose( q, h ), PreCompose( HomomorphismStructureOnMorphisms( i, p ),[127X[104X
+    [4X[25X>[125X [27X        StableHomProjection( Y, Y ) ) ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, eq( PreCompose( v, h ), encode( IdentityMorphism( Y ) ) ) );[127X[104X
+    [4X[25X>[125X [27X    Assert( 0, eq( PreCompose( h, HomomorphismStructureOnMorphisms( g, f ) ),[127X[104X
+    [4X[25X>[125X [27X        IdentityMorphism( Target( q ) ) ) );[127X[104X
+    [4X[25X>[125X [27Xod;[127X[104X
+  [4X[32X[104X
+  
