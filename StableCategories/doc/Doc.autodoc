@@ -1,21 +1,63 @@
-@Chapter Exact and Frobenius Categories
+@Chapter Stable quotients and approximations
+@Section Which morphisms become zero?
+@Section Lifting and colifting objects
+@Section Working with approximations in GAP
 
-@Section GAP categories
-@Section Exact categories operations
+@Chapter Computable exact categories
+@Section Conflations, inflations and deflations
+@Section Recognizing and completing a conflation
+@Section Pullbacks and pushouts
 
-@Chapter Lifting and Colifting systems
+@Chapter Frobenius categories and their stable quotients
+@Section Relative projectives and injectives
+@Section When the two ideals agree
+@Section Choosing an exact structure
+@Section Comparing the two ideals for a single arrow
 
-@Section Systems of lifting objects
-@Section Examples for systems of lifting objects
-@Section Systems of colifting objects
-@Section Examples for systems of colifting objects
+@Chapter Computing stable Hom objects
+@Section From a zero test to a Hom object
+@Section Functoriality of the quotient
+@Section Interpreting a stable morphism
 
-@Chapter Stable Categories
+@Chapter Freyd and Adelman categories as stable quotients
+@Section Recovering the Freyd category from squares
+@Section Recovering the Adelman category from composable pairs
+@Section Testing the two equivalences with free presentations
+@Section Graded rows over an exterior algebra
 
-@Section GAP categories 
-@Section Constructors
-@Section Example for a stable category
-@Section Stable categories defined by systems of lifting objects
-@Section Stable categories defined by systems of colifting objects
+@Chapter The triangulated structure
+@Section Suspension and its quasi-inverse
+@Section Standard cones and exact triangles (TR1)
+@Section Conflations and exact triangles
+@Section Rotation and inverse rotation (TR2)
+@Section Completing a morphism of triangles (TR3)
+@Section The octahedron (TR4)
+@Section Checking the shifts on modules
 
-@Chapter Bibliography
+@Chapter Bounded cochain complexes
+@Section The degreewise split exact structure
+@Section Contractible approximations
+@Section From the pushout to the mapping cone
+@Section The triangulated equivalence
+
+@Chapter Computing Ext for the preprojective algebra of type A3
+@Section From paths to projective modules
+@Section Computing Ext in the stable module category
+@Section Verification in the homotopy category
+@Section A nonzero map representing the zero extension
+@Section Yoneda products in the stable category
+@Section Verifying the products in the homotopy category
+
+@Chapter Operation reference
+@Section Quotient constructors
+@Section Operations for lifting and colifting systems
+@Section Exact structures
+@Section Pushouts and pullbacks
+@Section Relative projectives and injectives
+@Section Installing exact structures
+@Section Stable Hom objects
+@Section Conflations and exact triangles
+
+@Chapter Method installation
+@Section Installing lifting and colifting operations
+@Section Installing exact operations
