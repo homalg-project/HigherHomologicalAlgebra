@@ -5,6 +5,8 @@
 #
 
 ReadPackage( "ComplexesCategories", "gap/HomStructure.gi" );
+ReadPackage( "ComplexesCategories", "gap/Monoidal.gi" );
+ReadPackage( "ComplexesCategories", "gap/ClosedMonoidal.gi" );
 ReadPackage( "ComplexesCategories", "gap/Categories.gi" );
 ReadPackage( "ComplexesCategories", "gap/Objects.gi" );
 ReadPackage( "ComplexesCategories", "gap/Morphisms.gi" );
