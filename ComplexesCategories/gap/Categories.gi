@@ -182,6 +182,8 @@ InstallMethod( ComplexesCategoryByCochains,
     ADD_FUNCTIONS_OF_HOMOMORPHISM_STRUCTURE_TO_COCHAIN_COMPLEX_CATEGORY( coch_cat );
     ADD_FUNCTIONS_OF_WELL_DEFINEDNESS_TO_COCHAIN_COMPLEX_CATEGORY( coch_cat );
     ADD_FUNCTIONS_OF_RANDOM_METHODS_TO_COCHAIN_COMPLEX_CATEGORY( coch_cat );
+    _complexes_AddTensorProduct( coch_cat );
+    _complexes_AddClosedMonoidalStructure( coch_cat );
     
     Finalize( coch_cat );
     

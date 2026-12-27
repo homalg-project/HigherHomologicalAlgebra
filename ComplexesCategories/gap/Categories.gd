@@ -44,12 +44,18 @@ DeclareCategory( "IsComplexesCategoryByCochains", IsComplexesCategory );
 
 #! @Description
 #!  Creates the complexes category by cochains $\mathcal{C}^b(A)$ of an additive category $A$.
+#!  If $A$ is additive monoidal, the category has the usual tensor product of bounded complexes.
+#!  Its tensor operations assume finite bounds.
+#!  If $A$ is closed monoidal and the required operations are computable, the category is closed monoidal.
 #! @Arguments A
 #! @Returns a CAP category
 DeclareAttribute( "ComplexesCategoryByCochains", IsCapCategory );
 
 #! @Description
 #!  Creates the complexes category by chains $\mathcal{C}^b(A)$ of an additive category $A$.
+#!  If $A$ is additive monoidal, the category has the usual tensor product of bounded complexes.
+#!  Its tensor operations assume finite bounds.
+#!  If $A$ is closed monoidal and the required operations are computable, the category is closed monoidal.
 #! @Arguments A
 #! @Returns a CAP category
 DeclareAttribute( "ComplexesCategoryByChains", IsCapCategory );
