@@ -31,7 +31,10 @@
   [6XReturns:[106X  [33X[0;10Ya CAP category[133X
   
   [33X[0;0YCreates  the  complexes category by cochains [23X\mathcal{C}^b(A)[123X of an additive
-  category [23XA[123X.[133X
+  category  [23XA[123X.  If  [23XA[123X  is additive monoidal, the category has the usual tensor
+  product of bounded complexes. Its tensor operations assume finite bounds. If
+  [23XA[123X  is  closed  monoidal  and  the  required  operations  are computable, the
+  category is closed monoidal.[133X
   
   [1X1.1-5 ComplexesCategoryByChains[101X
   
@@ -39,7 +42,10 @@
   [6XReturns:[106X  [33X[0;10Ya CAP category[133X
   
   [33X[0;0YCreates  the  complexes  category  by chains [23X\mathcal{C}^b(A)[123X of an additive
-  category [23XA[123X.[133X
+  category  [23XA[123X.  If  [23XA[123X  is additive monoidal, the category has the usual tensor
+  product of bounded complexes. Its tensor operations assume finite bounds. If
+  [23XA[123X  is  closed  monoidal  and  the  required  operations  are computable, the
+  category is closed monoidal.[133X
   
   [1X1.1-6 UnderlyingCategory[101X
   
