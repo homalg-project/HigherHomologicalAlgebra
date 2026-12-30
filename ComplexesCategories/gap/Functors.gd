@@ -47,6 +47,51 @@ KeyDependentOperation( "HomologyFunctor", IsComplexesCategoryByChains, IsInt, Re
 KeyDependentOperation( "CohomologyFunctor", IsComplexesCategoryByCochains, IsInt, ReturnTrue );
 
 #! @Description
+#!  For a chain complexes category $C$ over an additive category $A$, returns
+#!  the degree-reversal equivalence $F:C\to\operatorname{ModelingCategory}(C)$,
+#!  whose range is the cochain category used to model $C$.
+#!  For a chain complex $X$ with differential $d_i:X_i\to X_{i-1}$, it is given by
+#!  $F(X)^n=X_{-n}$ and $d_{F(X)}^n=d_{-n}$. A chain map $f$ is sent to the
+#!  cochain map with components $F(f)^n=f_{-n}$. No additional sign is introduced.
+#!  Lower and upper bounds $\ell,u$ become $-u,-\ell$, respectively.
+#!  Writing composition in execution order, the chain relation
+#!  $d_i d_{i-1}=0$ gives $d_{F(X)}^n d_{F(X)}^{n+1}=0$.
+#!  The chain-map equations are preserved by the same reindexing, and
+#!  $F(fg)=F(f)F(g)$ for composable maps $f,g$.
+#!  The inverse is <C>EquivalenceToChainCategory(RangeOfFunctor(F))</C>,
+#!  which reuses the existing CAP functor <C>ReinterpretationFunctor(C)</C>.
+#!  Reflecting twice recovers every object, differential and morphism component,
+#!  as well as both bounds. Thus the two composites have the canonical
+#!  componentwise identity isomorphisms to the respective identity functors.
+#!  Over an abelian category, this gives the natural identification
+#!  $H^n(F(X))\cong H_{-n}(X)$, including the induced maps on (co)homology.
+#!  The implementation uses CAP's <C>ModelingObject</C> and <C>ModelingMorphism</C>
+#!  operations. The returned functor is cached as an attribute of $C$.
+#! @Arguments C
+#! @Returns a CAP functor
+DeclareAttribute( "EquivalenceToCochainCategory", IsComplexesCategoryByChains );
+
+#! @Description
+#!  For a cochain complexes category $C$ over an additive category $A$, returns
+#!  the degree-reversal equivalence $G:C\to\mathcal{C}_{\mathrm{chains}}(A)$.
+#!  It is given by $G(Y)_i=Y^{-i}$ and $d_i^{G(Y)}=d_Y^{-i}$, and sends a cochain
+#!  map $f$ to the chain map with components $G(f)_i=f^{-i}$.
+#!  No additional sign is introduced, and bounds $\ell,u$ become $-u,-\ell$.
+#!  The cochain relation $d_Y^n d_Y^{n+1}=0$, written in execution order,
+#!  becomes the chain relation after replacing $n$ by $-i$.
+#!  The implementation returns CAP's <C>ReinterpretationFunctor</C> for
+#!  <C>ComplexesCategoryByChains(UnderlyingCategory(C))</C>, whose modeling
+#!  category is $C$. Its inverse is
+#!  <C>EquivalenceToCochainCategory(RangeOfFunctor(G))</C>.
+#!  The two composites have the canonical componentwise identity isomorphisms
+#!  to the identity functors. Over an abelian category, the natural identification
+#!  $H_i(G(Y))\cong H^{-i}(Y)$ also preserves the induced maps on (co)homology.
+#!  The returned functor is cached as an attribute of $C$.
+#! @Arguments C
+#! @Returns a CAP functor
+DeclareAttribute( "EquivalenceToChainCategory", IsComplexesCategoryByCochains );
+
+#! @Description
 #! Returns the natural inclusion into the complexes category by cochains $A \to \mathcal{C}^b(A)$.
 #! @Arguments A
 #! @Returns a CAP functor

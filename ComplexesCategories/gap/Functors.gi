@@ -25,6 +25,34 @@ InstallMethod( StalkFunctorOp,
 end );
 
 ##
+InstallMethod( EquivalenceToCochainCategory,
+          [ IsComplexesCategoryByChains ],
+
+  function( ch_cat )
+    local F;
+
+    F := CapFunctor( "Degree-reversal equivalence from chains to cochains", ch_cat, ModelingCategory( ch_cat ) );
+
+    AddObjectFunction( F,
+      C -> ModelingObject( ch_cat, C )
+    );
+
+    AddMorphismFunction( F,
+      { S, phi, R } -> ModelingMorphism( ch_cat, phi )
+    );
+
+    return F;
+
+end );
+
+##
+InstallMethod( EquivalenceToChainCategory,
+          [ IsComplexesCategoryByCochains ],
+
+  coch_cat -> ReinterpretationFunctor( ComplexesCategoryByChains( UnderlyingCategory( coch_cat ) ) )
+);
+
+##
 BindGlobal( "_complexes_InclusionFunctorIntoComplexesCategory",
   
   function( cat, over_cochains )
