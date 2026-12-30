@@ -4,6 +4,27 @@
 # Implementations
 #
 ##
+InstallMethod( StalkFunctorOp,
+          [ IsComplexesCategory, IsInt ],
+
+  function( ch_cat, i )
+    local F;
+
+    F := CapFunctor( Concatenation( "Stalk functor in degree ", String( i ) ), UnderlyingCategory( ch_cat ), ch_cat );
+
+    AddObjectFunction( F,
+      o -> CreateComplex( ch_cat, o, i )
+    );
+
+    AddMorphismFunction( F,
+      { S, phi, R } -> CreateComplexMorphism( ch_cat, S, [ phi ], i, R )
+    );
+
+    return F;
+
+end );
+
+##
 BindGlobal( "_complexes_InclusionFunctorIntoComplexesCategory",
   
   function( cat, over_cochains )
@@ -93,3 +114,36 @@ InstallMethod( ExtendFunctorToComplexesCategoriesByCochains,
               F,
               ComplexesCategoryByCochains( RangeOfFunctor( F ) ) ) );
  
+##
+BindGlobal( "_complexes_HomologyFunctor",
+
+  function( ch_cat, i, homology_on_objects, homology_on_morphisms )
+    local F;
+
+    F := CapFunctor( Concatenation( "(Co)homology functor in degree ", String( i ) ), ch_cat, UnderlyingCategory( ch_cat ) );
+
+    AddObjectFunction( F,
+      C -> homology_on_objects( C, i )
+    );
+
+    AddMorphismFunction( F,
+      { S, phi, R } -> homology_on_morphisms( phi, i )
+    );
+
+    return F;
+
+end );
+
+##
+InstallMethod( HomologyFunctorOp,
+          [ IsComplexesCategoryByChains, IsInt ],
+
+  { ch_cat, i } -> _complexes_HomologyFunctor( ch_cat, i, HomologyAt, HomologyFunctorialAt )
+);
+
+##
+InstallMethod( CohomologyFunctorOp,
+          [ IsComplexesCategoryByCochains, IsInt ],
+
+  { ch_cat, i } -> _complexes_HomologyFunctor( ch_cat, i, CohomologyAt, CohomologyFunctorialAt )
+);
