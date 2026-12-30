@@ -3,6 +3,66 @@
 #
 # Implementations
 #
+
+##
+BindGlobal( "_homotopy_IncludeResolutionFunctor",
+
+  F -> PreCompose( F, ExtendFunctorToHomotopyCategoriesByCochains(
+      InclusionFunctor( DefiningCategory( RangeOfFunctor( F ) ) ) ) )
+);
+
+##
+InstallMethod( ProjectiveResolutionAugmentation,
+          [ IsCapCategory ],
+
+  function( A )
+    local K, eta;
+
+    K := HomotopyCategoryByCochains( A );
+
+    eta := NaturalTransformation( "Projective resolution augmentation",
+        _homotopy_IncludeResolutionFunctor( ProjectiveResolutionFunctor( A ) ), StalkFunctor( K, 0 ) );
+
+    AddNaturalTransformationFunction( eta,
+      function( S, X, T )
+        local q;
+
+        q := QuasiIsomorphismFromProjectiveResolution( T, true );
+
+        return CreateComplexMorphism( K, S, Morphisms( q ), T );
+
+    end );
+
+    return eta;
+
+end );
+
+##
+InstallMethod( InjectiveResolutionCoaugmentation,
+          [ IsCapCategory ],
+
+  function( A )
+    local K, eta;
+
+    K := HomotopyCategoryByCochains( A );
+
+    eta := NaturalTransformation( "Injective resolution coaugmentation",
+        StalkFunctor( K, 0 ), _homotopy_IncludeResolutionFunctor( InjectiveResolutionFunctor( A ) ) );
+
+    AddNaturalTransformationFunction( eta,
+      function( S, X, T )
+        local q;
+
+        q := QuasiIsomorphismIntoInjectiveResolution( S, true );
+
+        return CreateComplexMorphism( K, S, Morphisms( q ), T );
+
+    end );
+
+    return eta;
+
+end );
+
 ##
 BindGlobal( "_homotopy_ExtendNaturalTransformationToHomotopyCategories",
   

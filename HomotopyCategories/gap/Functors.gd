@@ -80,5 +80,53 @@ DeclareAttribute( "EquivalenceToChainCategory", IsHomotopyCategoryByCochains );
 DeclareAttribute( "ExtendFunctorToHomotopyCategoriesByCochains", IsCapFunctor );
 DeclareAttribute( "ExtendFunctorToHomotopyCategoriesByChains", IsCapFunctor );
 
+#! @Section Resolution functors
+
+#! @Description
+#!  For a homotopy category $K(A)$ over a computable abelian category with
+#!  enough projectives, computes projective replacements and comparison maps
+#!  using <C>ProjectiveResolution</C> and <C>MorphismBetweenProjectiveResolutions</C>.
+#!  The range is the homotopy category of the full subcategory of projective
+#!  objects, with the same chain or cochain convention as $K(A)$.
+#!  Inputs must have finite support bounds, and the existing resolution
+#!  procedure with its finite flag set to <C>true</C> must terminate on them.
+#!  The flag searches for a finite bound; it does not decide termination.
+#!  For cochains the replacements are bounded above complexes of projectives,
+#!  hence homotopically projective. The comparison theorem gives existence and
+#!  uniqueness up to homotopy of lifts along the augmentation quasi-isomorphisms.
+#!  Therefore the identity and composition laws hold in the homotopy category,
+#!  and homotopic input maps give the same output class. Chains use degree reversal.
+#!  The returned functor is cached.
+#! @Arguments K
+#! @Returns a CAP functor
 DeclareAttribute( "LocalizationFunctorByProjectiveObjects", IsHomotopyCategory );
+
+#! @Description
+#!  Dually computes injective replacements using <C>InjectiveResolution</C> and
+#!  <C>MorphismBetweenInjectiveResolutions</C>, preserving the chain or cochain
+#!  convention. It requires a computable abelian category with enough injectives,
+#!  finite input bounds and termination of the finite resolution procedure.
+#!  Bounded below cochain complexes of injectives are homotopically injective;
+#!  the dual comparison theorem makes the chosen comparison maps functorial
+#!  on homotopy classes. The returned functor is cached.
+#! @Arguments K
+#! @Returns a CAP functor
 DeclareAttribute( "LocalizationFunctorByInjectiveObjects", IsHomotopyCategory );
+
+#! @Description
+#!  Returns $P:A\to K^b(\mathrm{Proj} A)$ by composing the degree-zero stalk
+#!  functor with <C>LocalizationFunctorByProjectiveObjects</C> for cochains.
+#!  It requires the projective existence and termination hypotheses above
+#!  for the objects being processed. Comparison maps are chosen by the existing
+#!  algorithm, with functoriality understood modulo homotopy. The functor is cached.
+#! @Arguments A
+#! @Returns a CAP functor
+DeclareAttribute( "ProjectiveResolutionFunctor", IsCapCategory );
+
+#! @Description
+#!  Returns $I:A\to K^b(\mathrm{Inj} A)$ by resolving degree-zero stalks by
+#!  injectives, in the cochain convention. It requires the dual existence and
+#!  termination hypotheses. The functor is cached.
+#! @Arguments A
+#! @Returns a CAP functor
+DeclareAttribute( "InjectiveResolutionFunctor", IsCapCategory );

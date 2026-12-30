@@ -160,97 +160,131 @@ InstallMethod( ExtendFunctorToHomotopyCategoriesByChains,
 end );
 
 ##
+BindGlobal( "_homotopy_ResolutionFunctor",
+
+  function( K, subcategory, resolve, compare, name )
+    local A, L, F;
+
+    A := subcategory( DefiningCategory( K ) );
+
+    L := HomotopyCategoryByCochains( A );
+
+    F := CapFunctor( name, K, L );
+
+    AddObjectFunction( F,
+      function( X )
+        local R, lo, hi, z;
+
+        lo := LowerBound( X );
+        hi := UpperBound( X );
+
+        if lo > hi then
+            z := ZeroObject( DefiningCategory( K ) );
+
+            return CreateComplex( L,
+                [ AsZFunction( i -> AsSubcategoryCell( A, z ) ),
+                  AsZFunction( i -> AsSubcategoryCell( A, ZeroMorphism( z, z ) ) ), 1, 0 ] );
+        elif not IsInt( lo ) or not IsInt( hi ) then
+            Error( "finite resolution functors require finite support bounds" );
+        fi;
+
+        R := resolve( UnderlyingCell( X ), true );
+
+        return CreateComplex( L,
+            [ AsZFunction( i -> AsSubcategoryCell( A, R[i] ) ),
+              AsZFunction( i -> AsSubcategoryCell( A, R^i ) ),
+              LowerBound( R ), UpperBound( R ) ] );
+
+    end );
+
+    AddMorphismFunction( F,
+      function( S, f, T )
+        local g;
+
+        if LowerBound( Source( f ) ) > UpperBound( Source( f ) ) or
+           LowerBound( Range( f ) ) > UpperBound( Range( f ) ) then
+            return CreateComplexMorphism( L, S,
+                AsZFunction( i -> AsSubcategoryCell( A,
+                    ZeroMorphism( UnderlyingCell( S[i] ), UnderlyingCell( T[i] ) ) ) ), T );
+        fi;
+
+        g := compare( UnderlyingCell( f ), true );
+
+        return CreateComplexMorphism( L, S,
+            AsZFunction( i -> AsSubcategoryCell( A, g[i] ) ), T );
+
+    end );
+
+    return F;
+
+end );
+
+##
+BindGlobal( "_homotopy_TransportResolutionFunctor",
+
+  function( K, F )
+
+    return PreCompose( PreCompose( EquivalenceToCochainCategory( K ), F ),
+        EquivalenceToChainCategory( RangeOfFunctor( F ) ) );
+
+end );
+
+##
 InstallMethod( LocalizationFunctorByProjectiveObjects,
           [ IsHomotopyCategory ],
-  
-  function ( homotopy_category )
-    local cat, projs, homotopy_category_projs, name, F;
-    
-    cat := DefiningCategory( homotopy_category );
-    
-    projs := ValueGlobal( "FullSubcategoryOfProjectiveObjects" )( cat );
-    
-    homotopy_category_projs := HomotopyCategoryByCochains( projs );
-    
-    name := "Localization functor via projective objects";
-    
-    F := CapFunctor( name, homotopy_category, homotopy_category_projs );
-    
-    ##
-    AddObjectFunction( F,
-      function( C )
-        local PC, objs, diffs;
-        
-        PC := ProjectiveResolution( UnderlyingCell( C ), true );
-        
-        objs := AsZFunction( i -> AsSubcategoryCell( projs, PC[i] ) );
-        diffs := AsZFunction( i -> AsSubcategoryCell( projs, PC^i ) );
-        
-        return CreateComplex( homotopy_category_projs, [ objs, diffs, LowerBound( PC ), UpperBound( PC ) ] );
-        
-    end );
-    
-    ##
-    AddMorphismFunction( F,
-      function( S, phi, R )
-        local P_phi, morphisms;
-        
-        P_phi := MorphismBetweenProjectiveResolutions( UnderlyingCell( phi ), true );
-        
-        morphisms := AsZFunction( i -> AsSubcategoryCell( projs, P_phi[i] ) );
-        
-        return CreateComplexMorphism( homotopy_category_projs, S, morphisms, R );
-        
-    end );
-    
-    return F;
-    
+
+  function( K )
+
+    if IsHomotopyCategoryByChains( K ) then
+        return _homotopy_TransportResolutionFunctor( K,
+            LocalizationFunctorByProjectiveObjects( ModelingCategory( K ) ) );
+    fi;
+
+    return _homotopy_ResolutionFunctor( K, FullSubcategoryOfProjectiveObjects,
+        ProjectiveResolution, MorphismBetweenProjectiveResolutions,
+        "Localization functor via projective objects" );
+
 end );
 
 ##
 InstallMethod( LocalizationFunctorByInjectiveObjects,
           [ IsHomotopyCategory ],
-  function( homotopy_category )
-    local cat, projs, homotopy_category_projs, name, F;
-    
-    cat := DefiningCategory( homotopy_category );
-    
-    projs := ValueGlobal( "FullSubcategoryOfInjectiveObjects" )( cat );
-    
-    homotopy_category_projs := HomotopyCategoryByCochains( projs );
-    
-    name := "Localization functor via injective objects";
-    
-    F := CapFunctor( name, homotopy_category, homotopy_category_projs );
-    
-    ##
-    AddObjectFunction( F,
-      function( C )
-        local PC, objs, diffs;
-        
-        PC := InjectiveResolution( UnderlyingCell( C ), true );
-        
-        objs := AsZFunction( i -> AsSubcategoryCell( projs, PC[i] ) );
-        diffs := AsZFunction( i -> AsSubcategoryCell( projs, PC^i ) );
-        
-        return CreateComplex( homotopy_category_projs, [ objs, diffs, LowerBound( PC ), UpperBound( PC ) ] );
-        
-    end );
-    
-    ##
-    AddMorphismFunction( F,
-      function( S, phi, R )
-        local P_phi, morphisms;
-        
-        P_phi := MorphismBetweenInjectiveResolutions( UnderlyingCell( phi ), true );
-        
-        morphisms := AsZFunction( i -> AsSubcategoryCell( projs, P_phi[i] ) );
-        
-        return CreateComplexMorphism( homotopy_category_projs, S, morphisms, R );
-        
-    end );
-    
-    return F;
-    
+
+  function( K )
+
+    if IsHomotopyCategoryByChains( K ) then
+        return _homotopy_TransportResolutionFunctor( K,
+            LocalizationFunctorByInjectiveObjects( ModelingCategory( K ) ) );
+    fi;
+
+    return _homotopy_ResolutionFunctor( K, FullSubcategoryOfInjectiveObjects,
+        InjectiveResolution, MorphismBetweenInjectiveResolutions,
+        "Localization functor via injective objects" );
+
 end );
 
+##
+InstallMethod( ProjectiveResolutionFunctor,
+          [ IsCapCategory ],
+
+  function( A )
+    local K;
+
+    K := HomotopyCategoryByCochains( A );
+
+    return PreCompose( StalkFunctor( K, 0 ), LocalizationFunctorByProjectiveObjects( K ) );
+
+end );
+
+##
+InstallMethod( InjectiveResolutionFunctor,
+          [ IsCapCategory ],
+
+  function( A )
+    local K;
+
+    K := HomotopyCategoryByCochains( A );
+
+    return PreCompose( StalkFunctor( K, 0 ), LocalizationFunctorByInjectiveObjects( K ) );
+
+end );
