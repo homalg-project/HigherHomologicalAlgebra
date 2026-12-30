@@ -133,3 +133,35 @@ InstallMethod( ExtendExactFunctorToDerivedCategoriesByCochains,
   F -> _derived_DescendFunctorToDerivedCategoriesByCochains(
       ExtendFunctorToHomotopyCategoriesByCochains( F ) )
 );
+
+##
+BindGlobal( "_derived_DeriveFunctorByCochains",
+
+  function( F, localization )
+    local R, inclusion, G;
+
+    R := localization( HomotopyCategoryByCochains( SourceOfFunctor( F ) ) );
+
+    inclusion := InclusionFunctor( DefiningCategory( RangeOfFunctor( R ) ) );
+
+    G := PreCompose( R, ExtendFunctorToHomotopyCategoriesByCochains( inclusion ) );
+
+    G := PreCompose( G, ExtendFunctorToHomotopyCategoriesByCochains( F ) );
+
+    return _derived_DescendFunctorToDerivedCategoriesByCochains( G );
+
+end );
+
+##
+InstallMethod( LeftDerivedFunctorByCochains,
+          [ IsCapFunctor ],
+
+  F -> _derived_DeriveFunctorByCochains( F, LocalizationFunctorByProjectiveObjects )
+);
+
+##
+InstallMethod( RightDerivedFunctorByCochains,
+          [ IsCapFunctor ],
+
+  F -> _derived_DeriveFunctorByCochains( F, LocalizationFunctorByInjectiveObjects )
+);
