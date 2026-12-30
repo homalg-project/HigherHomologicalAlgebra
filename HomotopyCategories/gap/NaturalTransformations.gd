@@ -33,9 +33,32 @@ DeclareAttribute( "ProjectiveResolutionAugmentation", IsCapCategory );
 #! @Returns a CAP natural transformation
 DeclareAttribute( "InjectiveResolutionCoaugmentation", IsCapCategory );
 
+#! @Section Degreewise natural transformations
+
+#! @Description
+#!  For a natural transformation $\eta:F\Rightarrow G$ between additive
+#!  functors, returns its degreewise extension $K(\eta):K(F)\Rightarrow K(G)$
+#!  on chain homotopy categories. Its component at $X$ has degree-$n$
+#!  component $\eta_{X_n}$. Naturality of $\eta$ with the differentials makes
+#!  this a chain map, and with arbitrary chain maps proves its naturality.
+#!  It is compatible with the canonical shift comparisons: in execution
+#!  order, $K(\eta)_{\Sigma X}\,\chi^G_X
+#!  =\chi^F_X\,\Sigma(K(\eta)_X)$.
+#!  Each degree reduces this equation to $\eta_{X_{n-1}}=\eta_{X_{n-1}}$.
+#!  The transformation is cached.
+#! @Arguments eta
+#! @Returns a CAP natural transformation
 DeclareAttribute( "ExtendNaturalTransformationToHomotopyCategoriesByChains",
   IsCapNaturalTransformation );
 
+#! @Description
+#!  Returns the corresponding degreewise extension on cochain homotopy
+#!  categories. For $\eta:F\Rightarrow G$ between additive functors, the
+#!  degree-$n$ component at $X$ is $\eta_{X^n}$; the naturality and shift
+#!  compatibility arguments above apply with $X^{n+1}$ in the shifted degree.
+#!  The transformation is cached.
+#! @Arguments eta
+#! @Returns a CAP natural transformation
 DeclareAttribute( "ExtendNaturalTransformationToHomotopyCategoriesByCochains",
   IsCapNaturalTransformation );
 

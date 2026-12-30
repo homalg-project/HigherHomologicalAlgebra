@@ -77,7 +77,40 @@ DeclareAttribute( "EquivalenceToCochainCategory", IsHomotopyCategoryByChains );
 DeclareAttribute( "EquivalenceToChainCategory", IsHomotopyCategoryByCochains );
 
 
+#! @Section Degreewise extensions
+
+#! @Description
+#!  For an additive functor $F:A\to B$, returns its degreewise extension
+#!  $K(F):K(A)\to K(B)$ in the cochain convention, using
+#!  <C>ExtendFunctorToComplexesCategoriesByCochains</C> on representatives.
+#!  Additivity is a precondition supplied by the caller: it ensures that
+#!  $F$ preserves zero maps, sums, negatives and the homotopy equation.
+#!  Thus homotopic cochain maps have homotopic images.
+#!  The extension is equipped with its canonical shift comparison
+#!  $\chi_X:K(F)(\Sigma X)\to\Sigma K(F)(X)$, whose degreewise components
+#!  are identities. Indeed, $(\Sigma X)^n=X^{n+1}$ with differential
+#!  $-d_X^{n+1}$, and $F(-d)=-F(d)$.
+#!  The canonical biproduct comparison identifies $K(F)(C(f))$ with
+#!  $C(K(F)(f))$: both cone differentials have entries $-F(d_X)$,
+#!  $F(f)$, zero and $F(d_Y)$. This comparison also respects the inclusion
+#!  and projection of the cone triangle, with $\chi$ on its last vertex.
+#!  Consequently $K(F)$ preserves distinguished triangles, even when
+#!  $F$ is not exact between abelian categories. Its shift comparison
+#!  permits <C>ExtendFunctorToCategoryOfTriangles</C>.
+#!  The functor is cached.
+#! @Arguments F
+#! @Returns a CAP functor with its shift comparison
 DeclareAttribute( "ExtendFunctorToHomotopyCategoriesByCochains", IsCapFunctor );
+
+#! @Description
+#!  Returns the degreewise extension of an additive functor in the chain
+#!  convention, using <C>ExtendFunctorToComplexesCategoriesByChains</C>.
+#!  The same additivity precondition applies. Here $(\Sigma X)_n=X_{n-1}$
+#!  with differential $-d_{X,n-1}$, so the canonical shift comparison again
+#!  has identity components and the cone argument above applies.
+#!  This constructs an exact functor of homotopy categories and caches it.
+#! @Arguments F
+#! @Returns a CAP functor with its shift comparison
 DeclareAttribute( "ExtendFunctorToHomotopyCategoriesByChains", IsCapFunctor );
 
 #! @Section Resolution functors

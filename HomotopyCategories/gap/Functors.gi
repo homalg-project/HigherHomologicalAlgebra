@@ -130,6 +130,11 @@ InstallMethod( ExtendFunctorToHomotopyCategoriesByCochains,
     AddObjectFunction( G, C -> ObjectConstructor( homotopy_category_2, ApplyFunctor( F, UnderlyingCell( C ) ) ) );
     
     AddMorphismFunction( G, { S, alpha, R } -> MorphismConstructor( S, ApplyFunctor( F, UnderlyingCell( alpha ) ), R ) );
+
+    SetShiftComparisonByComponents( G,
+      { S, X, T } -> CreateComplexMorphism( homotopy_category_2, S,
+          AsZFunction( i -> IdentityMorphism( S[i] ) ), T )
+    );
     
     return G;
     
@@ -154,6 +159,11 @@ InstallMethod( ExtendFunctorToHomotopyCategoriesByChains,
     AddObjectFunction( G, C -> ObjectConstructor( homotopy_category_2, ApplyFunctor( F, UnderlyingCell( C ) ) ) );
     
     AddMorphismFunction( G, { S, alpha, R } -> MorphismConstructor( S, ApplyFunctor( F, UnderlyingCell( alpha ) ), R ) );
+
+    SetShiftComparisonByComponents( G,
+      { S, X, T } -> CreateComplexMorphism( homotopy_category_2, S,
+          AsZFunction( i -> IdentityMorphism( S[i] ) ), T )
+    );
     
     return G;
     
