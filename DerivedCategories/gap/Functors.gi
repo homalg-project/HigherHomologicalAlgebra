@@ -70,3 +70,66 @@ InstallMethod( UniversalFunctorFromDerivedCategory,
     
 end );
 
+
+##
+InstallMethod( StalkFunctorOp,
+          [ IsDerivedCategoryByCochains, IsInt ],
+
+  function( D, i )
+    local K;
+
+    K := UnderlyingCategory( D );
+
+    return PreCompose( StalkFunctor( K, i ), LocalizationFunctor( K ) );
+
+end );
+
+##
+InstallMethod( CohomologyFunctorOp,
+          [ IsDerivedCategoryByCochains, IsInt ],
+
+  function( D, i )
+
+    return UniversalFunctorFromDerivedCategory( CohomologyFunctor( UnderlyingCategory( D ), i ) );
+
+end );
+
+##
+# The caller supplies preservation of quasi-isomorphisms by G.
+BindGlobal( "_derived_DescendFunctorToDerivedCategoriesByCochains",
+
+  function( G )
+    local D, E, H;
+
+    D := DerivedCategoryByCochains( DefiningCategory( SourceOfFunctor( G ) ) );
+
+    E := DerivedCategoryByCochains( DefiningCategory( RangeOfFunctor( G ) ) );
+
+    H := CapFunctor( Concatenation( "Descent of ( ", Name( G ), " ) to derived categories" ), D, E );
+
+    AddObjectFunction( H,
+      X -> ObjectConstructor( E, ApplyFunctor( G, UnderlyingCell( X ) ) )
+    );
+
+    AddMorphismFunction( H,
+      function( S, f, T )
+        local pair;
+
+        pair := DefiningPairOfMorphisms( f );
+
+        return MorphismConstructor( E, S,
+            [ ApplyFunctor( G, pair[1] ), ApplyFunctor( G, pair[2] ) ], T );
+
+    end );
+
+    return H;
+
+end );
+
+##
+InstallMethod( ExtendExactFunctorToDerivedCategoriesByCochains,
+          [ IsCapFunctor ],
+
+  F -> _derived_DescendFunctorToDerivedCategoriesByCochains(
+      ExtendFunctorToHomotopyCategoriesByCochains( F ) )
+);
