@@ -4,6 +4,112 @@
 # Implementations
 #
 
+##
+InstallMethod( StalkFunctorOp,
+          [ IsHomotopyCategory, IsInt ],
+
+  function( K, i )
+    local F;
+
+    F := CapFunctor( Concatenation( "Stalk functor in degree ", String( i ) ), DefiningCategory( K ), K );
+
+    AddObjectFunction( F, X -> CreateComplex( K, X, i ) );
+
+    AddMorphismFunction( F,
+      { S, f, T } -> CreateComplexMorphism( K, S, [ f ], i, T )
+    );
+
+    return F;
+
+end );
+
+##
+BindGlobal( "_homotopy_HomologyFunctor",
+
+  function( K, i, on_objects, on_morphisms )
+    local F;
+
+    F := CapFunctor( Concatenation( "(Co)homology functor in degree ", String( i ) ), K, DefiningCategory( K ) );
+
+    AddObjectFunction( F, X -> on_objects( X, i ) );
+
+    AddMorphismFunction( F, { S, f, T } -> on_morphisms( f, i ) );
+
+    return F;
+
+end );
+
+##
+InstallMethod( HomologyFunctorOp,
+          [ IsHomotopyCategoryByChains, IsInt ],
+
+  { K, i } -> _homotopy_HomologyFunctor( K, i, HomologyAt, HomologyFunctorialAt )
+);
+
+##
+InstallMethod( CohomologyFunctorOp,
+          [ IsHomotopyCategoryByCochains, IsInt ],
+
+  { K, i } -> _homotopy_HomologyFunctor( K, i, CohomologyAt, CohomologyFunctorialAt )
+);
+
+##
+InstallMethod( StalkEquivalenceOp,
+          [ IsHomotopyCategory, IsInt ],
+
+  function( K, i )
+    local full;
+
+    full := FullSubcategoryByObjectMembershipFunction( K,
+      { cat, X } -> LowerBound( X ) > UpperBound( X ) or
+          ( LowerBound( X ) >= i and UpperBound( X ) <= i )
+      : name_of_full_subcategory := Concatenation( "Stalks in degree ", String( i ) ) );
+
+    return RestrictFunctorToFullSubcategoryOfRange( StalkFunctor( K, i ), full );
+
+end );
+
+##
+InstallMethod( InverseStalkEquivalenceOp,
+          [ IsHomotopyCategory, IsInt ],
+
+  function( K, i )
+    local F;
+
+    F := CapFunctor( "Evaluation on stalks", RangeOfFunctor( StalkEquivalence( K, i ) ), DefiningCategory( K ) );
+
+    AddObjectFunction( F, X -> UnderlyingCell( X )[i] );
+
+    AddMorphismFunction( F, { S, f, T } -> UnderlyingCell( f )[i] );
+
+    return F;
+
+end );
+
+##
+InstallMethod( EquivalenceToCochainCategory,
+          [ IsHomotopyCategoryByChains ],
+
+  function( K )
+    local F;
+
+    F := CapFunctor( "Degree reversal from chains to cochains up to homotopy", K, ModelingCategory( K ) );
+
+    AddObjectFunction( F, X -> ModelingObject( K, X ) );
+
+    AddMorphismFunction( F, { S, f, T } -> ModelingMorphism( K, f ) );
+
+    return F;
+
+end );
+
+##
+InstallMethod( EquivalenceToChainCategory,
+          [ IsHomotopyCategoryByCochains ],
+
+  K -> ReinterpretationFunctor( HomotopyCategoryByChains( DefiningCategory( K ) ) )
+);
+
 
 ##
 InstallMethod( ExtendFunctorToHomotopyCategoriesByCochains,
