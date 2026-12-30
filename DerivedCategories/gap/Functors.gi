@@ -165,3 +165,79 @@ InstallMethod( RightDerivedFunctorByCochains,
 
   F -> _derived_DeriveFunctorByCochains( F, LocalizationFunctorByInjectiveObjects )
 );
+
+##
+InstallMethodWithCache( UnitOfDerivedAdjunctionByCochains,
+          [ IsCapFunctor, IsCapFunctor, IsCapNaturalTransformation ],
+
+  function( T, H, eta )
+    local L, R, kT, kH, unit, derived;
+
+    L := LeftDerivedFunctorByCochains( T );
+
+    R := RightDerivedFunctorByCochains( H );
+
+    kT := ExtendFunctorToHomotopyCategoriesByCochains( T );
+
+    kH := ExtendFunctorToHomotopyCategoriesByCochains( H );
+
+    unit := ExtendNaturalTransformationToHomotopyCategoriesByCochains( eta );
+
+    derived := NaturalTransformation( "Derived unit", IdentityFunctor( SourceOfFunctor( L ) ), PreCompose( L, R ) );
+
+    AddNaturalTransformationFunction( derived,
+      function( S, X, U )
+        local q, i, m;
+
+        q := QuasiIsomorphismFromProjectiveResolution( UnderlyingCell( X ), true );
+
+        i := QuasiIsomorphismIntoInjectiveResolution( ApplyFunctor( kT, Source( q ) ), true );
+
+        m := PreCompose( ApplyNaturalTransformation( unit, Source( q ) ), ApplyFunctor( kH, i ) );
+
+        return MorphismConstructor( S, [ q, m ], U );
+
+    end );
+
+    return derived;
+
+end );
+
+##
+InstallMethodWithCache( CounitOfDerivedAdjunctionByCochains,
+          [ IsCapFunctor, IsCapFunctor, IsCapNaturalTransformation ],
+
+  function( T, H, epsilon )
+    local L, R, kT, kH, counit, derived, loc;
+
+    L := LeftDerivedFunctorByCochains( T );
+
+    R := RightDerivedFunctorByCochains( H );
+
+    kT := ExtendFunctorToHomotopyCategoriesByCochains( T );
+
+    kH := ExtendFunctorToHomotopyCategoriesByCochains( H );
+
+    counit := ExtendNaturalTransformationToHomotopyCategoriesByCochains( epsilon );
+
+    loc := LocalizationFunctor( RangeOfFunctor( kT ) );
+
+    derived := NaturalTransformation( "Derived counit", PreCompose( R, L ), IdentityFunctor( RangeOfFunctor( L ) ) );
+
+    AddNaturalTransformationFunction( derived,
+      function( S, Y, U )
+        local i, q, m;
+
+        i := QuasiIsomorphismIntoInjectiveResolution( UnderlyingCell( Y ), true );
+
+        q := QuasiIsomorphismFromProjectiveResolution( ApplyFunctor( kH, Range( i ) ), true );
+
+        m := PreCompose( ApplyFunctor( kT, q ), ApplyNaturalTransformation( counit, Range( i ) ) );
+
+        return PreCompose( ApplyFunctor( loc, m ), InverseForMorphisms( ApplyFunctor( loc, i ) ) );
+
+    end );
+
+    return derived;
+
+end );

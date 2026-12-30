@@ -133,3 +133,58 @@ DeclareAttribute( "LeftDerivedFunctorByCochains", IsCapFunctor );
 #! @Arguments F
 #! @Returns a CAP functor
 DeclareAttribute( "RightDerivedFunctorByCochains", IsCapFunctor );
+
+#! @Section Derived adjunctions
+
+#! @Description
+#!  Let $T:A\to B$ and $H:B\to A$ be additive adjoint functors between
+#!  computable abelian categories, with ordinary unit
+#!  $\eta_X:X\to H(T(X))$. The caller supplies this adjunction and its unit;
+#!  the adjunction laws are preconditions. Degreewise extension of the
+#!  ordinary unit and counit gives the adjunction $K(T)\dashv K(H)$, with
+#!  the componentwise identity identifications of extended composites.
+#!  Write $L=LT$ and $R=RH$. This operation returns the unit of $L\dashv R$,
+#!  from the identity on $D(A)$ to <C>PreCompose(L,R)</C>.
+#!  The hypotheses of both total derived functors apply: $A$ needs enough
+#!  projectives, $B$ enough injectives, and the finite-resolution searches
+#!  must terminate on all inputs, roof apices and intermediate objects used.
+#!  In particular, $P(H(IY))$ and $I(T(PX))$ must be computable and bounded.
+#!  No exactness of $T$ or $H$ beyond their adjunction is assumed.
+#!  Write $q_X:PX\to X$ and $i_Y:Y\to IY$ for the chosen replacements.
+#!  At $X$ the derived unit is the roof with denominator $q_X$ and numerator
+#!  $\eta_{PX}\,H(i_{T(PX)}):PX\to H(I(T(PX)))$, in execution order.
+#!  The implementation reuses the projective augmentation, injective
+#!  coaugmentation and degreewise extension of the ordinary unit.
+#!  To justify the derived adjunction, compute its morphisms using the
+#!  homotopically projective representative $PX$ and homotopically injective
+#!  representative $IY$. The natural bijections are
+#!  $\mathrm{Hom}_{D(B)}(LT(X),Y)\cong\mathrm{Hom}_{K(B)}(T(PX),IY)$,
+#!  $\mathrm{Hom}_{K(B)}(T(PX),IY)\cong\mathrm{Hom}_{K(A)}(PX,H(IY))$,
+#!  and $\mathrm{Hom}_{K(A)}(PX,H(IY))\cong\mathrm{Hom}_{D(A)}(X,RH(Y))$.
+#!  The middle bijection comes from the degreewise adjunction and respects
+#!  homotopies. Under these bijections the identity of $LT(X)$ gives the
+#!  stated unit. This proves naturality and, together with the corresponding
+#!  counit, the two triangle identities. The result is cached.
+#! @Arguments T, H, eta
+#! @Returns a CAP natural transformation
+DeclareOperationWithCache( "UnitOfDerivedAdjunctionByCochains",
+    [ IsCapFunctor, IsCapFunctor, IsCapNaturalTransformation ] );
+
+#! @Description
+#!  For the same additive adjunction, with ordinary counit
+#!  $\epsilon_Y:T(H(Y))\to Y$, returns the counit of $LT\dashv RH$, from
+#!  <C>PreCompose(R,L)</C>
+#!  to the identity on $D(B)$. The same adjunction and termination
+#!  preconditions apply. At $Y$ its representative first applies
+#!  $T(q_{H(IY)})$ and then $\epsilon_{IY}$, giving a map
+#!  $T(P(H(IY)))\to IY$. It then composes with the inverse of $i_Y$ after
+#!  localization in $D(B)$. Thus $i_Y$ is never inverted in $K(B)$.
+#!  The formula is the transpose of the identity of $RH(Y)$ under the
+#!  bijections above, which establishes naturality and the triangle identities.
+#!  The implementation reuses the ordinary counit extended degreewise and
+#!  the existing localization, inversion and composition operations.
+#!  The result is cached.
+#! @Arguments T, H, epsilon
+#! @Returns a CAP natural transformation
+DeclareOperationWithCache( "CounitOfDerivedAdjunctionByCochains",
+    [ IsCapFunctor, IsCapFunctor, IsCapNaturalTransformation ] );

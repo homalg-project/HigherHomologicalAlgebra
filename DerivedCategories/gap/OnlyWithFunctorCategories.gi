@@ -328,7 +328,8 @@ InstallMethod( UnitOfTensorHomAdjunction,
                                         cokernel_projection ) ), k );
                     end );
         
-        return ColiftAlongEpimorphism( EpimorphismFromProjectiveCoverObject( F ), UniversalMorphismFromDirectSum( gens ) );
+        return ColiftAlongEpimorphism( EpimorphismFromProjectiveCoverObject( F ),
+                    UniversalMorphismFromDirectSum( PSh, List( gens, Source ), HT_F, gens ) );
         
     end );
     
