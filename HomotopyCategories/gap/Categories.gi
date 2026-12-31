@@ -127,6 +127,10 @@ InstallMethod( HomotopyCategoryByChains,
     SetDefiningCategory( ch_homotopy_cat, cat );
     
     SetAmbientCategory( ch_homotopy_cat, ch_cat );
+
+    # The primitive triangulated operations are transported from the cochain model.
+    # Enable their one-step shift derivations before finalizing.
+    SetIsTriangulatedCategory( ch_homotopy_cat, true );
     
     Finalize( ch_homotopy_cat );
     
