@@ -318,19 +318,81 @@
 
 <h5>1.2-25 Rotation</h5>
 
-<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; Rotation</code>( <var class="Arg">t</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; Rotation</code>( <var class="Arg">t</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
 <p>Returns: a triangle</p>
 
-<p>The argument is an exact triangle <span class="Math">t=(\alpha,\iota,\pi)</span>. The output is the exact triangle defined by the rotation axiom, i.e., the exact triangle <span class="Math">(\iota,\pi,-\Sigma \alpha)</span>. Use the named argument <code class="code">compute_witnesses := true</code> to also compute and store the witness isomorphisms into/from the standard exact triangle.</p>
+<p>For an exact triangle <span class="Math">t=(f,g,h)</span> with vertices <span class="Math">X,Y,Z,\Sigma X</span>, returns the rotation <span class="Math">(g,h,-\Sigma f)</span>. The rotated triangle is cached. The named argument <code class="code">compute_witnesses := true</code> computes mutually inverse comparison morphisms with its standard cone triangle, with identities on the first two vertices. A later call with this option fills missing witnesses on the same cached triangle. An already stored comparison in either direction is retained. Supplied comparisons must have identities on the first two vertices. For a nonstandard input, a comparison with its standard triangle must be computable by the existing witness operations. The construction transports the rotation-axiom comparisons through this comparison, using <code class="code">MorphismBetweenStandardConeObjects</code>. For constructive rotation witnesses see K. Saleh, <em>Constructive Category Theory and Tilting Equivalences via Strong Exceptional Sequences</em> (PhD thesis, University of Siegen, 2022; <span class="URL"><a href="https://d-nb.info/1263210279/34">full text</a></span>), Definition 5.1 (TR'2, p. 122) and Theorem 5.9 (proof of TR'2, p. 126). The inverse correction below follows from Lemma B.6 (p. 221) applied to rotated triangles; the correction formula is a consequence of the lemma, rather than a formula stated there. The objective is to construct mutually inverse rotation comparisons without relying on a separate, potentially expensive computation of <code class="code">Inverse</code>. Both directions are constructed using triangle operations, and one is then corrected using addition and composition.</p>
+
+<p>To describe the inverse correction, consider two exact triangles with the same first arrow:</p>
+
+<p class="pcenter">A\xrightarrow{f}B\xrightarrow{g}C\xrightarrow{h}\Sigma A,</p>
+
+<p class="pcenter">A\xrightarrow{f}B\xrightarrow{g'}C'\xrightarrow{h'}\Sigma A.</p>
+
+<p>Suppose <span class="Math">w:C\to C'</span> and <span class="Math">v:C'\to C</span> are comparison maps which, together with identities on <span class="Math">A</span> and <span class="Math">B</span>, give morphisms of triangles. Composites are written in execution order: <span class="Math">wv</span> means first <span class="Math">w</span>, then <span class="Math">v</span>. The triangle equations are</p>
+
+<p class="pcenter">gw=g',\qquad wh'=h,\qquad g'v=g,\qquad vh=h'.</p>
+
+<p>Both comparison maps are isomorphisms, but computing them independently does not ensure <span class="Math">wv=1_C</span> and <span class="Math">vw=1_{C'}</span>.</p>
+
+<p>The errors have a special form. Put <span class="Math">\delta=wv-1_C</span>. The triangle equations give</p>
+
+<p class="pcenter">g\delta=g'v-g=0,\qquad \delta h=wvh-h=wh'-h=0.</p>
+
+<p>Rotate the first triangle to obtain</p>
+
+<p class="pcenter">B\xrightarrow{g}C\xrightarrow{h}\Sigma A
+   \xrightarrow{-\Sigma f}\Sigma B.</p>
+
+<p>Apply the contravariant part of Lemma B.6 to this triangle with <span class="Math">U=C</span>. It states that the sequence</p>
+
+<p class="pcenter">\mathrm{Hom}(\Sigma A,C)\xrightarrow{a\mapsto ha}
+   \mathrm{Hom}(C,C)\xrightarrow{b\mapsto gb}\mathrm{Hom}(B,C)</p>
+
+<p>is exact. Since <span class="Math">g\delta=0</span>, there exists <span class="Math">a:\Sigma A\to C</span> with <span class="Math">\delta=ha</span>. The other equation, <span class="Math">\delta h=0</span>, now gives</p>
+
+<p class="pcenter">\delta^2=\delta(ha)=(\delta h)a=0.</p>
+
+<p>Applying the same argument on <span class="Math">C'</span> gives <span class="Math">\varepsilon^2=0</span> for <span class="Math">\varepsilon=vw-1_{C'}</span>. Thus the errors can be nonzero, but each becomes zero after being applied twice. The factor <span class="Math">a</span> is needed only for the proof; it is not computed.</p>
+
+<p>Retain <span class="Math">w</span> and replace <span class="Math">v</span> by</p>
+
+<p class="pcenter">v'=v+v-vwv.</p>
+
+<p>Then</p>
+
+<p class="pcenter">wv'=2wv-(wv)^2=2(1_C+\delta)-(1_C+\delta)^2=1_C,</p>
+
+<p class="pcenter">v'w=2vw-(vw)^2=2(1_{C'}+\varepsilon)-(1_{C'}+\varepsilon)^2=1_{C'}.</p>
+
+<p>The correction is still a morphism of triangles: its first two components are <span class="Math">1+1-1=1</span>. In other words, the inverse formula <span class="Math">(1+\delta)^{-1}=1-\delta</span> terminates after two terms because <span class="Math">\delta^2=0</span>. If only <span class="Math">v</span> was stored, correct <span class="Math">w</span> instead.</p>
+
+<p><em>A shear example.</em> Take the cone triangle of a zero map <span class="Math">A\to B</span>, with <span class="Math">C=\Sigma A\oplus B</span>. In the row-matrix convention, its inclusion and projection, and a comparison with itself, are:</p>
+
+<p class="pcenter">
+ g=\begin{pmatrix}0&amp;1_B\end{pmatrix},\qquad
+ h=\begin{pmatrix}1_{\Sigma A}\\0\end{pmatrix},\qquad
+ w=\begin{pmatrix}1_{\Sigma A}&amp;a\\0&amp;1_B\end{pmatrix},
+ </p>
+
+<p>where <span class="Math">a:\Sigma A\to B</span>. We have <span class="Math">gw=g</span> and <span class="Math">wh=h</span>, so <span class="Math">w</span> is a valid comparison fixing the first two vertices. The identity <span class="Math">v=1_C</span> is also a valid comparison in the reverse direction, but <span class="Math">wv=w</span> is not the identity when <span class="Math">a</span> is nonzero. The correction gives</p>
+
+<p class="pcenter">
+ v'=2\,1_C-w=\begin{pmatrix}1_{\Sigma A}&amp;-a\\0&amp;1_B\end{pmatrix}=w^{-1}.
+ </p>
+
+<p>For a concrete instance in <span class="Math">K^b(\mathrm{Rows}(\mathbf Q))</span>, take <span class="Math">A</span> to be a one-dimensional stalk in degree <span class="Math">1</span> and <span class="Math">B</span> one in degree <span class="Math">0</span>. Identify <span class="Math">\Sigma A</span> with <span class="Math">B</span> and take <span class="Math">a=1_B</span>.</p>
+
+<p>All these equalities hold in the triangulated category. In a homotopy category they are equalities modulo homotopy; the representing chain maps need only be mutually inverse up to homotopy. The correction uses only addition, additive inverses and composition; <span class="Math">2v</span> means <span class="Math">v+v</span> and requires no scalar multiplication or division. Thus the newly constructed comparison is inverted by this formula, avoiding the cost of a separate call to <code class="code">Inverse</code>. Obtaining witnesses for a nonstandard input may still require <code class="code">Inverse</code>.</p>
 
 <p><a id="X7A24C5F37F44C590" name="X7A24C5F37F44C590"></a></p>
 
 <h5>1.2-26 InverseRotation</h5>
 
-<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; InverseRotation</code>( <var class="Arg">t</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; InverseRotation</code>( <var class="Arg">t</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
 <p>Returns: a triangle</p>
 
-<p>The argument is an exact triangle <span class="Math">t=(\alpha,\iota,\pi)</span>. The output is the exact triangle defined by the inverse rotation axiom, i.e., the exact triangle <span class="Math">(-\eta(A)\circ\Sigma^{-1}\pi,\alpha,\mu(C)\circ\iota)</span>, such that <span class="Math">\eta</span> := <code class="code">CounitIsomorphism</code>, <span class="Math">\mu</span> := <code class="code">UnitIsomorphism</code>, <span class="Math">A</span> := <code class="code">Source</code><span class="Math">(\alpha)</span> and <span class="Math">C</span> := <code class="code">Range</code><span class="Math">(\iota)</span>. Use the named argument <code class="code">compute_witnesses := true</code> to also compute and store the witness isomorphisms into/from the standard exact triangle.</p>
+<p>For a triangle <span class="Math">A \xrightarrow{\alpha} B \xrightarrow{\iota} C \xrightarrow{\pi} \Sigma A</span>, write <span class="Math">\Omega</span> for the inverse shift. In CAP composition order the inverse rotation has arrows <span class="Math">(-\Omega(\pi)\varepsilon_A,\alpha,\iota\eta_C)</span>. Here <span class="Math">\varepsilon_A</span> is <code class="code">CounitOfShiftAdjunction</code> at <span class="Math">A</span> and <span class="Math">\eta_C</span> is <code class="code">UnitOfShiftAdjunction</code> at <span class="Math">C</span>. Use the named argument <code class="code">compute_witnesses := true</code> to also compute and store the witness isomorphisms into/from the standard exact triangle. A later call with this option fills missing witnesses on the same cached triangle. The same input-comparison hypotheses and inverse correction as for <code class="code">Rotation</code> apply. Shifting a triangle by an odd integer negates its last arrow using the additive inverse; an even shift keeps its sign.</p>
 
 
 <div class="chlinkprevnextbot">&nbsp;<a href="chap0.html">[Top of Book]</a>&nbsp;  <a href="chap0.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap0.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chap2.html">[Next Chapter]</a>&nbsp;  </div>

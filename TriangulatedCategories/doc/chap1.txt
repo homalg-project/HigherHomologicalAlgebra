@@ -241,25 +241,164 @@
   
   [1X1.2-25 Rotation[101X
   
-  [33X[1;0Y[29X[2XRotation[102X( [3Xt[103X ) [32X attribute[133X
+  [33X[1;0Y[29X[2XRotation[102X( [3Xt[103X ) [32X operation[133X
   [6XReturns:[106X  [33X[0;10Ya triangle[133X
   
-  [33X[0;0YThe  argument  is  an exact triangle [23Xt=(\alpha,\iota,\pi)[123X. The output is the
-  exact  triangle  defined  by  the  rotation  axiom, i.e., the exact triangle
-  [23X(\iota,\pi,-\Sigma \alpha)[123X. Use the named argument [10Xcompute_witnesses := true[110X
-  to  also  compute  and store the witness isomorphisms into/from the standard
-  exact triangle.[133X
+  [33X[0;0YFor  an  exact  triangle [23Xt=(f,g,h)[123X with vertices [23XX,Y,Z,\Sigma X[123X, returns the
+  rotation [23X(g,h,-\Sigma f)[123X. The rotated triangle is cached. The named argument
+  [10Xcompute_witnesses  :=  true[110X  computes  mutually inverse comparison morphisms
+  with  its standard cone triangle, with identities on the first two vertices.
+  A  later  call  with  this option fills missing witnesses on the same cached
+  triangle.  An  already  stored  comparison  in either direction is retained.
+  Supplied  comparisons  must have identities on the first two vertices. For a
+  nonstandard   input,  a  comparison  with  its  standard  triangle  must  be
+  computable  by  the existing witness operations. The construction transports
+  the    rotation-axiom    comparisons    through   this   comparison,   using
+  [10XMorphismBetweenStandardConeObjects[110X.  For constructive rotation witnesses see
+  K.  Saleh,  [13XConstructive Category Theory and Tilting Equivalences via Strong
+  Exceptional  Sequences[113X  (PhD  thesis,  University of Siegen, 2022; full text
+  ([7Xhttps://d-nb.info/1263210279/34[107X)),   Definition  5.1  (TR'2,  p.  122)  and
+  Theorem  5.9  (proof  of TR'2, p. 126). The inverse correction below follows
+  from Lemma B.6 (p. 221) applied to rotated triangles; the correction formula
+  is  a  consequence  of  the  lemma,  rather than a formula stated there. The
+  objective  is  to  construct  mutually  inverse rotation comparisons without
+  relying  on  a  separate, potentially expensive computation of [10XInverse[110X. Both
+  directions  are  constructed  using  triangle  operations,  and  one is then
+  corrected using addition and composition.[133X
+  
+  [33X[0;0YTo  describe  the  inverse correction, consider two exact triangles with the
+  same first arrow:[133X
+  
+  
+  [24X[33X[0;6YA\xrightarrow{f}B\xrightarrow{g}C\xrightarrow{h}\Sigma A,[133X
+  
+  [124X
+  
+  
+  [24X[33X[0;6YA\xrightarrow{f}B\xrightarrow{g'}C'\xrightarrow{h'}\Sigma A.[133X
+  
+  [124X
+  
+  [33X[0;0YSuppose  [23Xw:C\to  C'[123X  and  [23Xv:C'\to C[123X are comparison maps which, together with
+  identities  on  [23XA[123X and [23XB[123X, give morphisms of triangles. Composites are written
+  in execution order: [23Xwv[123X means first [23Xw[123X, then [23Xv[123X. The triangle equations are[133X
+  
+  
+  [24X[33X[0;6Ygw=g',\qquad wh'=h,\qquad g'v=g,\qquad vh=h'.[133X
+  
+  [124X
+  
+  [33X[0;0YBoth comparison maps are isomorphisms, but computing them independently does
+  not ensure [23Xwv=1_C[123X and [23Xvw=1_{C'}[123X.[133X
+  
+  [33X[0;0YThe  errors  have  a special form. Put [23X\delta=wv-1_C[123X. The triangle equations
+  give[133X
+  
+  
+  [24X[33X[0;6Yg\delta=g'v-g=0,\qquad \delta h=wvh-h=wh'-h=0.[133X
+  
+  [124X
+  
+  [33X[0;0YRotate the first triangle to obtain[133X
+  
+  
+  [24X[33X[0;6YB\xrightarrow{g}C\xrightarrow{h}\Sigma A \xrightarrow{-\Sigma f}\Sigma B.[133X
+  
+  [124X
+  
+  [33X[0;0YApply  the  contravariant  part  of  Lemma B.6 to this triangle with [23XU=C[123X. It
+  states that the sequence[133X
+  
+  
+  [24X[33X[0;6Y\mathrm{Hom}(\Sigma               A,C)\xrightarrow{a\mapsto              ha}
+  \mathrm{Hom}(C,C)\xrightarrow{b\mapsto gb}\mathrm{Hom}(B,C)[133X
+  
+  [124X
+  
+  [33X[0;0Yis  exact. Since [23Xg\delta=0[123X, there exists [23Xa:\Sigma A\to C[123X with [23X\delta=ha[123X. The
+  other equation, [23X\delta h=0[123X, now gives[133X
+  
+  
+  [24X[33X[0;6Y\delta^2=\delta(ha)=(\delta h)a=0.[133X
+  
+  [124X
+  
+  [33X[0;0YApplying    the    same   argument   on   [23XC'[123X   gives   [23X\varepsilon^2=0[123X   for
+  [23X\varepsilon=vw-1_{C'}[123X. Thus the errors can be nonzero, but each becomes zero
+  after  being applied twice. The factor [23Xa[123X is needed only for the proof; it is
+  not computed.[133X
+  
+  [33X[0;0YRetain [23Xw[123X and replace [23Xv[123X by[133X
+  
+  
+  [24X[33X[0;6Yv'=v+v-vwv.[133X
+  
+  [124X
+  
+  [33X[0;0YThen[133X
+  
+  
+  [24X[33X[0;6Ywv'=2wv-(wv)^2=2(1_C+\delta)-(1_C+\delta)^2=1_C,[133X
+  
+  [124X
+  
+  
+  [24X[33X[0;6Yv'w=2vw-(vw)^2=2(1_{C'}+\varepsilon)-(1_{C'}+\varepsilon)^2=1_{C'}.[133X
+  
+  [124X
+  
+  [33X[0;0YThe  correction  is  still a morphism of triangles: its first two components
+  are  [23X1+1-1=1[123X.  In  other words, the inverse formula [23X(1+\delta)^{-1}=1-\delta[123X
+  terminates after two terms because [23X\delta^2=0[123X. If only [23Xv[123X was stored, correct
+  [23Xw[123X instead.[133X
+  
+  [33X[0;0Y[13XA  shear example.[113X Take the cone triangle of a zero map [23XA\to B[123X, with [23XC=\Sigma
+  A\oplus B[123X. In the row-matrix convention, its inclusion and projection, and a
+  comparison with itself, are:[133X
+  
+  
+  [24X[33X[0;6Yg=\begin{pmatrix}0&1_B\end{pmatrix},\qquad        h=\begin{pmatrix}1_{\Sigma
+  A}\\0\end{pmatrix},\qquad                         w=\begin{pmatrix}1_{\Sigma
+  A}&a\\0&1_B\end{pmatrix},[133X
+  
+  [124X
+  
+  [33X[0;0Ywhere  [23Xa:\Sigma  A\to  B[123X.  We have [23Xgw=g[123X and [23Xwh=h[123X, so [23Xw[123X is a valid comparison
+  fixing the first two vertices. The identity [23Xv=1_C[123X is also a valid comparison
+  in  the  reverse  direction, but [23Xwv=w[123X is not the identity when [23Xa[123X is nonzero.
+  The correction gives[133X
+  
+  
+  [24X[33X[0;6Yv'=2\,1_C-w=\begin{pmatrix}1_{\Sigma A}&-a\\0&1_B\end{pmatrix}=w^{-1}.[133X
+  
+  [124X
+  
+  [33X[0;0YFor  a  concrete  instance  in [23XK^b(\mathrm{Rows}(\mathbf Q))[123X, take [23XA[123X to be a
+  one-dimensional  stalk  in degree [23X1[123X and [23XB[123X one in degree [23X0[123X. Identify [23X\Sigma A[123X
+  with [23XB[123X and take [23Xa=1_B[123X.[133X
+  
+  [33X[0;0YAll  these  equalities  hold  in  the  triangulated  category. In a homotopy
+  category  they  are  equalities modulo homotopy; the representing chain maps
+  need  only  be  mutually  inverse  up  to homotopy. The correction uses only
+  addition,  additive  inverses  and composition; [23X2v[123X means [23Xv+v[123X and requires no
+  scalar  multiplication or division. Thus the newly constructed comparison is
+  inverted  by  this formula, avoiding the cost of a separate call to [10XInverse[110X.
+  Obtaining witnesses for a nonstandard input may still require [10XInverse[110X.[133X
   
   [1X1.2-26 InverseRotation[101X
   
-  [33X[1;0Y[29X[2XInverseRotation[102X( [3Xt[103X ) [32X attribute[133X
+  [33X[1;0Y[29X[2XInverseRotation[102X( [3Xt[103X ) [32X operation[133X
   [6XReturns:[106X  [33X[0;10Ya triangle[133X
   
-  [33X[0;0YThe  argument  is  an exact triangle [23Xt=(\alpha,\iota,\pi)[123X. The output is the
-  exact  triangle  defined  by  the  inverse  rotation  axiom, i.e., the exact
-  triangle  [23X(-\eta(A)\circ\Sigma^{-1}\pi,\alpha,\mu(C)\circ\iota)[123X,  such  that
-  [23X\eta[123X := [10XCounitIsomorphism[110X, [23X\mu[123X := [10XUnitIsomorphism[110X, [23XA[123X := [10XSource[110X[23X(\alpha)[123X and [23XC[123X
-  :=  [10XRange[110X[23X(\iota)[123X.  Use  the named argument [10Xcompute_witnesses := true[110X to also
-  compute  and  store  the  witness  isomorphisms into/from the standard exact
-  triangle.[133X
+  [33X[0;0YFor    a   triangle   [23XA   \xrightarrow{\alpha}   B   \xrightarrow{\iota}   C
+  \xrightarrow{\pi}  \Sigma  A[123X,  write  [23X\Omega[123X  for  the inverse shift. In CAP
+  composition      order      the      inverse     rotation     has     arrows
+  [23X(-\Omega(\pi)\varepsilon_A,\alpha,\iota\eta_C)[123X.    Here   [23X\varepsilon_A[123X   is
+  [10XCounitOfShiftAdjunction[110X  at  [23XA[123X and [23X\eta_C[123X is [10XUnitOfShiftAdjunction[110X at [23XC[123X. Use
+  the  named  argument [10Xcompute_witnesses := true[110X to also compute and store the
+  witness  isomorphisms  into/from  the  standard exact triangle. A later call
+  with  this  option  fills missing witnesses on the same cached triangle. The
+  same  input-comparison  hypotheses  and  inverse  correction as for [10XRotation[110X
+  apply.  Shifting  a  triangle by an odd integer negates its last arrow using
+  the additive inverse; an even shift keeps its sign.[133X
   
