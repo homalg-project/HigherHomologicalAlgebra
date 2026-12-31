@@ -74,6 +74,7 @@ Dependencies := rec(
                            [ "CAP", ">= 2026.05-02" ],
                            [ "FpLinearCategories", ">= 2026.07-02" ],
                            [ "ComplexesCategories", ">= 2026.12-04" ],
+                           [ "Bicomplexes", ">= 2026.12-02" ],
                            [ "TriangulatedCategories", ">= 2022.07-01" ],
                            [ "QuotientCategories", ">= 2026.04-01" ],
                            [ "SubcategoriesForCAP", ">= 2026.04-01" ],

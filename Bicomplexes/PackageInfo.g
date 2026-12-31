@@ -85,7 +85,7 @@ Dependencies := rec(
   GAP := ">= 4.13.0",
   NeededOtherPackages := [ [ "GAPDoc", ">= 1.5" ],
                    [ "CAP", ">= 2023.05-03" ],
-                   [ "ComplexesCategories", ">= 2020.03.12" ] ],
+                   [ "ComplexesCategories", ">= 2026.12.04" ] ],
   SuggestedOtherPackages := [ ],
   ExternalConditions := [ ],
 ),
