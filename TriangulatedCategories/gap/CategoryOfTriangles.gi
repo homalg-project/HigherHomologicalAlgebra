@@ -510,14 +510,24 @@ InstallMethod( StandardExactTriangle,
 InstallMethod( ShiftOp,
           [ IsCategoryOfExactTrianglesObject, IsInt ],
   function( t, n )
-    local cat, shift_t, st, shift_st, w;
+    local cat, shift_t, st, shift_st, w, sign;
     
     cat := CapCategory( t );
+
+    if IsOddInt( n ) then
+
+        sign := AdditiveInverseForMorphisms;
+
+    else
+
+        sign := IdFunc;
+
+    fi;
 
     shift_t := ExactTriangle( cat,
                     CallFuncListAtRuntime( Shift, [ t^0, n ] ),
                     CallFuncListAtRuntime( Shift, [ t^1, n ] ),
-                    (-1)^n * CallFuncListAtRuntime( Shift, [ t^2, n ] ) );
+                    sign( CallFuncListAtRuntime( Shift, [ t^2, n ] ) ) );
     
     if HasWitnessIsomorphismIntoStandardExactTriangle( t ) or
         HasWitnessIsomorphismFromStandardExactTriangle( t ) then
@@ -527,11 +537,11 @@ InstallMethod( ShiftOp,
         shift_st := ExactTriangle( cat,
                       CallFuncListAtRuntime( Shift, [ st^0, n ] ),
                       CallFuncListAtRuntime( Shift, [ st^1, n ] ),
-                      (-1)^n * CallFuncListAtRuntime( Shift, [ st^2, n ] ) );
+                      sign( CallFuncListAtRuntime( Shift, [ st^2, n ] ) ) );
         
     fi;
     
-    if not IsStandardExactTriangle( shift_st ) then
+    if not IsBound( shift_st ) or not IsStandardExactTriangle( shift_st ) then
       
       return shift_t;
       
@@ -585,143 +595,214 @@ InstallMethod( ShiftOp,
                     Shift( Range( mu ), n )
                   );
 end );
-##  
-##  A ---> B ---> C ---> Σ A
+
 ##
-##  B ---> C ---> Σ A ---> Σ B
-##
-InstallMethod( Rotation,
-          [ IsCategoryOfExactTrianglesObject ],
-  FunctionWithNamedArguments(
-  [
-    [ "compute_witnesses", false ],
-  ],
-  function( CAP_NAMED_ARGUMENTS, triangle )
-    local rotation, st_rotation, i, st_triangle, w_1, v_1;
-    
-    rotation := ExactTriangle(
-                  triangle ^ 1,
-                  triangle ^ 2,
-                  AdditiveInverse( ShiftOfMorphism( triangle ^ 0 ) )
-                );
-    
-    if CAP_NAMED_ARGUMENTS.compute_witnesses then
-      
-      st_rotation := StandardExactTriangle( rotation );
-      
-      if IsStandardExactTriangle( triangle ) then
-        
-        i := WitnessIsomorphismIntoStandardConeObjectByRotationAxiomWithGivenObjects( rotation[ 2 ], triangle ^ 0, st_rotation[ 2 ] );
-        
-        i := MorphismOfExactTriangles( rotation, IdentityMorphism( rotation[ 0 ] ), IdentityMorphism( rotation[ 1 ] ), i, st_rotation );
-        
-        SetWitnessIsomorphismIntoStandardExactTriangle( rotation, i );
-        
-        i := WitnessIsomorphismFromStandardConeObjectByRotationAxiomWithGivenObjects( st_rotation[ 2 ], triangle ^ 0, rotation[ 2 ] );
-        
-        i := MorphismOfExactTriangles( st_rotation, IdentityMorphism( rotation[ 0 ] ), IdentityMorphism( rotation[ 1 ] ), i, rotation );
-        
-        SetWitnessIsomorphismFromStandardExactTriangle( rotation, i );
-        
-      else
-        
-        i := WitnessIsomorphismFromStandardExactTriangle( triangle );
-        
-        st_triangle := Source( i );
-        
-        w_1 := WitnessIsomorphismIntoStandardConeObjectByRotationAxiom( st_triangle ^ 0 );
-        
-        v_1 := MorphismBetweenStandardConeObjects( st_triangle ^ 1, IdentityMorphism( st_triangle[ 1 ] ), i[ 2 ], triangle ^ 1 );
-        
-        i := MorphismOfExactTriangles( rotation, IdentityMorphism( rotation[ 0 ] ), IdentityMorphism( rotation[ 1 ] ), PreCompose( w_1, v_1 ), st_rotation );
-        
-        SetWitnessIsomorphismIntoStandardExactTriangle( rotation, i );
-        
-      fi;
-    
+# Only the triangle is cached. Each public call can request its witnesses.
+InstallMethod( RotationOfExactTriangle, [ IsCategoryOfExactTrianglesObject ],
+    t -> ExactTriangle( t ^ 1, t ^ 2, AdditiveInverse( ShiftOfMorphism( t ^ 0 ) ) ) );
+
+InstallMethod( InverseRotationOfExactTriangle, [ IsCategoryOfExactTrianglesObject ],
+    t -> ExactTriangle(
+        PreCompose( AdditiveInverse( InverseShiftOfMorphism( t ^ 2 ) ), CounitOfShiftAdjunction( t[ 0 ] ) ),
+        t ^ 0, PreCompose( t ^ 1, UnitOfShiftAdjunction( t[ 2 ] ) ) ) );
+
+# The two TR3 lifts need not be inverse. Their composites fix the first
+# two vertices, so the defects on the third vertex have square zero.
+BindGlobal( "TRIANGULATED_CORRECT_INVERSE", function ( C, omega, psi )
+
+    return psi + psi - PreCompose( C, PreCompose( C, psi, omega ), psi );
+
+end );
+
+BindGlobal( "TRIANGULATED_ROTATION_WITNESSES", function ( t, r, inverse )
+
+    local has_into, has_from, C, s, standard, a, b, w, v, i, j, x, y, u, p, q;
+
+    has_into := HasWitnessIsomorphismIntoStandardExactTriangle( r );
+
+    has_from := HasWitnessIsomorphismFromStandardExactTriangle( r );
+
+    if has_into and has_from then
+
+        return r;
+
     fi;
-    
-    return rotation;
-    
+
+    C := CapCategory( r ^ 0 );
+
+    s := StandardExactTriangle( r );
+
+    standard := IsStandardExactTriangle( t );
+
+    if standard then
+
+        b := s[ 2 ];
+
+    else
+
+        # Compare the first arrows of the rotated standard triangle and r.
+        # The third vertex is unchanged by the comparison in either direction.
+        i := WitnessIsomorphismFromStandardExactTriangle( t )[ 2 ];
+
+        j := WitnessIsomorphismIntoStandardExactTriangle( t )[ 2 ];
+
+        if inverse then
+
+            a := DomainMorphismByInverseRotationAxiom( t ^ 0 );
+
+        else
+
+            a := DomainMorphismByRotationAxiom( t ^ 0 );
+
+        fi;
+
+        b := StandardConeObject( a );
+
+    fi;
+
+    if has_into then
+
+        w := WitnessIsomorphismIntoStandardExactTriangle( r )[ 2 ];
+
+    elif inverse then
+
+        w := WitnessIsomorphismIntoStandardConeObjectByInverseRotationAxiomWithGivenObjects( r[ 2 ], t ^ 0, b );
+
+    else
+
+        w := WitnessIsomorphismIntoStandardConeObjectByRotationAxiomWithGivenObjects( r[ 2 ], t ^ 0, b );
+
+    fi;
+
+    if has_from then
+
+        v := WitnessIsomorphismFromStandardExactTriangle( r )[ 2 ];
+
+    elif inverse then
+
+        v := WitnessIsomorphismFromStandardConeObjectByInverseRotationAxiomWithGivenObjects( b, t ^ 0, r[ 2 ] );
+
+    else
+
+        v := WitnessIsomorphismFromStandardConeObjectByRotationAxiomWithGivenObjects( b, t ^ 0, r[ 2 ] );
+
+    fi;
+
+    x := IdentityMorphism( r[ 0 ] );
+
+    y := IdentityMorphism( r[ 1 ] );
+
+    if not standard then
+
+        if not has_into then
+
+            if inverse then
+
+                u := MorphismBetweenStandardConeObjects( a, InverseShiftOfMorphism( i ), y, r ^ 0 );
+
+            else
+
+                u := MorphismBetweenStandardConeObjects( a, x, i, r ^ 0 );
+
+            fi;
+
+            w := PreCompose( w, u );
+
+        fi;
+
+        if not has_from then
+
+            if inverse then
+
+                u := MorphismBetweenStandardConeObjects( r ^ 0, InverseShiftOfMorphism( j ), y, a );
+
+            else
+
+                u := MorphismBetweenStandardConeObjects( r ^ 0, x, j, a );
+
+            fi;
+
+            v := PreCompose( u, v );
+
+        fi;
+
+    fi;
+
+    # Respect a previously chosen comparison, including a solver's choice.
+    if has_from then
+
+        w := TRIANGULATED_CORRECT_INVERSE( C, v, w );
+
+    else
+
+        v := TRIANGULATED_CORRECT_INVERSE( C, w, v );
+
+    fi;
+
+    if not has_into then
+
+        p := MorphismOfExactTriangles( r, x, y, w, s );
+
+    fi;
+
+    if not has_from then
+
+        q := MorphismOfExactTriangles( s, x, y, v, r );
+
+    fi;
+
+    if not has_into then
+
+        SetWitnessIsomorphismIntoStandardExactTriangle( r, p );
+
+    fi;
+
+    if not has_from then
+
+        SetWitnessIsomorphismFromStandardExactTriangle( r, q );
+
+    fi;
+
+    return r;
+
+end );
+
+InstallMethod( Rotation, [ IsCategoryOfExactTrianglesObject ],
+  FunctionWithNamedArguments( [ [ "compute_witnesses", false ] ],
+  function ( CAP_NAMED_ARGUMENTS, t )
+
+    local r;
+
+    r := RotationOfExactTriangle( t );
+
+    if CAP_NAMED_ARGUMENTS.compute_witnesses then
+
+        return TRIANGULATED_ROTATION_WITNESSES( t, r, false );
+
+    fi;
+
+    return r;
+
   end ) );
 
-##  
-##  A ---> B ---> C ---> Σ A
-##
-##  Σ^-1 C  ---> A ---> B ---> Σ Σ^-1 C
-##
-InstallMethod( InverseRotation,
-          [ IsCategoryOfExactTrianglesObject ],
-  FunctionWithNamedArguments(
-  [
-    [ "compute_witnesses", false ],
-  ],
-  function( CAP_NAMED_ARGUMENTS, t )
-    local rotation, st_rotation, i, st_t, w_1, v_1;
-    
-    rotation :=
-        ExactTriangle(
-              PreCompose(
-                AdditiveInverse( InverseShiftOfMorphism( t ^ 2 ) ),
-                CounitOfShiftAdjunction( t[ 0 ] )
-                        ),
-              t ^ 0,
-              PreCompose(
-                t ^ 1,
-                UnitOfShiftAdjunction( t[ 2 ] )
-                        )
-                    );
-    
+InstallMethod( InverseRotation, [ IsCategoryOfExactTrianglesObject ],
+  FunctionWithNamedArguments( [ [ "compute_witnesses", false ] ],
+  function ( CAP_NAMED_ARGUMENTS, t )
+
+    local r;
+
+    r := InverseRotationOfExactTriangle( t );
+
     if CAP_NAMED_ARGUMENTS.compute_witnesses then
-      
-      st_rotation := StandardExactTriangle( rotation );
-      
-      if IsStandardExactTriangle( t ) then
-        
-        i := WitnessIsomorphismIntoStandardConeObjectByInverseRotationAxiomWithGivenObjects( rotation[ 2 ], t ^ 0, st_rotation[ 2 ] );
-        
-        i := MorphismOfExactTriangles( rotation, IdentityMorphism( rotation[ 0 ] ), IdentityMorphism( rotation[ 1 ] ), i, st_rotation );
-        
-        SetWitnessIsomorphismIntoStandardExactTriangle( rotation, i );
-        
-        i := WitnessIsomorphismFromStandardConeObjectByInverseRotationAxiomWithGivenObjects( st_rotation[ 2 ], t ^ 0, rotation[ 2 ] );
-        
-        i := MorphismOfExactTriangles( st_rotation, IdentityMorphism( rotation[ 0 ] ), IdentityMorphism( rotation[ 1 ] ), i, rotation );
-        
-        SetWitnessIsomorphismFromStandardExactTriangle( rotation, i );
-        
-      else
-        
-        i := WitnessIsomorphismFromStandardExactTriangle( t );
-        
-        st_t := Source( i );
-        
-        w_1 := WitnessIsomorphismIntoStandardConeObjectByInverseRotationAxiom( st_t ^ 0 );
-        
-        v_1 := MorphismBetweenStandardConeObjects(
-                  PreCompose(
-                    AdditiveInverse( InverseShiftOfMorphism( st_t ^ 2 ) ),
-                    CounitOfShiftAdjunction( t[ 0 ] )
-                  ),
-                  InverseShiftOfMorphism( i[ 2 ] ),
-                  IdentityMorphism( t[ 0 ] ),
-                  PreCompose(
-                    AdditiveInverse( InverseShiftOfMorphism( t ^ 2 ) ),
-                    CounitOfShiftAdjunction( t[ 0 ] )
-                  )
-                );
-        
-        i := MorphismOfExactTriangles( rotation, IdentityMorphism( rotation[ 0 ] ), IdentityMorphism( rotation[ 1 ] ), PreCompose( w_1, v_1 ), st_rotation );
-        
-        SetWitnessIsomorphismIntoStandardExactTriangle( rotation, i );
-        
-      fi;
-      
+
+        return TRIANGULATED_ROTATION_WITNESSES( t, r, true );
+
     fi;
-    
-    return rotation;
-    
+
+    return r;
+
   end ) );
+
 
 ##
 InstallMethod( WitnessIsomorphismIntoStandardExactTriangle,
