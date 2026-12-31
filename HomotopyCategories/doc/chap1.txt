@@ -117,9 +117,61 @@
   homotopy categories and caches it.[133X
   
   
-  [1X1.3 [33X[0;0YResolution functors[133X[101X
+  [1X1.3 [33X[0;0YTotalized biadditive functors[133X[101X
   
-  [1X1.3-1 LocalizationFunctorByProjectiveObjects[101X
+  [1X1.3-1 ExtendBiadditiveFunctorToHomotopyCategoriesByCochains[101X
+  
+  [33X[1;0Y[29X[2XExtendBiadditiveFunctorToHomotopyCategoriesByCochains[102X( [3XF[103X ) [32X attribute[133X
+  [6XReturns:[106X  [33X[0;10Ya CAP functor[133X
+  
+  [33X[0;0YLet  [23XF:A\times B\to D[123X be a covariant functor additive in each variable, with
+  additive  source  factors and range. Its source must be a binary CAP product
+  category.  Returns the totalized functor [23XK(F):K(A)\times K(B)\to K(D)[123X in the
+  cochain  convention. It applies [10XExtendBiadditiveFunctorToComplexesByCochains[110X
+  to  representatives  and uses CAP's homotopy-category constructors. Thus its
+  degree-[23Xn[123X    object   is   [23X\bigoplus_{p+q=n}F(X^p,Y^q)[123X,   with   differential
+  [23XF(d_X^p,1)+(-1)^pF(1,d_Y^q)[123X.  Load  [10XBicomplexes[110X  to make this implementation
+  available; either package may be loaded first.[133X
+  
+  [33X[0;0YTo see that the construction descends to homotopy classes, write composition
+  in  execution  order.  If [23Xf,f':X\to X'[123X have homotopy [23Xs^p:X^p\to X'^{p-1}[123X, so
+  that[133X
+  
+  
+  [24X[33X[0;6Yf^p-f'^p=d_X^p s^{p+1}+s^p d_{X'}^{p-1},[133X
+  
+  [124X
+  
+  [33X[0;0Ythen  for  a  cochain  map [23Xg:Y\to Y'[123X the blocks [23XF(s^p,g^q)[123X define a homotopy
+  between  the totalizations of [23X(f,g)[123X and [23X(f',g)[123X. The mixed terms cancel since
+  the  columns  [23Xp[123X  and  [23Xp-1[123X  have  opposite  vertical  signs.  For  a homotopy
+  [23Xt^q:Y^q\to  Y'^{q-1}[123X  between [23Xg[123X and [23Xg'[123X, the blocks [23X(-1)^pF(f^p,t^q)[123X give the
+  homotopy between the totalizations of [23X(f,g)[123X and [23X(f,g')[123X; the mixed horizontal
+  terms  cancel  instead. The identity and composition laws are inherited from
+  the  extension  on complexes. Hence the output depends only on the two input
+  homotopy  classes.  Biadditivity  is  a precondition supplied by the caller.
+  Each   input   pair   must   satisfy   the  finite-diagonal  assumptions  of
+  [10XTotalComplex[110X:  both  lower  bounds, both upper bounds, or both bounds of one
+  input  must  be  finite.  This  is  the  ordinary  total functor on homotopy
+  categories; no resolutions are taken. The returned functor is cached.[133X
+  
+  [1X1.3-2 ExtendBiadditiveFunctorToHomotopyCategoriesByChains[101X
+  
+  [33X[1;0Y[29X[2XExtendBiadditiveFunctorToHomotopyCategoriesByChains[102X( [3XF[103X ) [32X attribute[133X
+  [6XReturns:[106X  [33X[0;10Ya CAP functor[133X
+  
+  [33X[0;0YReturns  the  analogous  totalized  functor  in  the chain convention, using
+  [10XExtendBiadditiveFunctorToComplexesByChains[110X   on  representatives.  The  same
+  additivity,  loading  and finite-diagonal hypotheses apply. Chain homotopies
+  raise degree by one. The first-variable homotopy again has blocks [23XF(s_p,g_q)[123X
+  and  the  second-variable  homotopy  has  blocks  [23X(-1)^pF(f_p,t_q)[123X. The same
+  cancellation  proves  independence  of representatives, since [23Xp[123X and [23Xp+1[123X have
+  opposite parity. The returned functor is cached.[133X
+  
+  
+  [1X1.4 [33X[0;0YResolution functors[133X[101X
+  
+  [1X1.4-1 LocalizationFunctorByProjectiveObjects[101X
   
   [33X[1;0Y[29X[2XLocalizationFunctorByProjectiveObjects[102X( [3XK[103X ) [32X attribute[133X
   [6XReturns:[106X  [33X[0;10Ya CAP functor[133X
@@ -138,7 +190,7 @@
   hold in the homotopy category, and homotopic input maps give the same output
   class. Chains use degree reversal. The returned functor is cached.[133X
   
-  [1X1.3-2 LocalizationFunctorByInjectiveObjects[101X
+  [1X1.4-2 LocalizationFunctorByInjectiveObjects[101X
   
   [33X[1;0Y[29X[2XLocalizationFunctorByInjectiveObjects[102X( [3XK[103X ) [32X attribute[133X
   [6XReturns:[106X  [33X[0;10Ya CAP functor[133X
@@ -151,7 +203,7 @@
   injective;  the  dual  comparison  theorem  makes the chosen comparison maps
   functorial on homotopy classes. The returned functor is cached.[133X
   
-  [1X1.3-3 ProjectiveResolutionFunctor[101X
+  [1X1.4-3 ProjectiveResolutionFunctor[101X
   
   [33X[1;0Y[29X[2XProjectiveResolutionFunctor[102X( [3XA[103X ) [32X attribute[133X
   [6XReturns:[106X  [33X[0;10Ya CAP functor[133X
@@ -163,7 +215,7 @@
   algorithm,  with  functoriality  understood  modulo homotopy. The functor is
   cached.[133X
   
-  [1X1.3-4 InjectiveResolutionFunctor[101X
+  [1X1.4-4 InjectiveResolutionFunctor[101X
   
   [33X[1;0Y[29X[2XInjectiveResolutionFunctor[102X( [3XA[103X ) [32X attribute[133X
   [6XReturns:[106X  [33X[0;10Ya CAP functor[133X
@@ -173,9 +225,9 @@
   termination hypotheses. The functor is cached.[133X
   
   
-  [1X1.4 [33X[0;0YResolution comparisons[133X[101X
+  [1X1.5 [33X[0;0YResolution comparisons[133X[101X
   
-  [1X1.4-1 ProjectiveResolutionAugmentation[101X
+  [1X1.5-1 ProjectiveResolutionAugmentation[101X
   
   [33X[1;0Y[29X[2XProjectiveResolutionAugmentation[102X( [3XA[103X ) [32X attribute[133X
   [6XReturns:[106X  [33X[0;10Ya CAP natural transformation[133X
@@ -191,7 +243,7 @@
   and  termination  hypotheses  of  the  resolution functor apply. The natural
   transformation is cached.[133X
   
-  [1X1.4-2 InjectiveResolutionCoaugmentation[101X
+  [1X1.5-2 InjectiveResolutionCoaugmentation[101X
   
   [33X[1;0Y[29X[2XInjectiveResolutionCoaugmentation[102X( [3XA[103X ) [32X attribute[133X
   [6XReturns:[106X  [33X[0;10Ya CAP natural transformation[133X
@@ -204,9 +256,9 @@
   termination hypotheses. The natural transformation is cached.[133X
   
   
-  [1X1.5 [33X[0;0YDegreewise natural transformations[133X[101X
+  [1X1.6 [33X[0;0YDegreewise natural transformations[133X[101X
   
-  [1X1.5-1 ExtendNaturalTransformationToHomotopyCategoriesByChains[101X
+  [1X1.6-1 ExtendNaturalTransformationToHomotopyCategoriesByChains[101X
   
   [33X[1;0Y[29X[2XExtendNaturalTransformationToHomotopyCategoriesByChains[102X( [3Xeta[103X ) [32X attribute[133X
   [6XReturns:[106X  [33X[0;10Ya CAP natural transformation[133X
@@ -220,7 +272,7 @@
   X}\,\chi^G_X =\chi^F_X\,\Sigma(K(\eta)_X)[123X. Each degree reduces this equation
   to [23X\eta_{X_{n-1}}=\eta_{X_{n-1}}[123X. The transformation is cached.[133X
   
-  [1X1.5-2 ExtendNaturalTransformationToHomotopyCategoriesByCochains[101X
+  [1X1.6-2 ExtendNaturalTransformationToHomotopyCategoriesByCochains[101X
   
   [33X[1;0Y[29X[2XExtendNaturalTransformationToHomotopyCategoriesByCochains[102X( [3Xeta[103X ) [32X attribute[133X
   [6XReturns:[106X  [33X[0;10Ya CAP natural transformation[133X
