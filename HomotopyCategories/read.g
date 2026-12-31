@@ -14,6 +14,7 @@ ReadPackage( "HomotopyCategories", "gap/StrongExceptionalSequences.gi" );
 ReadPackage( "HomotopyCategories", "gap/Functors.gi" );
 ReadPackage( "HomotopyCategories", "gap/NaturalTransformations.gi" );
 ReadPackage( "HomotopyCategories", "gap/OnlyWithAlgebroids.gi" );
+ReadPackage( "HomotopyCategories", "gap/OnlyWithBicomplexes.gi" );
 
 #= comment for Julia
 if IsPackageMarkedForLoading( "JuliaInterface", ">= 0.2" ) then

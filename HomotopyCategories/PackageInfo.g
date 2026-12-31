@@ -10,7 +10,7 @@ SetPackageInfo( rec(
 
 PackageName := "HomotopyCategories",
 Subtitle := "Homotopy categories of additive categories",
-Version := "2026.12-03",
+Version := "2026.12-04",
 Date := (function ( ) if IsBound( GAPInfo.SystemEnvironment.GAP_PKG_RELEASE_DATE ) then return GAPInfo.SystemEnvironment.GAP_PKG_RELEASE_DATE; else return Concatenation( ~.Version{[ 1 .. 4 ]}, "-", ~.Version{[ 6, 7 ]}, "-01" ); fi; end)( ),
 License := "GPL-2.0-or-later",
 
@@ -74,6 +74,7 @@ Dependencies := rec(
                            [ "CAP", ">= 2026.05-02" ],
                            [ "FpLinearCategories", ">= 2026.07-02" ],
                            [ "ComplexesCategories", ">= 2026.12-04" ],
+                           [ "Bicomplexes", ">= 2026.12-02" ],
                            [ "TriangulatedCategories", ">= 2022.07-01" ],
                            [ "QuotientCategories", ">= 2026.04-01" ],
                            [ "SubcategoriesForCAP", ">= 2026.04-01" ],

@@ -113,3 +113,69 @@ InstallMethod( TotalComplexFunctorial,
     
 end );
 
+##
+BindGlobal( "BICOMPLEXES_EXTEND_BIADDITIVE_FUNCTOR",
+
+  function( F, complexes, bicomplexes )
+    local P, A, B, D, G, apply, double;
+
+    P := SourceOfFunctor( F );
+
+    if not IsCapProductCategory( P ) or Length( Components( P ) ) <> 2 then
+
+        Error( "expected a functor on a product of two categories" );
+
+    fi;
+
+    A := RangeOfFunctor( F );
+
+    B := bicomplexes( A );
+
+    D := ProductCategory( List( Components( P ), complexes ) );
+
+    G := CapFunctor( "Totalization of a biadditive functor", D, complexes( A ) );
+
+    apply := { f, g } -> ApplyFunctor( F, ProductCategoryMorphism( P, [ f, g ] ) );
+
+    double := function( pair )
+        local X, Y;
+
+        X := Components( pair )[1];
+
+        Y := Components( pair )[2];
+
+        return CreateBicomplex( B,
+            [ { i, j } -> ApplyFunctor( F, ProductCategoryObject( P, [ X[i], Y[j] ] ) ),
+              { i, j } -> apply( X^i, IdentityMorphism( Y[j] ) ),
+              { i, j } -> BICOMPLEX_COLUMN_SIGN( i, apply( IdentityMorphism( X[i] ), Y^j ) ),
+              LowerBound( X ), UpperBound( X ), LowerBound( Y ), UpperBound( Y ) ] );
+
+    end;
+
+    AddObjectFunction( G, pair -> TotalComplex( double( pair ) ) );
+
+    AddMorphismFunction( G,
+      { S, pair, T } -> TotalComplexFunctorial( S,
+          CreateBicomplexMorphism( B, double( Source( pair ) ),
+              { i, j } -> apply( Components( pair )[1][i], Components( pair )[2][j] ),
+              double( Range( pair ) ) ), T )
+    );
+
+    return G;
+
+end );
+
+##
+InstallMethod( ExtendBiadditiveFunctorToComplexesByCochains,
+          [ IsCapFunctor ],
+
+  F -> BICOMPLEXES_EXTEND_BIADDITIVE_FUNCTOR( F, ComplexesCategoryByCochains, BicomplexesCategoryByCochains )
+);
+
+##
+InstallMethod( ExtendBiadditiveFunctorToComplexesByChains,
+          [ IsCapFunctor ],
+
+  F -> BICOMPLEXES_EXTEND_BIADDITIVE_FUNCTOR( F, ComplexesCategoryByChains, BicomplexesCategoryByChains )
+);
+

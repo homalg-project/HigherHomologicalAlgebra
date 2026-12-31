@@ -14,17 +14,17 @@
 #! @Section Constructing morphisms
 
 #! @Description
-#!  GAP-categories of the complex morphisms.
+#!  GAP-category of bicomplex morphisms.
 #! @Arguments phi
 DeclareCategory( "IsChainOrCochainBicomplexMorphism", IsCapCategoryMorphism );
 
 #! @Description
-#!  GAP-categories of the chain complex morphisms.
+#!  GAP-category of cochain bicomplex morphisms.
 #! @Arguments phi
 DeclareCategory( "IsCochainBicomplexMorphism", IsChainOrCochainBicomplexMorphism );
 
 #! @Description
-#!  GAP-categories of the cochain complex morphisms.
+#!  GAP-category of chain bicomplex morphisms.
 #! @Arguments phi
 DeclareCategory( "IsChainBicomplexMorphism", IsChainOrCochainBicomplexMorphism );
 

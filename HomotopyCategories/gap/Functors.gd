@@ -113,6 +113,55 @@ DeclareAttribute( "ExtendFunctorToHomotopyCategoriesByCochains", IsCapFunctor );
 #! @Returns a CAP functor with its shift comparison
 DeclareAttribute( "ExtendFunctorToHomotopyCategoriesByChains", IsCapFunctor );
 
+#! @Section Totalized biadditive functors
+
+#! @Description
+#!  Let $F:A\times B\to D$ be a covariant functor additive in each variable,
+#!  with additive source factors and range. Its source must be a binary
+#!  CAP product category. Returns the totalized functor
+#!  $K(F):K(A)\times K(B)\to K(D)$ in the cochain convention.
+#!  It applies <C>ExtendBiadditiveFunctorToComplexesByCochains</C> to
+#!  representatives and uses CAP's homotopy-category constructors.
+#!  Thus its degree-$n$ object is $\bigoplus_{p+q=n}F(X^p,Y^q)$, with
+#!  differential $F(d_X^p,1)+(-1)^pF(1,d_Y^q)$.
+#!  Load <C>Bicomplexes</C> to make this implementation available;
+#!  either package may be loaded first.
+#!
+#!  To see that the construction descends to homotopy classes, write
+#!  composition in execution order. If $f,f':X\to X'$ have homotopy
+#!  $s^p:X^p\to X'^{p-1}$, so that
+#!  $$f^p-f'^p=d_X^p s^{p+1}+s^p d_{X'}^{p-1},$$
+#!  then for a cochain map $g:Y\to Y'$ the blocks $F(s^p,g^q)$
+#!  define a homotopy between the totalizations of $(f,g)$ and $(f',g)$.
+#!  The mixed terms cancel since the columns $p$ and $p-1$ have opposite
+#!  vertical signs. For a homotopy $t^q:Y^q\to Y'^{q-1}$ between
+#!  $g$ and $g'$, the blocks $(-1)^pF(f^p,t^q)$ give the homotopy
+#!  between the totalizations of $(f,g)$ and $(f,g')$; the mixed
+#!  horizontal terms cancel instead. The identity and composition laws
+#!  are inherited from the extension on complexes. Hence the output
+#!  depends only on the two input homotopy classes.
+#!  Biadditivity is a precondition supplied by the caller. Each input
+#!  pair must satisfy the finite-diagonal assumptions of <C>TotalComplex</C>:
+#!  both lower bounds, both upper bounds, or both bounds of one input
+#!  must be finite. This is the ordinary total functor on homotopy
+#!  categories; no resolutions are taken. The returned functor is cached.
+#! @Arguments F
+#! @Returns a CAP functor
+DeclareAttribute( "ExtendBiadditiveFunctorToHomotopyCategoriesByCochains", IsCapFunctor );
+
+#! @Description
+#!  Returns the analogous totalized functor in the chain convention,
+#!  using <C>ExtendBiadditiveFunctorToComplexesByChains</C> on representatives.
+#!  The same additivity, loading and finite-diagonal hypotheses apply.
+#!  Chain homotopies raise degree by one. The first-variable homotopy
+#!  again has blocks $F(s_p,g_q)$ and the second-variable homotopy has
+#!  blocks $(-1)^pF(f_p,t_q)$. The same cancellation proves independence
+#!  of representatives, since $p$ and $p+1$ have opposite parity.
+#!  The returned functor is cached.
+#! @Arguments F
+#! @Returns a CAP functor
+DeclareAttribute( "ExtendBiadditiveFunctorToHomotopyCategoriesByChains", IsCapFunctor );
+
 #! @Section Resolution functors
 
 #! @Description

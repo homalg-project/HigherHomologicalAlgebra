@@ -60,7 +60,7 @@ InstallMethod( HorizontalDifferentialAt,
 InstallMethod( VerticalDifferentialAt,
                [ IsChainOrCochainBicomplex, IsInt, IsInt ],
   
-  { obj, i, j } -> (-1)^i * ModelingObject( CapCategory( obj ), obj )[i]^j
+  { obj, i, j } -> BICOMPLEX_COLUMN_SIGN( i, ModelingObject( CapCategory( obj ), obj )[i]^j )
   # or { obj, i, j } -> VerticalDifferentialFunction( obj )( i, j ) (not cached)
 );
 
