@@ -13,8 +13,6 @@ gap> LoadPackage( "FreydCategoriesForCAP", false );
 true
 gap> LoadPackage( "ModulePresentationsForCAP", false );
 true
-gap> LoadPackage( "Algebroids", false );
-true
 gap> LoadPackage( "Bicomplexes", false );
 true
 gap> SetInfoLevel( InfoPackageLoading, PACKAGE_INFO );;
@@ -23,8 +21,6 @@ true
 gap> LoadPackage( "FreydCategoriesForCAP" );
 true
 gap> LoadPackage( "ModulePresentationsForCAP" );
-true
-gap> LoadPackage( "Algebroids" );
 true
 gap> LoadPackage( "Bicomplexes" );
 true

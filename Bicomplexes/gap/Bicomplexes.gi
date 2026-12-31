@@ -5,6 +5,21 @@
 #
 
 ##
+BindGlobal( "BICOMPLEX_COLUMN_SIGN",
+
+  function( i, d )
+
+    if IsOddInt( i ) then
+
+        return AdditiveInverseForMorphisms( d );
+
+    fi;
+
+    return d;
+
+end );
+
+##
 BindGlobal( "CREATE_BICOMPLEXES_CATEGORY",
   
   function ( cat, index_shift )
@@ -70,7 +85,7 @@ BindGlobal( "CREATE_BICOMPLEXES_CATEGORY",
         objects := AsZFunction(
                       i -> CreateComplex( coch_cat,
                               AsZFunction( j -> datum[1](i, j) ),
-                              AsZFunction( j -> (-1)^i * datum[3](i, j) ),
+                              AsZFunction( j -> BICOMPLEX_COLUMN_SIGN( i, datum[3](i, j) ) ),
                               datum[6],
                               datum[7] ) );
         
@@ -89,7 +104,7 @@ BindGlobal( "CREATE_BICOMPLEXES_CATEGORY",
                       { bicomplexes_cat, obj } ->
                             [ {i,j} -> obj[i][j],
                               {i,j} -> (obj^i)[j],
-                              {i,j} -> (-1)^i * (obj[i])^j,
+                              {i,j} -> BICOMPLEX_COLUMN_SIGN( i, (obj[i])^j ),
                               LowerBound( obj ),
                               UpperBound( obj ),
                               Minimum( List( [ LowerBound( obj ) .. UpperBound( obj ) ], i -> LowerBound( obj[i] ) ) ),
