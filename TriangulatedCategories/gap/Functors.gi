@@ -250,7 +250,7 @@ InstallMethod( RotationFunctorOp,
     rot := CapFunctor( name, triangles, triangles );
     
     AddObjectFunction( rot,
-      t -> Rotation( t, bool )
+      t -> Rotation( t : compute_witnesses := bool )
     );
     
     AddMorphismFunction( rot,
@@ -272,7 +272,7 @@ InstallMethod( InverseRotationFunctorOp,
     rot := CapFunctor( name, triangles, triangles );
     
     AddObjectFunction( rot,
-      t -> InverseRotation( t, bool )
+      t -> InverseRotation( t : compute_witnesses := bool )
     );
     
     AddMorphismFunction( rot,

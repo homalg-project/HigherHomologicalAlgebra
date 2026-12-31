@@ -226,27 +226,129 @@ DeclareOperation( "ExactTriangleByOctahedralAxiom", [ IsCapCategoryMorphism, IsC
 #! @Returns a triangle
 DeclareOperation( "ExactTriangleByOctahedralAxiom", [ IsCategoryOfExactTrianglesObject, IsCategoryOfExactTrianglesObject, IsCategoryOfExactTrianglesObject ] );
 
-#! @Description
-#! The argument is an exact triangle $t=(\alpha,\iota,\pi)$. The output is the exact triangle
-#! defined by the rotation axiom, i.e., the exact triangle $(\iota,\pi,-\Sigma \alpha)$.
-#! Use the named argument <C>compute_witnesses := true</C> to also compute and store the
-#! witness isomorphisms into/from the standard exact triangle.
-#! @Arguments t
-#! @Returns a triangle
-DeclareAttribute( "Rotation", IsCategoryOfExactTrianglesObject );
+DeclareAttribute( "RotationOfExactTriangle", IsCategoryOfExactTrianglesObject );
+DeclareSynonym( "HasRotation", HasRotationOfExactTriangle );
+DeclareSynonym( "SetRotation", SetRotationOfExactTriangle );
+
+DeclareAttribute( "InverseRotationOfExactTriangle", IsCategoryOfExactTrianglesObject );
+DeclareSynonym( "HasInverseRotation", HasInverseRotationOfExactTriangle );
+DeclareSynonym( "SetInverseRotation", SetInverseRotationOfExactTriangle );
 
 #! @Description
-#! The argument is an exact triangle $t=(\alpha,\iota,\pi)$. The output is the exact triangle
-#! defined by the inverse rotation axiom, i.e., the exact triangle
-#! $(-\eta(A)\circ\Sigma^{-1}\pi,\alpha,\mu(C)\circ\iota)$, such that 
-#! $\eta$ := <C>CounitIsomorphism</C>, $\mu$ := <C>UnitIsomorphism</C>,
-#! $A$ := <C>Source</C>$(\alpha)$ and
-#! $C$ := <C>Range</C>$(\iota)$.
-#! Use the named argument <C>compute_witnesses := true</C> to also compute and store the
-#! witness isomorphisms into/from the standard exact triangle.
+#! For an exact triangle $t=(f,g,h)$ with vertices $X,Y,Z,\Sigma X$,
+#! returns the rotation $(g,h,-\Sigma f)$. The rotated triangle is cached.
+#! The named argument <C>compute_witnesses := true</C> computes mutually
+#! inverse comparison morphisms with its standard cone triangle, with
+#! identities on the first two vertices. A later call with this option
+#! fills missing witnesses on the same cached triangle. An already stored
+#! comparison in either direction is retained.
+#! Supplied comparisons must have identities on the first two vertices.
+#! For a nonstandard input, a comparison with its standard triangle must
+#! be computable by the existing witness operations. The construction
+#! transports the rotation-axiom comparisons through this comparison,
+#! using <C>MorphismBetweenStandardConeObjects</C>.
+#! For constructive rotation witnesses see K. Saleh,
+#! <Emph>Constructive Category Theory and Tilting Equivalences via Strong
+#! Exceptional Sequences</Emph> (PhD thesis, University of Siegen, 2022;
+#! <URL Text="full text">https://d-nb.info/1263210279/34</URL>),
+#! Definition 5.1 (TR'2, p. 122) and Theorem 5.9 (proof of TR'2, p. 126).
+#! The inverse correction below follows from Lemma B.6 (p. 221) applied
+#! to rotated triangles; the correction formula is a consequence of the
+#! lemma, rather than a formula stated there.
+#! The objective is to construct mutually inverse rotation comparisons
+#! without relying on a separate, potentially expensive computation of
+#! <C>Inverse</C>. Both directions are constructed using triangle
+#! operations, and one is then corrected using addition and composition.
+#!
+#! To describe the inverse correction, consider two exact triangles
+#! with the same first arrow:
+#! $$A\xrightarrow{f}B\xrightarrow{g}C\xrightarrow{h}\Sigma A,$$
+#! $$A\xrightarrow{f}B\xrightarrow{g'}C'\xrightarrow{h'}\Sigma A.$$
+#! Suppose $w:C\to C'$ and $v:C'\to C$ are comparison maps which,
+#! together with identities on $A$ and $B$, give morphisms of triangles.
+#! Composites are written in execution order: $wv$ means first $w$,
+#! then $v$. The triangle equations are
+#! $$gw=g',\qquad wh'=h,\qquad g'v=g,\qquad vh=h'.$$
+#! Both comparison maps are isomorphisms, but computing them independently
+#! does not ensure $wv=1_C$ and $vw=1_{C'}$.
+#!
+#! The errors have a special form. Put $\delta=wv-1_C$. The triangle
+#! equations give
+#! $$g\delta=g'v-g=0,\qquad \delta h=wvh-h=wh'-h=0.$$
+#! Rotate the first triangle to obtain
+#! $$B\xrightarrow{g}C\xrightarrow{h}\Sigma A
+#!   \xrightarrow{-\Sigma f}\Sigma B.$$
+#! Apply the contravariant part of Lemma B.6 to this triangle with
+#! $U=C$. It states that the sequence
+#! $$\mathrm{Hom}(\Sigma A,C)\xrightarrow{a\mapsto ha}
+#!   \mathrm{Hom}(C,C)\xrightarrow{b\mapsto gb}\mathrm{Hom}(B,C)$$
+#! is exact. Since $g\delta=0$, there exists $a:\Sigma A\to C$
+#! with $\delta=ha$. The other equation, $\delta h=0$, now gives
+#! $$\delta^2=\delta(ha)=(\delta h)a=0.$$
+#! Applying the same argument on $C'$ gives
+#! $\varepsilon^2=0$ for $\varepsilon=vw-1_{C'}$. Thus the errors
+#! can be nonzero, but each becomes zero after being applied twice.
+#! The factor $a$ is needed only for the proof; it is not computed.
+#!
+#! Retain $w$ and replace $v$ by
+#! $$v'=v+v-vwv.$$
+#! Then
+#! $$wv'=2wv-(wv)^2=2(1_C+\delta)-(1_C+\delta)^2=1_C,$$
+#! $$v'w=2vw-(vw)^2=2(1_{C'}+\varepsilon)-(1_{C'}+\varepsilon)^2=1_{C'}.$$
+#! The correction is still a
+#! morphism of triangles: its first two components are $1+1-1=1$.
+#! In other words, the inverse formula $(1+\delta)^{-1}=1-\delta$
+#! terminates after two terms because $\delta^2=0$.
+#! If only $v$ was stored, correct $w$ instead.
+#!
+#! <Emph>A shear example.</Emph> Take the cone triangle of a zero map
+#! $A\to B$, with $C=\Sigma A\oplus B$. In the row-matrix convention,
+#! its inclusion and projection, and a comparison with itself, are:
+#! <Display><![CDATA[
+#! g=\begin{pmatrix}0&1_B\end{pmatrix},\qquad
+#! h=\begin{pmatrix}1_{\Sigma A}\\0\end{pmatrix},\qquad
+#! w=\begin{pmatrix}1_{\Sigma A}&a\\0&1_B\end{pmatrix},
+#! ]]></Display>
+#! where $a:\Sigma A\to B$. We have $gw=g$ and $wh=h$, so $w$ is a
+#! valid comparison fixing the first two vertices. The identity
+#! $v=1_C$ is also a valid comparison in the reverse direction, but
+#! $wv=w$ is not the identity when $a$ is nonzero. The correction gives
+#! <Display><![CDATA[
+#! v'=2\,1_C-w=\begin{pmatrix}1_{\Sigma A}&-a\\0&1_B\end{pmatrix}=w^{-1}.
+#! ]]></Display>
+#! For a concrete instance in $K^b(\mathrm{Rows}(\mathbf Q))$, take
+#! $A$ to be a one-dimensional stalk in degree $1$ and $B$ one in
+#! degree $0$. Identify $\Sigma A$ with $B$ and take $a=1_B$.
+#!
+#! All these equalities hold in the triangulated category. In a homotopy
+#! category they are equalities modulo homotopy; the representing chain
+#! maps need only be mutually inverse up to homotopy.
+#! The correction uses only addition, additive inverses and composition;
+#! $2v$ means $v+v$ and requires no scalar multiplication or division.
+#! Thus the newly constructed comparison is inverted by this formula,
+#! avoiding the cost of a separate call to <C>Inverse</C>.
+#! Obtaining witnesses for a nonstandard input may still require
+#! <C>Inverse</C>.
 #! @Arguments t
 #! @Returns a triangle
-DeclareAttribute( "InverseRotation", IsCategoryOfExactTrianglesObject );
+DeclareOperation( "Rotation", [ IsCategoryOfExactTrianglesObject ] );
+
+#! @Description
+#! For a triangle $A \xrightarrow{\alpha} B \xrightarrow{\iota} C
+#! \xrightarrow{\pi} \Sigma A$, write $\Omega$ for the inverse shift.
+#! In CAP composition order the inverse rotation has arrows
+#! $(-\Omega(\pi)\varepsilon_A,\alpha,\iota\eta_C)$.
+#! Here $\varepsilon_A$ is <C>CounitOfShiftAdjunction</C> at $A$
+#! and $\eta_C$ is <C>UnitOfShiftAdjunction</C> at $C$.
+#! Use the named argument <C>compute_witnesses := true</C> to also compute and store the
+#! witness isomorphisms into/from the standard exact triangle.
+#! A later call with this option fills missing witnesses on the same cached triangle.
+#! The same input-comparison hypotheses and inverse correction as for
+#! <C>Rotation</C> apply. Shifting a triangle by an odd integer negates
+#! its last arrow using the additive inverse; an even shift keeps its sign.
+#! @Arguments t
+#! @Returns a triangle
+DeclareOperation( "InverseRotation", [ IsCategoryOfExactTrianglesObject ] );
 
 if false then
   KeyDependentOperation( "Shift", IsCategoryOfExactTrianglesObject, IsInt, ReturnTrue );
