@@ -2,7 +2,24 @@
   
   [1XIndex[101X
   
-  [2XHomologyFunctor[102X, for IsHomotopyCategory, IsInt 1.1-1 
+  [2XCohomologyFunctor[102X, for IsHomotopyCategoryByCochains, IsInt 1.1-3 
+  [2XEquivalenceToChainCategory[102X, for IsHomotopyCategoryByCochains 1.1-7 
+  [2XEquivalenceToCochainCategory[102X, for IsHomotopyCategoryByChains 1.1-6 
+  [2XExtendFunctorToHomotopyCategoriesByChains[102X, for IsCapFunctor 1.2-2 
+  [2XExtendFunctorToHomotopyCategoriesByCochains[102X, for IsCapFunctor 1.2-1 
+  [2XExtendNaturalTransformationToHomotopyCategoriesByChains[102X, for IsCapNaturalTransformation 1.5-1 
+  [2XExtendNaturalTransformationToHomotopyCategoriesByCochains[102X, for IsCapNaturalTransformation 1.5-2 
+  [2XHomologyFunctor[102X, for IsHomotopyCategory, IsInt 2.1-1 
+      for IsHomotopyCategoryByChains, IsInt 1.1-2 
+  [2XInjectiveResolutionCoaugmentation[102X, for IsCapCategory 1.4-2 
+  [2XInjectiveResolutionFunctor[102X, for IsCapCategory 1.3-4 
+  [2XInverseStalkEquivalence[102X, for IsHomotopyCategory, IsInt 1.1-5 
+  [2XLocalizationFunctorByInjectiveObjects[102X, for IsHomotopyCategory 1.3-2 
+  [2XLocalizationFunctorByProjectiveObjects[102X, for IsHomotopyCategory 1.3-1 
+  [2XProjectiveResolutionAugmentation[102X, for IsCapCategory 1.4-1 
+  [2XProjectiveResolutionFunctor[102X, for IsCapCategory 1.3-3 
+  [2XStalkEquivalence[102X, for IsHomotopyCategory, IsInt 1.1-4 
+  [2XStalkFunctor[102X, for IsHomotopyCategory, IsInt 1.1-1 
   
   
   -------------------------------------------------------

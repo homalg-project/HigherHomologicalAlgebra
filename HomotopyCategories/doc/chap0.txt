@@ -6,10 +6,10 @@
                   [1X Homotopy categories of additive categories [101X
   
   
-                                   2026.12-02
+                                   2026.12-03
   
   
-                                17 December 2026
+                                31 December 2026
   
   
                                   Kamal Saleh
@@ -32,14 +32,37 @@
   
   [1XContents (HomotopyCategories)[101X
   
-  1 [33X[0;0YFunctors[133X
-    1.1 [33X[0;0YBasic functors for homotopy categories.[133X
-      1.1-1 HomologyFunctor
-  2 [33X[0;0YExamples and Tests[133X
-    2.1 [33X[0;0YHomotopy Category of Freyd Categories[133X
-    2.2 [33X[0;0YHomotopy Category of Left-Presentations Categories[133X
-    2.3 [33X[0;0YHomotopy Category of Presheaves categories (Quiver Representations)[133X
-    2.4 [33X[0;0YStrong Exceptional Sequence in the Homotopy Category of the Additive
+  1 [33X[0;0YFunctors and natural transformations[133X
+    1.1 [33X[0;0YBasic functors[133X
+      1.1-1 StalkFunctor
+      1.1-2 HomologyFunctor
+      1.1-3 CohomologyFunctor
+      1.1-4 StalkEquivalence
+      1.1-5 InverseStalkEquivalence
+      1.1-6 EquivalenceToCochainCategory
+      1.1-7 EquivalenceToChainCategory
+    1.2 [33X[0;0YDegreewise extensions[133X
+      1.2-1 ExtendFunctorToHomotopyCategoriesByCochains
+      1.2-2 ExtendFunctorToHomotopyCategoriesByChains
+    1.3 [33X[0;0YResolution functors[133X
+      1.3-1 LocalizationFunctorByProjectiveObjects
+      1.3-2 LocalizationFunctorByInjectiveObjects
+      1.3-3 ProjectiveResolutionFunctor
+      1.3-4 InjectiveResolutionFunctor
+    1.4 [33X[0;0YResolution comparisons[133X
+      1.4-1 ProjectiveResolutionAugmentation
+      1.4-2 InjectiveResolutionCoaugmentation
+    1.5 [33X[0;0YDegreewise natural transformations[133X
+      1.5-1 ExtendNaturalTransformationToHomotopyCategoriesByChains
+      1.5-2 ExtendNaturalTransformationToHomotopyCategoriesByCochains
+  2 [33X[0;0YFunctors[133X
+    2.1 [33X[0;0YBasic functors for homotopy categories.[133X
+      2.1-1 HomologyFunctor
+  3 [33X[0;0YExamples and Tests[133X
+    3.1 [33X[0;0YHomotopy Category of Freyd Categories[133X
+    3.2 [33X[0;0YHomotopy Category of Left-Presentations Categories[133X
+    3.3 [33X[0;0YHomotopy Category of Presheaves categories (Quiver Representations)[133X
+    3.4 [33X[0;0YStrong Exceptional Sequence in the Homotopy Category of the Additive
     Closure of an Algebroid[133X
   
   

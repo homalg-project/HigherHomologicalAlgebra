@@ -5,7 +5,7 @@
 
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
 <head>
-<title>GAP (HomotopyCategories) - Chapter 1: Functors</title>
+<title>GAP (HomotopyCategories) - Chapter 1: Functors and natural transformations</title>
 <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
 <meta name="generator" content="GAPDoc2HTML" />
 <link rel="stylesheet" type="text/css" href="manual.css" />
@@ -15,40 +15,232 @@
 <body class="chap1"  onload="jscontent()">
 
 
-<div class="chlinktop"><span class="chlink1">Goto Chapter: </span><a href="chap0.html">Top</a>  <a href="chap1.html">1</a>  <a href="chap2.html">2</a>  <a href="chapInd.html">Ind</a>  </div>
+<div class="chlinktop"><span class="chlink1">Goto Chapter: </span><a href="chap0.html">Top</a>  <a href="chap1.html">1</a>  <a href="chap2.html">2</a>  <a href="chap3.html">3</a>  <a href="chapInd.html">Ind</a>  </div>
 
 <div class="chlinkprevnexttop">&nbsp;<a href="chap0.html">[Top of Book]</a>&nbsp;  <a href="chap0.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap0.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chap2.html">[Next Chapter]</a>&nbsp;  </div>
 
 <p id="mathjaxlink" class="pcenter"><a href="chap1_mj.html">[MathJax on]</a></p>
-<p><a id="X78D1062D78BE08C1" name="X78D1062D78BE08C1"></a></p>
-<div class="ChapSects"><a href="chap1.html#X78D1062D78BE08C1">1 <span class="Heading">Functors</span></a>
-<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap1.html#X8074E3907DE4A244">1.1 <span class="Heading">Basic functors for homotopy categories.</span></a>
+<p><a id="X7B54E9998301376B" name="X7B54E9998301376B"></a></p>
+<div class="ChapSects"><a href="chap1.html#X7B54E9998301376B">1 <span class="Heading">Functors and natural transformations</span></a>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap1.html#X7D83D0EB87D2D872">1.1 <span class="Heading">Basic functors</span></a>
 </span>
 <div class="ContSSBlock">
-<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap1.html#X7C1B70127C6D3D27">1.1-1 HomologyFunctor</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap1.html#X8217B271810659DC">1.1-1 StalkFunctor</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap1.html#X8714CAA784C450D0">1.1-2 HomologyFunctor</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap1.html#X7BE1DB107E19FCC6">1.1-3 CohomologyFunctor</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap1.html#X85623B897BB3F9A5">1.1-4 StalkEquivalence</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap1.html#X7D76AF2F862AB628">1.1-5 InverseStalkEquivalence</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap1.html#X87711D3E851D8920">1.1-6 EquivalenceToCochainCategory</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap1.html#X7AE6691183D8604E">1.1-7 EquivalenceToChainCategory</a></span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap1.html#X84F070E884C99933">1.2 <span class="Heading">Degreewise extensions</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap1.html#X816FC0DD7D9573BD">1.2-1 ExtendFunctorToHomotopyCategoriesByCochains</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap1.html#X8623C18A8757529C">1.2-2 ExtendFunctorToHomotopyCategoriesByChains</a></span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap1.html#X850A7DAD7945009F">1.3 <span class="Heading">Resolution functors</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap1.html#X7856A08B8510E670">1.3-1 LocalizationFunctorByProjectiveObjects</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap1.html#X7A51E1357EE2396B">1.3-2 LocalizationFunctorByInjectiveObjects</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap1.html#X87D62E9D7EE2B442">1.3-3 ProjectiveResolutionFunctor</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap1.html#X7ED7922E7B65BF0D">1.3-4 InjectiveResolutionFunctor</a></span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap1.html#X7D6FA2667D82F3B2">1.4 <span class="Heading">Resolution comparisons</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap1.html#X793E80937C970203">1.4-1 ProjectiveResolutionAugmentation</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap1.html#X876EE4DB7E718EF3">1.4-2 InjectiveResolutionCoaugmentation</a></span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap1.html#X820AC1697BF069AA">1.5 <span class="Heading">Degreewise natural transformations</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap1.html#X7EC8F5707F5C14CF">1.5-1 ExtendNaturalTransformationToHomotopyCategoriesByChains</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap1.html#X832EC4E77B37F8D5">1.5-2 ExtendNaturalTransformationToHomotopyCategoriesByCochains</a></span>
 </div></div>
 </div>
 
-<h3>1 <span class="Heading">Functors</span></h3>
+<h3>1 <span class="Heading">Functors and natural transformations</span></h3>
 
-<p><a id="X8074E3907DE4A244" name="X8074E3907DE4A244"></a></p>
+<p><a id="X7D83D0EB87D2D872" name="X7D83D0EB87D2D872"></a></p>
 
-<h4>1.1 <span class="Heading">Basic functors for homotopy categories.</span></h4>
+<h4>1.1 <span class="Heading">Basic functors</span></h4>
 
-<p><a id="X7C1B70127C6D3D27" name="X7C1B70127C6D3D27"></a></p>
+<p><a id="X8217B271810659DC" name="X8217B271810659DC"></a></p>
 
-<h5>1.1-1 HomologyFunctor</h5>
+<h5>1.1-1 StalkFunctor</h5>
 
-<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; HomologyFunctor</code>( <var class="Arg">H(A)</var>, <var class="Arg">A</var>, <var class="Arg">n</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
-<p>Returns: a functor</p>
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; StalkFunctor</code>( <var class="Arg">K</var>, <var class="Arg">i</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Returns: a CAP functor</p>
 
-<p>The first argument in the input must be the chain (resp. cochain) homotopy category of an additive category <span class="Math">A</span>, the second argument is <var class="Arg">A</var> and the third argument is an integer <var class="Arg">n</var>. The output is the <span class="Math">n</span>'th homology (resp. cohomology) functor <span class="Math">:\mathrm{H}(A) \rightarrow A</span>.</p>
+<p>For a homotopy category <span class="Math">K(A)</span> and an integer <span class="Math">i</span>, returns the fully faithful stalk functor <span class="Math">S_i:A\to K(A)</span>. It places an object or morphism in degree <span class="Math">i</span> and uses zero components elsewhere. Between stalks in the same degree, a homotopy changes no component, so their morphisms recover those of <span class="Math">A</span>. The functor is cached for each pair <span class="Math">(K,i)</span>.</p>
+
+<p><a id="X8714CAA784C450D0" name="X8714CAA784C450D0"></a></p>
+
+<h5>1.1-2 HomologyFunctor</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; HomologyFunctor</code>( <var class="Arg">K</var>, <var class="Arg">i</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Returns: a CAP functor</p>
+
+<p>Returns degree-<span class="Math">i</span> homology as a functor <span class="Math">K(A)\to A</span> for chains over an abelian category with computable homology. It uses the existing <code class="code">HomologyAt</code> and <code class="code">HomologyFunctorialAt</code> operations on representatives. Homotopic maps induce the same map on homology. The functor is cached.</p>
+
+<p><a id="X7BE1DB107E19FCC6" name="X7BE1DB107E19FCC6"></a></p>
+
+<h5>1.1-3 CohomologyFunctor</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; CohomologyFunctor</code>( <var class="Arg">K</var>, <var class="Arg">i</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Returns: a CAP functor</p>
+
+<p>Returns degree-<span class="Math">i</span> cohomology as a functor <span class="Math">K(A)\to A</span> for cochains over an abelian category with computable cohomology. It uses <code class="code">CohomologyAt</code> and <code class="code">CohomologyFunctorialAt</code>. In execution order, a homotopy satisfies <span class="Math">f^j-g^j=d_X^j h^{j+1}+h^j d_Y^{j-1}</span>. On cocycles the first term vanishes and the second is a coboundary, proving independence of the representative. The same argument applies to chains. The functor is cached for each <span class="Math">(K,i)</span>.</p>
+
+<p><a id="X85623B897BB3F9A5" name="X85623B897BB3F9A5"></a></p>
+
+<h5>1.1-4 StalkEquivalence</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; StalkEquivalence</code>( <var class="Arg">K</var>, <var class="Arg">i</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Returns: a CAP functor</p>
+
+<p>Restricts <span class="Math">S_i</span> to the full subcategory of <span class="Math">K(A)</span> whose specified support intervals are contained in <span class="Math">\{i\}</span>. This is an equivalence with <span class="Math">A</span>: evaluation in degree <span class="Math">i</span> is its inverse, with componentwise identity isomorphisms for the two composites. This subcategory uses actual stalk representatives. Empty support intervals are included. The functor is cached.</p>
+
+<p><a id="X7D76AF2F862AB628" name="X7D76AF2F862AB628"></a></p>
+
+<h5>1.1-5 InverseStalkEquivalence</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; InverseStalkEquivalence</code>( <var class="Arg">K</var>, <var class="Arg">i</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Returns: a CAP functor</p>
+
+<p>Returns the inverse of <code class="code">StalkEquivalence(K,i)</code>, evaluating objects and representative morphisms in degree <span class="Math">i</span>. Homotopies between these stalks have zero effect, so evaluation is well defined. The functor is cached.</p>
+
+<p><a id="X87711D3E851D8920" name="X87711D3E851D8920"></a></p>
+
+<h5>1.1-6 EquivalenceToCochainCategory</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; EquivalenceToCochainCategory</code>( <var class="Arg">K</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
+<p>Returns: a CAP functor</p>
+
+<p>Reverses degrees from a homotopy category by chains to its cochain model: <span class="Math">F(X)^n=X_{-n}</span>, <span class="Math">d_{F(X)}^n=d_{X,-n}</span> and <span class="Math">F(f)^n=f_{-n}</span>, without an additional sign. Reflection also carries chain homotopies to cochain homotopies, hence descends to their classes. The inverse is <code class="code">EquivalenceToChainCategory(RangeOfFunctor(F))</code>. Both composites have the canonical componentwise identity isomorphisms. The functor is cached.</p>
+
+<p><a id="X7AE6691183D8604E" name="X7AE6691183D8604E"></a></p>
+
+<h5>1.1-7 EquivalenceToChainCategory</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; EquivalenceToChainCategory</code>( <var class="Arg">K</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
+<p>Returns: a CAP functor</p>
+
+<p>Reverses degrees from a homotopy category by cochains to chains, using <code class="code">ReinterpretationFunctor(HomotopyCategoryByChains(DefiningCategory(K)))</code>. It sends <span class="Math">Y^n</span> to degree <span class="Math">-n</span>, without an additional differential sign. Its inverse is <code class="code">EquivalenceToCochainCategory(RangeOfFunctor(G))</code>, where <span class="Math">G</span> denotes this functor. The returned functor is cached.</p>
+
+<p><a id="X84F070E884C99933" name="X84F070E884C99933"></a></p>
+
+<h4>1.2 <span class="Heading">Degreewise extensions</span></h4>
+
+<p><a id="X816FC0DD7D9573BD" name="X816FC0DD7D9573BD"></a></p>
+
+<h5>1.2-1 ExtendFunctorToHomotopyCategoriesByCochains</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; ExtendFunctorToHomotopyCategoriesByCochains</code>( <var class="Arg">F</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
+<p>Returns: a CAP functor with its shift comparison</p>
+
+<p>For an additive functor <span class="Math">F:A\to B</span>, returns its degreewise extension <span class="Math">K(F):K(A)\to K(B)</span> in the cochain convention, using <code class="code">ExtendFunctorToComplexesCategoriesByCochains</code> on representatives. Additivity is a precondition supplied by the caller: it ensures that <span class="Math">F</span> preserves zero maps, sums, negatives and the homotopy equation. Thus homotopic cochain maps have homotopic images. The extension is equipped with its canonical shift comparison <span class="Math">\chi_X:K(F)(\Sigma X)\to\Sigma K(F)(X)</span>, whose degreewise components are identities. Indeed, <span class="Math">(\Sigma X)^n=X^{n+1}</span> with differential <span class="Math">-d_X^{n+1}</span>, and <span class="Math">F(-d)=-F(d)</span>. The canonical biproduct comparison identifies <span class="Math">K(F)(C(f))</span> with <span class="Math">C(K(F)(f))</span>: both cone differentials have entries <span class="Math">-F(d_X)</span>, <span class="Math">F(f)</span>, zero and <span class="Math">F(d_Y)</span>. This comparison also respects the inclusion and projection of the cone triangle, with <span class="Math">\chi</span> on its last vertex. Consequently <span class="Math">K(F)</span> preserves distinguished triangles, even when <span class="Math">F</span> is not exact between abelian categories. Its shift comparison permits <code class="code">ExtendFunctorToCategoryOfTriangles</code>. The functor is cached.</p>
+
+<p><a id="X8623C18A8757529C" name="X8623C18A8757529C"></a></p>
+
+<h5>1.2-2 ExtendFunctorToHomotopyCategoriesByChains</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; ExtendFunctorToHomotopyCategoriesByChains</code>( <var class="Arg">F</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
+<p>Returns: a CAP functor with its shift comparison</p>
+
+<p>Returns the degreewise extension of an additive functor in the chain convention, using <code class="code">ExtendFunctorToComplexesCategoriesByChains</code>. The same additivity precondition applies. Here <span class="Math">(\Sigma X)_n=X_{n-1}</span> with differential <span class="Math">-d_{X,n-1}</span>, so the canonical shift comparison again has identity components and the cone argument above applies. This constructs an exact functor of homotopy categories and caches it.</p>
+
+<p><a id="X850A7DAD7945009F" name="X850A7DAD7945009F"></a></p>
+
+<h4>1.3 <span class="Heading">Resolution functors</span></h4>
+
+<p><a id="X7856A08B8510E670" name="X7856A08B8510E670"></a></p>
+
+<h5>1.3-1 LocalizationFunctorByProjectiveObjects</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; LocalizationFunctorByProjectiveObjects</code>( <var class="Arg">K</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
+<p>Returns: a CAP functor</p>
+
+<p>For a homotopy category <span class="Math">K(A)</span> over a computable abelian category with enough projectives, computes projective replacements and comparison maps using <code class="code">ProjectiveResolution</code> and <code class="code">MorphismBetweenProjectiveResolutions</code>. The range is the homotopy category of the full subcategory of projective objects, with the same chain or cochain convention as <span class="Math">K(A)</span>. Inputs must have finite support bounds, and the existing resolution procedure with its finite flag set to <code class="code">true</code> must terminate on them. The flag searches for a finite bound; it does not decide termination. For cochains the replacements are bounded above complexes of projectives, hence homotopically projective. The comparison theorem gives existence and uniqueness up to homotopy of lifts along the augmentation quasi-isomorphisms. Therefore the identity and composition laws hold in the homotopy category, and homotopic input maps give the same output class. Chains use degree reversal. The returned functor is cached.</p>
+
+<p><a id="X7A51E1357EE2396B" name="X7A51E1357EE2396B"></a></p>
+
+<h5>1.3-2 LocalizationFunctorByInjectiveObjects</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; LocalizationFunctorByInjectiveObjects</code>( <var class="Arg">K</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
+<p>Returns: a CAP functor</p>
+
+<p>Dually computes injective replacements using <code class="code">InjectiveResolution</code> and <code class="code">MorphismBetweenInjectiveResolutions</code>, preserving the chain or cochain convention. It requires a computable abelian category with enough injectives, finite input bounds and termination of the finite resolution procedure. Bounded below cochain complexes of injectives are homotopically injective; the dual comparison theorem makes the chosen comparison maps functorial on homotopy classes. The returned functor is cached.</p>
+
+<p><a id="X87D62E9D7EE2B442" name="X87D62E9D7EE2B442"></a></p>
+
+<h5>1.3-3 ProjectiveResolutionFunctor</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; ProjectiveResolutionFunctor</code>( <var class="Arg">A</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
+<p>Returns: a CAP functor</p>
+
+<p>Returns <span class="Math">P:A\to K^b(\mathrm{Proj} A)</span> by composing the degree-zero stalk functor with <code class="code">LocalizationFunctorByProjectiveObjects</code> for cochains. It requires the projective existence and termination hypotheses above for the objects being processed. Comparison maps are chosen by the existing algorithm, with functoriality understood modulo homotopy. The functor is cached.</p>
+
+<p><a id="X7ED7922E7B65BF0D" name="X7ED7922E7B65BF0D"></a></p>
+
+<h5>1.3-4 InjectiveResolutionFunctor</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; InjectiveResolutionFunctor</code>( <var class="Arg">A</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
+<p>Returns: a CAP functor</p>
+
+<p>Returns <span class="Math">I:A\to K^b(\mathrm{Inj} A)</span> by resolving degree-zero stalks by injectives, in the cochain convention. It requires the dual existence and termination hypotheses. The functor is cached.</p>
+
+<p><a id="X7D6FA2667D82F3B2" name="X7D6FA2667D82F3B2"></a></p>
+
+<h4>1.4 <span class="Heading">Resolution comparisons</span></h4>
+
+<p><a id="X793E80937C970203" name="X793E80937C970203"></a></p>
+
+<h5>1.4-1 ProjectiveResolutionAugmentation</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; ProjectiveResolutionAugmentation</code>( <var class="Arg">A</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
+<p>Returns: a CAP natural transformation</p>
+
+<p>Returns the natural augmentation <span class="Math">j_P P\Rightarrow S_0</span> in <span class="Math">K^b(A)</span>, where <span class="Math">P</span> is <code class="code">ProjectiveResolutionFunctor(A)</code>, <span class="Math">j_P</span> is induced by the inclusion of projective objects into <span class="Math">A</span>, and <span class="Math">S_0</span> is the degree-zero stalk functor. Its components use <code class="code">QuasiIsomorphismFromProjectiveResolution</code> with finite resolutions. In execution order, naturality says <span class="Math">(j_P P)(f)\,\epsilon_Y=\epsilon_X\,S_0(f)</span> for <span class="Math">f:X\to Y</span>. The comparison construction makes this square commute modulo homotopy. The components are quasi-isomorphisms in the ambient category <span class="Math">K^b(A)</span>. The projective existence and termination hypotheses of the resolution functor apply. The natural transformation is cached.</p>
+
+<p><a id="X876EE4DB7E718EF3" name="X876EE4DB7E718EF3"></a></p>
+
+<h5>1.4-2 InjectiveResolutionCoaugmentation</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; InjectiveResolutionCoaugmentation</code>( <var class="Arg">A</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
+<p>Returns: a CAP natural transformation</p>
+
+<p>Returns the dual natural coaugmentation <span class="Math">S_0\Rightarrow j_I I</span> in <span class="Math">K^b(A)</span>, using <code class="code">InjectiveResolutionFunctor(A)</code>, the inclusion of injective objects, and <code class="code">QuasiIsomorphismIntoInjectiveResolution</code> with finite resolutions. Its naturality square is <span class="Math">S_0(f)\,\eta_Y=\eta_X\,(j_I I)(f)</span> in execution order. Its components are quasi-isomorphisms, under the injective existence and termination hypotheses. The natural transformation is cached.</p>
+
+<p><a id="X820AC1697BF069AA" name="X820AC1697BF069AA"></a></p>
+
+<h4>1.5 <span class="Heading">Degreewise natural transformations</span></h4>
+
+<p><a id="X7EC8F5707F5C14CF" name="X7EC8F5707F5C14CF"></a></p>
+
+<h5>1.5-1 ExtendNaturalTransformationToHomotopyCategoriesByChains</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; ExtendNaturalTransformationToHomotopyCategoriesByChains</code>( <var class="Arg">eta</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
+<p>Returns: a CAP natural transformation</p>
+
+<p>For a natural transformation <span class="Math">\eta:F\Rightarrow G</span> between additive functors, returns its degreewise extension <span class="Math">K(\eta):K(F)\Rightarrow K(G)</span> on chain homotopy categories. Its component at <span class="Math">X</span> has degree-<span class="Math">n</span> component <span class="Math">\eta_{X_n}</span>. Naturality of <span class="Math">\eta</span> with the differentials makes this a chain map, and with arbitrary chain maps proves its naturality. It is compatible with the canonical shift comparisons: in execution order, <span class="Math">K(\eta)_{\Sigma X}\,\chi^G_X =\chi^F_X\,\Sigma(K(\eta)_X)</span>. Each degree reduces this equation to <span class="Math">\eta_{X_{n-1}}=\eta_{X_{n-1}}</span>. The transformation is cached.</p>
+
+<p><a id="X832EC4E77B37F8D5" name="X832EC4E77B37F8D5"></a></p>
+
+<h5>1.5-2 ExtendNaturalTransformationToHomotopyCategoriesByCochains</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; ExtendNaturalTransformationToHomotopyCategoriesByCochains</code>( <var class="Arg">eta</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
+<p>Returns: a CAP natural transformation</p>
+
+<p>Returns the corresponding degreewise extension on cochain homotopy categories. For <span class="Math">\eta:F\Rightarrow G</span> between additive functors, the degree-<span class="Math">n</span> component at <span class="Math">X</span> is <span class="Math">\eta_{X^n}</span>; the naturality and shift compatibility arguments above apply with <span class="Math">X^{n+1}</span> in the shifted degree. The transformation is cached.</p>
 
 
 <div class="chlinkprevnextbot">&nbsp;<a href="chap0.html">[Top of Book]</a>&nbsp;  <a href="chap0.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap0.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chap2.html">[Next Chapter]</a>&nbsp;  </div>
 
 
-<div class="chlinkbot"><span class="chlink1">Goto Chapter: </span><a href="chap0.html">Top</a>  <a href="chap1.html">1</a>  <a href="chap2.html">2</a>  <a href="chapInd.html">Ind</a>  </div>
+<div class="chlinkbot"><span class="chlink1">Goto Chapter: </span><a href="chap0.html">Top</a>  <a href="chap1.html">1</a>  <a href="chap2.html">2</a>  <a href="chap3.html">3</a>  <a href="chapInd.html">Ind</a>  </div>
 
 <hr />
 <p class="foot">generated by <a href="https://www.math.rwth-aachen.de/~Frank.Luebeck/GAPDoc">GAPDoc2HTML</a></p>

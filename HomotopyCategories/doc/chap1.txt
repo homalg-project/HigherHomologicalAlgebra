@@ -1,16 +1,233 @@
   
-  [1X1 [33X[0;0YFunctors[133X[101X
+  [1X1 [33X[0;0YFunctors and natural transformations[133X[101X
   
   
-  [1X1.1 [33X[0;0YBasic functors for homotopy categories.[133X[101X
+  [1X1.1 [33X[0;0YBasic functors[133X[101X
   
-  [1X1.1-1 HomologyFunctor[101X
+  [1X1.1-1 StalkFunctor[101X
   
-  [33X[1;0Y[29X[2XHomologyFunctor[102X( [3XH(A)[103X, [3XA[103X, [3Xn[103X ) [32X operation[133X
-  [6XReturns:[106X  [33X[0;10Ya functor[133X
+  [33X[1;0Y[29X[2XStalkFunctor[102X( [3XK[103X, [3Xi[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ya CAP functor[133X
   
-  [33X[0;0YThe  first  argument in the input must be the chain (resp. cochain) homotopy
-  category  of  an additive category [23XA[123X, the second argument is [3XA[103X and the third
-  argument is an integer [3Xn[103X. The output is the [23Xn[123X'th homology (resp. cohomology)
-  functor [23X:\mathrm{H}(A) \rightarrow A[123X.[133X
+  [33X[0;0YFor  a  homotopy  category [23XK(A)[123X and an integer [23Xi[123X, returns the fully faithful
+  stalk functor [23XS_i:A\to K(A)[123X. It places an object or morphism in degree [23Xi[123X and
+  uses  zero  components  elsewhere.  Between  stalks  in  the  same degree, a
+  homotopy  changes  no  component, so their morphisms recover those of [23XA[123X. The
+  functor is cached for each pair [23X(K,i)[123X.[133X
+  
+  [1X1.1-2 HomologyFunctor[101X
+  
+  [33X[1;0Y[29X[2XHomologyFunctor[102X( [3XK[103X, [3Xi[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ya CAP functor[133X
+  
+  [33X[0;0YReturns  degree-[23Xi[123X homology as a functor [23XK(A)\to A[123X for chains over an abelian
+  category  with  computable  homology.  It  uses  the existing [10XHomologyAt[110X and
+  [10XHomologyFunctorialAt[110X  operations  on  representatives. Homotopic maps induce
+  the same map on homology. The functor is cached.[133X
+  
+  [1X1.1-3 CohomologyFunctor[101X
+  
+  [33X[1;0Y[29X[2XCohomologyFunctor[102X( [3XK[103X, [3Xi[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ya CAP functor[133X
+  
+  [33X[0;0YReturns  degree-[23Xi[123X  cohomology  as  a  functor [23XK(A)\to A[123X for cochains over an
+  abelian  category  with  computable  cohomology.  It  uses  [10XCohomologyAt[110X and
+  [10XCohomologyFunctorialAt[110X.   In   execution   order,   a   homotopy   satisfies
+  [23Xf^j-g^j=d_X^j h^{j+1}+h^j d_Y^{j-1}[123X. On cocycles the first term vanishes and
+  the  second is a coboundary, proving independence of the representative. The
+  same argument applies to chains. The functor is cached for each [23X(K,i)[123X.[133X
+  
+  [1X1.1-4 StalkEquivalence[101X
+  
+  [33X[1;0Y[29X[2XStalkEquivalence[102X( [3XK[103X, [3Xi[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ya CAP functor[133X
+  
+  [33X[0;0YRestricts  [23XS_i[123X  to  the  full  subcategory  of  [23XK(A)[123X whose specified support
+  intervals  are contained in [23X\{i\}[123X. This is an equivalence with [23XA[123X: evaluation
+  in degree [23Xi[123X is its inverse, with componentwise identity isomorphisms for the
+  two  composites.  This  subcategory uses actual stalk representatives. Empty
+  support intervals are included. The functor is cached.[133X
+  
+  [1X1.1-5 InverseStalkEquivalence[101X
+  
+  [33X[1;0Y[29X[2XInverseStalkEquivalence[102X( [3XK[103X, [3Xi[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ya CAP functor[133X
+  
+  [33X[0;0YReturns   the  inverse  of  [10XStalkEquivalence(K,i)[110X,  evaluating  objects  and
+  representative  morphisms  in degree [23Xi[123X. Homotopies between these stalks have
+  zero effect, so evaluation is well defined. The functor is cached.[133X
+  
+  [1X1.1-6 EquivalenceToCochainCategory[101X
+  
+  [33X[1;0Y[29X[2XEquivalenceToCochainCategory[102X( [3XK[103X ) [32X attribute[133X
+  [6XReturns:[106X  [33X[0;10Ya CAP functor[133X
+  
+  [33X[0;0YReverses  degrees  from  a homotopy category by chains to its cochain model:
+  [23XF(X)^n=X_{-n}[123X,  [23Xd_{F(X)}^n=d_{X,-n}[123X and [23XF(f)^n=f_{-n}[123X, without an additional
+  sign.  Reflection also carries chain homotopies to cochain homotopies, hence
+  descends       to       their       classes.       The       inverse      is
+  [10XEquivalenceToChainCategory(RangeOfFunctor(F))[110X.   Both  composites  have  the
+  canonical componentwise identity isomorphisms. The functor is cached.[133X
+  
+  [1X1.1-7 EquivalenceToChainCategory[101X
+  
+  [33X[1;0Y[29X[2XEquivalenceToChainCategory[102X( [3XK[103X ) [32X attribute[133X
+  [6XReturns:[106X  [33X[0;10Ya CAP functor[133X
+  
+  [33X[0;0YReverses  degrees  from  a  homotopy  category  by cochains to chains, using
+  [10XReinterpretationFunctor(HomotopyCategoryByChains(DefiningCategory(K)))[110X.   It
+  sends [23XY^n[123X to degree [23X-n[123X, without an additional differential sign. Its inverse
+  is  [10XEquivalenceToCochainCategory(RangeOfFunctor(G))[110X,  where  [23XG[123X  denotes this
+  functor. The returned functor is cached.[133X
+  
+  
+  [1X1.2 [33X[0;0YDegreewise extensions[133X[101X
+  
+  [1X1.2-1 ExtendFunctorToHomotopyCategoriesByCochains[101X
+  
+  [33X[1;0Y[29X[2XExtendFunctorToHomotopyCategoriesByCochains[102X( [3XF[103X ) [32X attribute[133X
+  [6XReturns:[106X  [33X[0;10Ya CAP functor with its shift comparison[133X
+  
+  [33X[0;0YFor   an  additive  functor  [23XF:A\to  B[123X,  returns  its  degreewise  extension
+  [23XK(F):K(A)\to      K(B)[123X      in     the     cochain     convention,     using
+  [10XExtendFunctorToComplexesCategoriesByCochains[110X  on representatives. Additivity
+  is  a  precondition supplied by the caller: it ensures that [23XF[123X preserves zero
+  maps, sums, negatives and the homotopy equation. Thus homotopic cochain maps
+  have  homotopic  images.  The extension is equipped with its canonical shift
+  comparison   [23X\chi_X:K(F)(\Sigma   X)\to\Sigma   K(F)(X)[123X,   whose  degreewise
+  components  are  identities.  Indeed, [23X(\Sigma X)^n=X^{n+1}[123X with differential
+  [23X-d_X^{n+1}[123X,  and  [23XF(-d)=-F(d)[123X. The canonical biproduct comparison identifies
+  [23XK(F)(C(f))[123X  with  [23XC(K(F)(f))[123X:  both cone differentials have entries [23X-F(d_X)[123X,
+  [23XF(f)[123X,  zero  and  [23XF(d_Y)[123X.  This  comparison  also respects the inclusion and
+  projection  of the cone triangle, with [23X\chi[123X on its last vertex. Consequently
+  [23XK(F)[123X  preserves  distinguished  triangles,  even when [23XF[123X is not exact between
+  abelian       categories.       Its       shift      comparison      permits
+  [10XExtendFunctorToCategoryOfTriangles[110X. The functor is cached.[133X
+  
+  [1X1.2-2 ExtendFunctorToHomotopyCategoriesByChains[101X
+  
+  [33X[1;0Y[29X[2XExtendFunctorToHomotopyCategoriesByChains[102X( [3XF[103X ) [32X attribute[133X
+  [6XReturns:[106X  [33X[0;10Ya CAP functor with its shift comparison[133X
+  
+  [33X[0;0YReturns  the  degreewise  extension  of  an  additive  functor  in the chain
+  convention,   using   [10XExtendFunctorToComplexesCategoriesByChains[110X.  The  same
+  additivity precondition applies. Here [23X(\Sigma X)_n=X_{n-1}[123X with differential
+  [23X-d_{X,n-1}[123X,  so the canonical shift comparison again has identity components
+  and  the  cone  argument  above applies. This constructs an exact functor of
+  homotopy categories and caches it.[133X
+  
+  
+  [1X1.3 [33X[0;0YResolution functors[133X[101X
+  
+  [1X1.3-1 LocalizationFunctorByProjectiveObjects[101X
+  
+  [33X[1;0Y[29X[2XLocalizationFunctorByProjectiveObjects[102X( [3XK[103X ) [32X attribute[133X
+  [6XReturns:[106X  [33X[0;10Ya CAP functor[133X
+  
+  [33X[0;0YFor  a homotopy category [23XK(A)[123X over a computable abelian category with enough
+  projectives,  computes  projective  replacements  and  comparison maps using
+  [10XProjectiveResolution[110X  and [10XMorphismBetweenProjectiveResolutions[110X. The range is
+  the  homotopy  category  of the full subcategory of projective objects, with
+  the  same  chain  or  cochain  convention  as  [23XK(A)[123X. Inputs must have finite
+  support  bounds,  and the existing resolution procedure with its finite flag
+  set to [10Xtrue[110X must terminate on them. The flag searches for a finite bound; it
+  does not decide termination. For cochains the replacements are bounded above
+  complexes  of  projectives,  hence  homotopically projective. The comparison
+  theorem  gives  existence  and  uniqueness up to homotopy of lifts along the
+  augmentation quasi-isomorphisms. Therefore the identity and composition laws
+  hold in the homotopy category, and homotopic input maps give the same output
+  class. Chains use degree reversal. The returned functor is cached.[133X
+  
+  [1X1.3-2 LocalizationFunctorByInjectiveObjects[101X
+  
+  [33X[1;0Y[29X[2XLocalizationFunctorByInjectiveObjects[102X( [3XK[103X ) [32X attribute[133X
+  [6XReturns:[106X  [33X[0;10Ya CAP functor[133X
+  
+  [33X[0;0YDually   computes   injective  replacements  using  [10XInjectiveResolution[110X  and
+  [10XMorphismBetweenInjectiveResolutions[110X,   preserving   the   chain  or  cochain
+  convention.   It   requires   a  computable  abelian  category  with  enough
+  injectives,  finite  input  bounds  and termination of the finite resolution
+  procedure.  Bounded  below cochain complexes of injectives are homotopically
+  injective;  the  dual  comparison  theorem  makes the chosen comparison maps
+  functorial on homotopy classes. The returned functor is cached.[133X
+  
+  [1X1.3-3 ProjectiveResolutionFunctor[101X
+  
+  [33X[1;0Y[29X[2XProjectiveResolutionFunctor[102X( [3XA[103X ) [32X attribute[133X
+  [6XReturns:[106X  [33X[0;10Ya CAP functor[133X
+  
+  [33X[0;0YReturns  [23XP:A\to  K^b(\mathrm{Proj}  A)[123X  by  composing  the degree-zero stalk
+  functor   with   [10XLocalizationFunctorByProjectiveObjects[110X   for  cochains.  It
+  requires  the  projective existence and termination hypotheses above for the
+  objects  being  processed.  Comparison  maps  are  chosen  by  the  existing
+  algorithm,  with  functoriality  understood  modulo homotopy. The functor is
+  cached.[133X
+  
+  [1X1.3-4 InjectiveResolutionFunctor[101X
+  
+  [33X[1;0Y[29X[2XInjectiveResolutionFunctor[102X( [3XA[103X ) [32X attribute[133X
+  [6XReturns:[106X  [33X[0;10Ya CAP functor[133X
+  
+  [33X[0;0YReturns  [23XI:A\to  K^b(\mathrm{Inj}  A)[123X  by  resolving  degree-zero  stalks by
+  injectives,  in  the  cochain convention. It requires the dual existence and
+  termination hypotheses. The functor is cached.[133X
+  
+  
+  [1X1.4 [33X[0;0YResolution comparisons[133X[101X
+  
+  [1X1.4-1 ProjectiveResolutionAugmentation[101X
+  
+  [33X[1;0Y[29X[2XProjectiveResolutionAugmentation[102X( [3XA[103X ) [32X attribute[133X
+  [6XReturns:[106X  [33X[0;10Ya CAP natural transformation[133X
+  
+  [33X[0;0YReturns  the natural augmentation [23Xj_P P\Rightarrow S_0[123X in [23XK^b(A)[123X, where [23XP[123X is
+  [10XProjectiveResolutionFunctor(A)[110X,   [23Xj_P[123X   is   induced  by  the  inclusion  of
+  projective  objects  into  [23XA[123X,  and [23XS_0[123X is the degree-zero stalk functor. Its
+  components    use   [10XQuasiIsomorphismFromProjectiveResolution[110X   with   finite
+  resolutions.     In     execution     order,     naturality     says    [23X(j_P
+  P)(f)\,\epsilon_Y=\epsilon_X\,S_0(f)[123X    for   [23Xf:X\to   Y[123X.   The   comparison
+  construction  makes  this square commute modulo homotopy. The components are
+  quasi-isomorphisms  in the ambient category [23XK^b(A)[123X. The projective existence
+  and  termination  hypotheses  of  the  resolution functor apply. The natural
+  transformation is cached.[133X
+  
+  [1X1.4-2 InjectiveResolutionCoaugmentation[101X
+  
+  [33X[1;0Y[29X[2XInjectiveResolutionCoaugmentation[102X( [3XA[103X ) [32X attribute[133X
+  [6XReturns:[106X  [33X[0;10Ya CAP natural transformation[133X
+  
+  [33X[0;0YReturns  the  dual  natural  coaugmentation  [23XS_0\Rightarrow j_I I[123X in [23XK^b(A)[123X,
+  using [10XInjectiveResolutionFunctor(A)[110X, the inclusion of injective objects, and
+  [10XQuasiIsomorphismIntoInjectiveResolution[110X   with   finite   resolutions.   Its
+  naturality  square  is [23XS_0(f)\,\eta_Y=\eta_X\,(j_I I)(f)[123X in execution order.
+  Its  components  are  quasi-isomorphisms,  under the injective existence and
+  termination hypotheses. The natural transformation is cached.[133X
+  
+  
+  [1X1.5 [33X[0;0YDegreewise natural transformations[133X[101X
+  
+  [1X1.5-1 ExtendNaturalTransformationToHomotopyCategoriesByChains[101X
+  
+  [33X[1;0Y[29X[2XExtendNaturalTransformationToHomotopyCategoriesByChains[102X( [3Xeta[103X ) [32X attribute[133X
+  [6XReturns:[106X  [33X[0;10Ya CAP natural transformation[133X
+  
+  [33X[0;0YFor  a natural transformation [23X\eta:F\Rightarrow G[123X between additive functors,
+  returns  its  degreewise  extension  [23XK(\eta):K(F)\Rightarrow  K(G)[123X  on chain
+  homotopy  categories.  Its component at [23XX[123X has degree-[23Xn[123X component [23X\eta_{X_n}[123X.
+  Naturality  of  [23X\eta[123X with the differentials makes this a chain map, and with
+  arbitrary  chain  maps  proves  its  naturality.  It  is compatible with the
+  canonical   shift   comparisons:   in   execution   order,   [23XK(\eta)_{\Sigma
+  X}\,\chi^G_X =\chi^F_X\,\Sigma(K(\eta)_X)[123X. Each degree reduces this equation
+  to [23X\eta_{X_{n-1}}=\eta_{X_{n-1}}[123X. The transformation is cached.[133X
+  
+  [1X1.5-2 ExtendNaturalTransformationToHomotopyCategoriesByCochains[101X
+  
+  [33X[1;0Y[29X[2XExtendNaturalTransformationToHomotopyCategoriesByCochains[102X( [3Xeta[103X ) [32X attribute[133X
+  [6XReturns:[106X  [33X[0;10Ya CAP natural transformation[133X
+  
+  [33X[0;0YReturns   the   corresponding   degreewise  extension  on  cochain  homotopy
+  categories.  For [23X\eta:F\Rightarrow G[123X between additive functors, the degree-[23Xn[123X
+  component  at  [23XX[123X  is  [23X\eta_{X^n}[123X;  the  naturality  and  shift compatibility
+  arguments above apply with [23XX^{n+1}[123X in the shifted degree. The transformation
+  is cached.[133X
   
