@@ -33,21 +33,21 @@
   [33X[1;0Y[29X[2XIsChainOrCochainBicomplexMorphism[102X( [3Xphi[103X ) [32X Category[133X
   [6XReturns:[106X  [33X[0;10Y[9Xtrue[109X or [9Xfalse[109X[133X
   
-  [33X[0;0YGAP-categories of the complex morphisms.[133X
+  [33X[0;0YGAP-category of bicomplex morphisms.[133X
   
   [1X1.2-2 IsCochainBicomplexMorphism[101X
   
   [33X[1;0Y[29X[2XIsCochainBicomplexMorphism[102X( [3Xphi[103X ) [32X Category[133X
   [6XReturns:[106X  [33X[0;10Y[9Xtrue[109X or [9Xfalse[109X[133X
   
-  [33X[0;0YGAP-categories of the chain complex morphisms.[133X
+  [33X[0;0YGAP-category of cochain bicomplex morphisms.[133X
   
   [1X1.2-3 IsChainBicomplexMorphism[101X
   
   [33X[1;0Y[29X[2XIsChainBicomplexMorphism[102X( [3Xphi[103X ) [32X Category[133X
   [6XReturns:[106X  [33X[0;10Y[9Xtrue[109X or [9Xfalse[109X[133X
   
-  [33X[0;0YGAP-categories of the cochain complex morphisms.[133X
+  [33X[0;0YGAP-category of chain bicomplex morphisms.[133X
   
   
   [1X1.3 [33X[0;0YConstructing objects[133X[101X
@@ -72,4 +72,74 @@
   [6XReturns:[106X  [33X[0;10Y[9Xtrue[109X or [9Xfalse[109X[133X
   
   [33X[0;0YGAP-categories of the cochain complexes.[133X
+  
+  
+  [1X1.4 [33X[0;0YTotal complexes[133X[101X
+  
+  [1X1.4-1 TotalComplex[101X
+  
+  [33X[1;0Y[29X[2XTotalComplex[102X( [3XB[103X ) [32X attribute[133X
+  [6XReturns:[106X  [33X[0;10Ya complex[133X
+  
+  [33X[0;0YFor  a bicomplex [23XB[123X with anticommuting horizontal and vertical differentials,
+  returns           the           direct-sum           total          complex:
+  [23X\operatorname{Tot}(B)^n=\bigoplus_{p+q=n}B^{p,q}[123X, with differential [23Xd_h+d_v[123X.
+  The  two  pure squares vanish and the mixed terms cancel. No further sign is
+  inserted  by  this  operation. The chain version uses the same diagonals and
+  has  differential lowering total degree. The specified bounds must make each
+  diagonal finite: both lower bounds, both upper bounds, or both bounds on one
+  axis  must  be  finite.  These  are preconditions for enumerating the direct
+  sums;  the  operation  does  not construct infinite sums or discover support
+  bounds.[133X
+  
+  [1X1.4-2 TotalComplexFunctorial[101X
+  
+  [33X[1;0Y[29X[2XTotalComplexFunctorial[102X( [3XS[103X, [3Xf[103X, [3XT[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ya morphism of complexes[133X
+  
+  [33X[0;0YFor a bicomplex morphism [23Xf:B\to C[123X and its given total complexes, returns the
+  map  with  component  [23Xf^{p,q}[123X  between  matching  summands  and zero between
+  different  bidegrees.  The bicomplex map equations imply the total chain map
+  equation.  The finite-diagonal assumptions of [10XTotalComplex[110X apply. The inputs
+  [3XS[103X and [3XT[103X must be the total complexes of the source and range of [3Xf[103X.[133X
+  
+  
+  [1X1.5 [33X[0;0YBiadditive functors[133X[101X
+  
+  [1X1.5-1 ExtendBiadditiveFunctorToComplexesByCochains[101X
+  
+  [33X[1;0Y[29X[2XExtendBiadditiveFunctorToComplexesByCochains[102X( [3XF[103X ) [32X attribute[133X
+  [6XReturns:[106X  [33X[0;10Ya CAP functor[133X
+  
+  [33X[0;0YLet  [23XF:A\times B\to D[123X be a covariant functor additive in each variable, with
+  additive source factors and additive range. Its source must be a CAP product
+  category  with  two  factors.  Returns  the  totalized  extension [23XC(A)\times
+  C(B)\to  C(D)[123X on input pairs satisfying the finite-diagonal condition below.
+  It  applies  [23XF[123X to two cochain complexes and totalizes the bicomplex. Objects
+  and  morphisms  of  its  source are CAP product-category cells. The degree-[23Xn[123X
+  object  is [23X\bigoplus_{p+q=n}F(X^p,Y^q)[123X. The horizontal differential at [23X(p,q)[123X
+  is  [23XF(d_X^p,1)[123X,  and  the  vertical  differential  is  [23X(-1)^pF(1,d_Y^q)[123X.  In
+  execution  order the two mixed composites are [23XF(d_X^p,1)(-1)^{p+1}F(1,d_Y^q)[123X
+  and   [23X(-1)^pF(1,d_Y^q)F(d_X^p,1)[123X;  they  cancel  by  functoriality.  Partial
+  additivity  implies  that  the  two  pure squares vanish. Signs use additive
+  inverses  and  require no scalar multiplication. On maps [23X(f,g)[123X, the diagonal
+  component  at  [23X(p,q)[123X  is  [23XF(f^p,g^q)[123X.  Naturality with the two differentials
+  proves the chain map equation, and functoriality of [23XF[123X proves preservation of
+  identities  and  composition.  On  stalks  in degrees [23Xp,q[123X this recovers [23XF[123X in
+  degree  [23Xp+q[123X, under the canonical direct-sum and zero-object identifications.
+  Biadditivity  and support bounds are supplied by the caller. Each input pair
+  must  satisfy the finite-diagonal assumptions of [10XTotalComplex[110X. The result is
+  cached.[133X
+  
+  [1X1.5-2 ExtendBiadditiveFunctorToComplexesByChains[101X
+  
+  [33X[1;0Y[29X[2XExtendBiadditiveFunctorToComplexesByChains[102X( [3XF[103X ) [32X attribute[133X
+  [6XReturns:[106X  [33X[0;10Ya CAP functor[133X
+  
+  [33X[0;0YReturns  the  analogous  totalized  functor on chain complexes. Its degree-[23Xn[123X
+  object      is      [23X\bigoplus_{p+q=n}F(X_p,Y_q)[123X,      with      differential
+  [23XF(d_X^p,1)+(-1)^pF(1,d_Y^q)[123X  lowering  total  degree.  In  the  first  mixed
+  composite  the  column  index  is now [23Xp-1[123X; [23X(-1)^{p-1}=-(-1)^p[123X gives the same
+  cancellation  as  for  cochains.  The  same biadditivity and finite-diagonal
+  hypotheses apply. The result is cached.[133X
   

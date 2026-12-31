@@ -2,6 +2,8 @@
   
   [1XIndex[101X
   
+  [2XExtendBiadditiveFunctorToComplexesByChains[102X, for IsCapFunctor 1.5-2 
+  [2XExtendBiadditiveFunctorToComplexesByCochains[102X, for IsCapFunctor 1.5-1 
   [2XIsBicomplexesCategory[102X, for IsCapCategory 1.1-1 
   [2XIsBicomplexesCategoryByChains[102X, for IsBicomplexesCategory 1.1-3 
   [2XIsBicomplexesCategoryByCochains[102X, for IsBicomplexesCategory 1.1-2 
@@ -11,6 +13,8 @@
   [2XIsChainOrCochainBicomplexMorphism[102X, for IsCapCategoryMorphism 1.2-1 
   [2XIsCochainBicomplex[102X, for IsChainOrCochainBicomplex 1.3-2 
   [2XIsCochainBicomplexMorphism[102X, for IsChainOrCochainBicomplexMorphism 1.2-2 
+  [2XTotalComplex[102X, for IsChainOrCochainBicomplex 1.4-1 
+  [2XTotalComplexFunctorial[102X, for IsChainOrCochainComplex, IsChainOrCochainBicomplexMorphism, IsChainOrCochainComplex 1.4-2 
   
   
   -------------------------------------------------------

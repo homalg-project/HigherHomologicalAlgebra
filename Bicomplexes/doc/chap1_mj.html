@@ -46,6 +46,18 @@
 <span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap1_mj.html#X7B08E9A1840AFD2D">1.3-2 IsCochainBicomplex</a></span>
 <span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap1_mj.html#X782838AD7B5EEB83">1.3-3 IsChainBicomplex</a></span>
 </div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap1_mj.html#X7ED87E3F7F299899">1.4 <span class="Heading">Total complexes</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap1_mj.html#X780A811481305DEE">1.4-1 TotalComplex</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap1_mj.html#X7F20EBA27881ED2E">1.4-2 TotalComplexFunctorial</a></span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap1_mj.html#X8683FDAA85116207">1.5 <span class="Heading">Biadditive functors</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap1_mj.html#X80B2F20C792E7D64">1.5-1 ExtendBiadditiveFunctorToComplexesByCochains</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap1_mj.html#X834EBC8B8669F410">1.5-2 ExtendBiadditiveFunctorToComplexesByChains</a></span>
+</div></div>
 </div>
 
 <h3>1 <span class="Heading">Constructors</span></h3>
@@ -92,7 +104,7 @@
 <div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; IsChainOrCochainBicomplexMorphism</code>( <var class="Arg">phi</var> )</td><td class="tdright">(&nbsp;category&nbsp;)</td></tr></table></div>
 <p>Returns: <code class="keyw">true</code> or <code class="keyw">false</code></p>
 
-<p>GAP-categories of the complex morphisms.</p>
+<p>GAP-category of bicomplex morphisms.</p>
 
 <p><a id="X7AC4422C7F1D44B2" name="X7AC4422C7F1D44B2"></a></p>
 
@@ -101,7 +113,7 @@
 <div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; IsCochainBicomplexMorphism</code>( <var class="Arg">phi</var> )</td><td class="tdright">(&nbsp;category&nbsp;)</td></tr></table></div>
 <p>Returns: <code class="keyw">true</code> or <code class="keyw">false</code></p>
 
-<p>GAP-categories of the chain complex morphisms.</p>
+<p>GAP-category of cochain bicomplex morphisms.</p>
 
 <p><a id="X7E4121F27AFC20C3" name="X7E4121F27AFC20C3"></a></p>
 
@@ -110,7 +122,7 @@
 <div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; IsChainBicomplexMorphism</code>( <var class="Arg">phi</var> )</td><td class="tdright">(&nbsp;category&nbsp;)</td></tr></table></div>
 <p>Returns: <code class="keyw">true</code> or <code class="keyw">false</code></p>
 
-<p>GAP-categories of the cochain complex morphisms.</p>
+<p>GAP-category of chain bicomplex morphisms.</p>
 
 <p><a id="X81E58D178665D555" name="X81E58D178665D555"></a></p>
 
@@ -142,6 +154,50 @@
 <p>Returns: <code class="keyw">true</code> or <code class="keyw">false</code></p>
 
 <p>GAP-categories of the cochain complexes.</p>
+
+<p><a id="X7ED87E3F7F299899" name="X7ED87E3F7F299899"></a></p>
+
+<h4>1.4 <span class="Heading">Total complexes</span></h4>
+
+<p><a id="X780A811481305DEE" name="X780A811481305DEE"></a></p>
+
+<h5>1.4-1 TotalComplex</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; TotalComplex</code>( <var class="Arg">B</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
+<p>Returns: a complex</p>
+
+<p>For a bicomplex <span class="SimpleMath">\(B\)</span> with anticommuting horizontal and vertical differentials, returns the direct-sum total complex: <span class="SimpleMath">\(\operatorname{Tot}(B)^n=\bigoplus_{p+q=n}B^{p,q}\)</span>, with differential <span class="SimpleMath">\(d_h+d_v\)</span>. The two pure squares vanish and the mixed terms cancel. No further sign is inserted by this operation. The chain version uses the same diagonals and has differential lowering total degree. The specified bounds must make each diagonal finite: both lower bounds, both upper bounds, or both bounds on one axis must be finite. These are preconditions for enumerating the direct sums; the operation does not construct infinite sums or discover support bounds.</p>
+
+<p><a id="X7F20EBA27881ED2E" name="X7F20EBA27881ED2E"></a></p>
+
+<h5>1.4-2 TotalComplexFunctorial</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; TotalComplexFunctorial</code>( <var class="Arg">S</var>, <var class="Arg">f</var>, <var class="Arg">T</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Returns: a morphism of complexes</p>
+
+<p>For a bicomplex morphism <span class="SimpleMath">\(f:B\to C\)</span> and its given total complexes, returns the map with component <span class="SimpleMath">\(f^{p,q}\)</span> between matching summands and zero between different bidegrees. The bicomplex map equations imply the total chain map equation. The finite-diagonal assumptions of <code class="code">TotalComplex</code> apply. The inputs <var class="Arg">S</var> and <var class="Arg">T</var> must be the total complexes of the source and range of <var class="Arg">f</var>.</p>
+
+<p><a id="X8683FDAA85116207" name="X8683FDAA85116207"></a></p>
+
+<h4>1.5 <span class="Heading">Biadditive functors</span></h4>
+
+<p><a id="X80B2F20C792E7D64" name="X80B2F20C792E7D64"></a></p>
+
+<h5>1.5-1 ExtendBiadditiveFunctorToComplexesByCochains</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; ExtendBiadditiveFunctorToComplexesByCochains</code>( <var class="Arg">F</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
+<p>Returns: a CAP functor</p>
+
+<p>Let <span class="SimpleMath">\(F:A\times B\to D\)</span> be a covariant functor additive in each variable, with additive source factors and additive range. Its source must be a CAP product category with two factors. Returns the totalized extension <span class="SimpleMath">\(C(A)\times C(B)\to C(D)\)</span> on input pairs satisfying the finite-diagonal condition below. It applies <span class="SimpleMath">\(F\)</span> to two cochain complexes and totalizes the bicomplex. Objects and morphisms of its source are CAP product-category cells. The degree-<span class="SimpleMath">\(n\)</span> object is <span class="SimpleMath">\(\bigoplus_{p+q=n}F(X^p,Y^q)\)</span>. The horizontal differential at <span class="SimpleMath">\((p,q)\)</span> is <span class="SimpleMath">\(F(d_X^p,1)\)</span>, and the vertical differential is <span class="SimpleMath">\((-1)^pF(1,d_Y^q)\)</span>. In execution order the two mixed composites are <span class="SimpleMath">\(F(d_X^p,1)(-1)^{p+1}F(1,d_Y^q)\)</span> and <span class="SimpleMath">\((-1)^pF(1,d_Y^q)F(d_X^p,1)\)</span>; they cancel by functoriality. Partial additivity implies that the two pure squares vanish. Signs use additive inverses and require no scalar multiplication. On maps <span class="SimpleMath">\((f,g)\)</span>, the diagonal component at <span class="SimpleMath">\((p,q)\)</span> is <span class="SimpleMath">\(F(f^p,g^q)\)</span>. Naturality with the two differentials proves the chain map equation, and functoriality of <span class="SimpleMath">\(F\)</span> proves preservation of identities and composition. On stalks in degrees <span class="SimpleMath">\(p,q\)</span> this recovers <span class="SimpleMath">\(F\)</span> in degree <span class="SimpleMath">\(p+q\)</span>, under the canonical direct-sum and zero-object identifications. Biadditivity and support bounds are supplied by the caller. Each input pair must satisfy the finite-diagonal assumptions of <code class="code">TotalComplex</code>. The result is cached.</p>
+
+<p><a id="X834EBC8B8669F410" name="X834EBC8B8669F410"></a></p>
+
+<h5>1.5-2 ExtendBiadditiveFunctorToComplexesByChains</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; ExtendBiadditiveFunctorToComplexesByChains</code>( <var class="Arg">F</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
+<p>Returns: a CAP functor</p>
+
+<p>Returns the analogous totalized functor on chain complexes. Its degree-<span class="SimpleMath">\(n\)</span> object is <span class="SimpleMath">\(\bigoplus_{p+q=n}F(X_p,Y_q)\)</span>, with differential <span class="SimpleMath">\(F(d_X^p,1)+(-1)^pF(1,d_Y^q)\)</span> lowering total degree. In the first mixed composite the column index is now <span class="SimpleMath">\(p-1\)</span>; <span class="SimpleMath">\((-1)^{p-1}=-(-1)^p\)</span> gives the same cancellation as for cochains. The same biadditivity and finite-diagonal hypotheses apply. The result is cached.</p>
 
 
 <div class="chlinkprevnextbot">&nbsp;<a href="chap0_mj.html">[Top of Book]</a>&nbsp;  <a href="chap0_mj.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap0_mj.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chapInd_mj.html">[Next Chapter]</a>&nbsp;  </div>
