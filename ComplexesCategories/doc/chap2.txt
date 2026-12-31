@@ -4,7 +4,93 @@
   
   [1X2.1 [33X[0;0YFunctors[133X[101X
   
-  [1X2.1-1 InclusionFunctorIntoComplexesCategoryByCochains[101X
+  [1X2.1-1 StalkFunctor[101X
+  
+  [33X[1;0Y[29X[2XStalkFunctor[102X( [3XC[103X, [3Xi[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ya CAP functor[133X
+  
+  [33X[0;0YFor  a  complexes  category  [23XC[123X over an additive category [23XA[123X and an integer [23Xi[123X,
+  returns  the  stalk functor [23XS_i:A\to C[123X. The complex [23XS_i(X)[123X has [23XX[123X in degree [23Xi[123X
+  and zero objects in all other degrees, with zero differentials. The morphism
+  [23XS_i(f)[123X  has  component  [23Xf[123X  in  degree  [23Xi[123X and zero components elsewhere. This
+  applies to both chains and cochains; in particular, [23XS_i[123X preserves identities
+  and composition. The result is cached for each pair [23X(C,i)[123X.[133X
+  
+  [1X2.1-2 HomologyFunctor[101X
+  
+  [33X[1;0Y[29X[2XHomologyFunctor[102X( [3XC[103X, [3Xi[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ya CAP functor[133X
+  
+  [33X[0;0YFor  a  chain complexes category [23XC[123X over an abelian category [23XA[123X and an integer
+  [23Xi[123X,    returns   the   functor   [23XH_i:C\to   A[123X.   On   objects   it   computes
+  [23XH_i(X)=\ker(d_i)/\operatorname{im}(d_{i+1})[123X;  on  chain maps it computes the
+  induced   morphism  on  this  quotient.  It  uses  [2XHomologyAt[102X  ([14X1.2-29[114X)  and
+  [2XHomologyFunctorialAt[102X  ([14X1.3-16[114X),  and  requires  the corresponding computable
+  kernel,  image  and  cokernel operations in [23XA[123X. The result is cached for each
+  pair [23X(C,i)[123X.[133X
+  
+  [1X2.1-3 CohomologyFunctor[101X
+  
+  [33X[1;0Y[29X[2XCohomologyFunctor[102X( [3XC[103X, [3Xi[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ya CAP functor[133X
+  
+  [33X[0;0YFor a cochain complexes category [23XC[123X over an abelian category [23XA[123X and an integer
+  [23Xi[123X,    returns   the   functor   [23XH^i:C\to   A[123X.   On   objects   it   computes
+  [23XH^i(X)=\ker(d^i)/\operatorname{im}(d^{i-1})[123X; on cochain maps it computes the
+  induced  morphism  on  this  quotient.  It  uses  [2XCohomologyAt[102X  ([14X1.2-22[114X) and
+  [2XCohomologyFunctorialAt[102X ([14X1.3-15[114X), with the same computability requirements as
+  [2XHomologyFunctor[102X  ([14X2.1-2[114X).  The  result  is  cached  for each pair [23X(C,i)[123X. For
+  either   convention,  the  degree-[23Xi[123X  (co)homology  of  [23XS_i(X)[123X  is  naturally
+  isomorphic  to  [23XX[123X,  while  its  (co)homology  in every other degree is zero.
+  Writing   composition   in   execution   order,  the  induced  maps  satisfy
+  [23XH^i(fg)=H^i(f)H^i(g)[123X for composable maps [23Xf,g[123X, and similarly for [23XH_i[123X.[133X
+  
+  [1X2.1-4 EquivalenceToCochainCategory[101X
+  
+  [33X[1;0Y[29X[2XEquivalenceToCochainCategory[102X( [3XC[103X ) [32X attribute[133X
+  [6XReturns:[106X  [33X[0;10Ya CAP functor[133X
+  
+  [33X[0;0YFor  a  chain  complexes category [23XC[123X over an additive category [23XA[123X, returns the
+  degree-reversal  equivalence [23XF:C\to\operatorname{ModelingCategory}(C)[123X, whose
+  range  is  the  cochain category used to model [23XC[123X. For a chain complex [23XX[123X with
+  differential   [23Xd_i:X_i\to   X_{i-1}[123X,   it  is  given  by  [23XF(X)^n=X_{-n}[123X  and
+  [23Xd_{F(X)}^n=d_{-n}[123X.  A chain map [23Xf[123X is sent to the cochain map with components
+  [23XF(f)^n=f_{-n}[123X.  No  additional  sign  is  introduced. Lower and upper bounds
+  [23X\ell,u[123X  become  [23X-u,-\ell[123X,  respectively.  Writing  composition  in execution
+  order,  the  chain relation [23Xd_i d_{i-1}=0[123X gives [23Xd_{F(X)}^n d_{F(X)}^{n+1}=0[123X.
+  The   chain-map   equations  are  preserved  by  the  same  reindexing,  and
+  [23XF(fg)=F(f)F(g)[123X     for    composable    maps    [23Xf,g[123X.    The    inverse    is
+  [10XEquivalenceToChainCategory(RangeOfFunctor(F))[110X, which reuses the existing CAP
+  functor  [10XReinterpretationFunctor(C)[110X. Reflecting twice recovers every object,
+  differential  and  morphism  component, as well as both bounds. Thus the two
+  composites  have  the  canonical  componentwise identity isomorphisms to the
+  respective  identity  functors.  Over  an  abelian  category, this gives the
+  natural  identification [23XH^n(F(X))\cong H_{-n}(X)[123X, including the induced maps
+  on   (co)homology.   The   implementation   uses  CAP's  [10XModelingObject[110X  and
+  [10XModelingMorphism[110X  operations. The returned functor is cached as an attribute
+  of [23XC[123X.[133X
+  
+  [1X2.1-5 EquivalenceToChainCategory[101X
+  
+  [33X[1;0Y[29X[2XEquivalenceToChainCategory[102X( [3XC[103X ) [32X attribute[133X
+  [6XReturns:[106X  [33X[0;10Ya CAP functor[133X
+  
+  [33X[0;0YFor  a cochain complexes category [23XC[123X over an additive category [23XA[123X, returns the
+  degree-reversal  equivalence  [23XG:C\to\mathcal{C}_{\mathrm{chains}}(A)[123X.  It is
+  given by [23XG(Y)_i=Y^{-i}[123X and [23Xd_i^{G(Y)}=d_Y^{-i}[123X, and sends a cochain map [23Xf[123X to
+  the   chain  map  with  components  [23XG(f)_i=f^{-i}[123X.  No  additional  sign  is
+  introduced,  and  bounds  [23X\ell,u[123X become [23X-u,-\ell[123X. The cochain relation [23Xd_Y^n
+  d_Y^{n+1}=0[123X,  written  in  execution order, becomes the chain relation after
+  replacing  [23Xn[123X by [23X-i[123X. The implementation returns CAP's [10XReinterpretationFunctor[110X
+  for    [10XComplexesCategoryByChains(UnderlyingCategory(C))[110X,    whose   modeling
+  category           is           [23XC[123X.          Its          inverse          is
+  [10XEquivalenceToCochainCategory(RangeOfFunctor(G))[110X. The two composites have the
+  canonical componentwise identity isomorphisms to the identity functors. Over
+  an  abelian  category,  the  natural identification [23XH_i(G(Y))\cong H^{-i}(Y)[123X
+  also  preserves  the  induced  maps on (co)homology. The returned functor is
+  cached as an attribute of [23XC[123X.[133X
+  
+  [1X2.1-6 InclusionFunctorIntoComplexesCategoryByCochains[101X
   
   [33X[1;0Y[29X[2XInclusionFunctorIntoComplexesCategoryByCochains[102X( [3XA[103X ) [32X attribute[133X
   [6XReturns:[106X  [33X[0;10Ya CAP functor[133X
@@ -12,7 +98,7 @@
   [33X[0;0YReturns  the natural inclusion into the complexes category by cochains [23XA \to
   \mathcal{C}^b(A)[123X.[133X
   
-  [1X2.1-2 InclusionFunctorIntoComplexesCategoryByChains[101X
+  [1X2.1-7 InclusionFunctorIntoComplexesCategoryByChains[101X
   
   [33X[1;0Y[29X[2XInclusionFunctorIntoComplexesCategoryByChains[102X( [3XA[103X ) [32X attribute[133X
   [6XReturns:[106X  [33X[0;10Ya CAP functor[133X
@@ -20,7 +106,7 @@
   [33X[0;0YReturns  the  natural  inclusion into the complexes category by chains [23XA \to
   \mathcal{C}^b(A)[123X.[133X
   
-  [1X2.1-3 ExtendFunctorToComplexesCategoriesByCochains[101X
+  [1X2.1-8 ExtendFunctorToComplexesCategoriesByCochains[101X
   
   [33X[1;0Y[29X[2XExtendFunctorToComplexesCategoriesByCochains[102X( [3XF[103X ) [32X attribute[133X
   [6XReturns:[106X  [33X[0;10Ya CAP functor[133X
@@ -28,7 +114,7 @@
   [33X[0;0YReturns  the  natural  extension  of the functor [23XF: A \to B[123X to the complexes
   categories by cochains [23X\mathcal{C}^b(A) \to \mathcal{C}^b(B)[123X.[133X
   
-  [1X2.1-4 ExtendFunctorToComplexesCategoriesByChains[101X
+  [1X2.1-9 ExtendFunctorToComplexesCategoriesByChains[101X
   
   [33X[1;0Y[29X[2XExtendFunctorToComplexesCategoriesByChains[102X( [3XF[103X ) [32X attribute[133X
   [6XReturns:[106X  [33X[0;10Ya CAP functor[133X

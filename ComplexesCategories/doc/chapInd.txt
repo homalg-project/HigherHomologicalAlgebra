@@ -17,6 +17,7 @@
   [2XCocyclesEmbeddingAt[102X, for IsCochainComplex, IsInt 1.2-19 
   [2XCocyclesFunctorialAt[102X, for IsCochainMorphism, IsInt 1.3-14 
   [2XCohomologyAt[102X, for IsCochainComplex, IsInt 1.2-22 
+  [2XCohomologyFunctor[102X, for IsComplexesCategoryByCochains, IsInt 2.1-3 
   [2XCohomologyFunctorialAt[102X, for IsCochainMorphism, IsInt 1.3-15 
   [2XCohomologySupport[102X, for IsCochainComplex 1.2-24 
       for IsCochainComplex, IsInt, IsInt 1.2-23 
@@ -33,16 +34,19 @@
   [2XDifferentials[102X, for IsChainOrCochainComplex 1.2-9 
   [2XDifferentialsSupport[102X, for IsChainOrCochainComplex 1.2-17 
       for IsChainOrCochainComplex, IsInt, IsInt 1.2-16 
-  [2XExtendFunctorToComplexesCategoriesByChains[102X, for IsCapFunctor 2.1-4 
-  [2XExtendFunctorToComplexesCategoriesByCochains[102X, for IsCapFunctor 2.1-3 
+  [2XEquivalenceToChainCategory[102X, for IsComplexesCategoryByCochains 2.1-5 
+  [2XEquivalenceToCochainCategory[102X, for IsComplexesCategoryByChains 2.1-4 
+  [2XExtendFunctorToComplexesCategoriesByChains[102X, for IsCapFunctor 2.1-9 
+  [2XExtendFunctorToComplexesCategoriesByCochains[102X, for IsCapFunctor 2.1-8 
   [2XExtendNaturalTransformationToComplexesCategoriesByChains[102X, for IsCapNaturalTransformation 2.2-1 
   [2XExtendNaturalTransformationToComplexesCategoriesByCochains[102X, for IsCapNaturalTransformation 2.2-2 
   [2XHomologyAt[102X, for IsChainComplex, IsInt 1.2-29 
+  [2XHomologyFunctor[102X, for IsComplexesCategoryByChains, IsInt 2.1-2 
   [2XHomologyFunctorialAt[102X, for IsChainMorphism, IsInt 1.3-16 
   [2XHomologySupport[102X, for IsChainComplex 1.2-31 
       for IsChainComplex, IsInt, IsInt 1.2-30 
-  [2XInclusionFunctorIntoComplexesCategoryByChains[102X, for IsCapCategory 2.1-2 
-  [2XInclusionFunctorIntoComplexesCategoryByCochains[102X, for IsCapCategory 2.1-1 
+  [2XInclusionFunctorIntoComplexesCategoryByChains[102X, for IsCapCategory 2.1-7 
+  [2XInclusionFunctorIntoComplexesCategoryByCochains[102X, for IsCapCategory 2.1-6 
   [2XIsChainComplex[102X, for IsChainOrCochainComplex 1.2-2 
   [2XIsChainMorphism[102X, for IsChainOrCochainMorphism 1.3-2 
   [2XIsChainOrCochainComplex[102X, for IsCapCategoryObject 1.2-1 
@@ -66,6 +70,7 @@
   [2XObjects[102X, for IsChainOrCochainComplex 1.2-6 
   [2XObjectsSupport[102X, for IsChainOrCochainComplex 1.2-15 
       for IsChainOrCochainComplex, IsInt, IsInt 1.2-14 
+  [2XStalkFunctor[102X, for IsComplexesCategory, IsInt 2.1-1 
   [2XUnderlyingCategory[102X, for IsComplexesCategory 1.1-6 
   [2XUpperBound[102X, for IsChainOrCochainComplex 1.2-13 
       for IsChainOrCochainMorphism 1.3-10 
