@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+         "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<script type="text/javascript"
+  src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+</script>
+<title>GAP (DerivedCategories) - Chapter 1: Functors and natural transformations</title>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+<meta name="generator" content="GAPDoc2HTML" />
+<link rel="stylesheet" type="text/css" href="manual.css" />
+<script src="manual.js" type="text/javascript"></script>
+<script type="text/javascript">overwriteStyle();</script>
+</head>
+<body class="chap1"  onload="jscontent()">
+
+
+<div class="chlinktop"><span class="chlink1">Goto Chapter: </span><a href="chap0_mj.html">Top</a>  <a href="chap1_mj.html">1</a>  <a href="chapInd_mj.html">Ind</a>  </div>
+
+<div class="chlinkprevnexttop">&nbsp;<a href="chap0_mj.html">[Top of Book]</a>&nbsp;  <a href="chap0_mj.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap0_mj.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chapInd_mj.html">[Next Chapter]</a>&nbsp;  </div>
+
+<p id="mathjaxlink" class="pcenter"><a href="chap1.html">[MathJax off]</a></p>
+<p><a id="X7B54E9998301376B" name="X7B54E9998301376B"></a></p>
+<div class="ChapSects"><a href="chap1_mj.html#X7B54E9998301376B">1 <span class="Heading">Functors and natural transformations</span></a>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap1_mj.html#X84000F007A6673EF">1.1 <span class="Heading">Localization and descent</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap1_mj.html#X851C0B9A79F52695">1.1-1 LocalizationFunctor</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap1_mj.html#X8459F7A27C4715CF">1.1-2 UniversalFunctorFromDerivedCategory</a></span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap1_mj.html#X797BC1177BE4D207">1.2 <span class="Heading">Stalks and cohomology</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap1_mj.html#X7E01B4307EA1700C">1.2-1 StalkFunctor</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap1_mj.html#X7D97FBE27BFA160F">1.2-2 CohomologyFunctor</a></span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap1_mj.html#X8499CB937DA96677">1.3 <span class="Heading">Exact functors</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap1_mj.html#X84B8A1717DDBBD03">1.3-1 ExtendExactFunctorToDerivedCategoriesByCochains</a></span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap1_mj.html#X821DB1C28617DAA5">1.4 <span class="Heading">Total derived functors</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap1_mj.html#X7E1C33757A0EA271">1.4-1 LeftDerivedFunctorByCochains</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap1_mj.html#X799C1B08833EB357">1.4-2 RightDerivedFunctorByCochains</a></span>
+</div></div>
+<div class="ContSect"><span class="tocline"><span class="nocss">&nbsp;</span><a href="chap1_mj.html#X7E543FB184A46D46">1.5 <span class="Heading">Derived adjunctions</span></a>
+</span>
+<div class="ContSSBlock">
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap1_mj.html#X7B1D85598782986F">1.5-1 UnitOfDerivedAdjunctionByCochains</a></span>
+<span class="ContSS"><br /><span class="nocss">&nbsp;&nbsp;</span><a href="chap1_mj.html#X7810374483FA2C94">1.5-2 CounitOfDerivedAdjunctionByCochains</a></span>
+</div></div>
+</div>
+
+<h3>1 <span class="Heading">Functors and natural transformations</span></h3>
+
+<p><a id="X84000F007A6673EF" name="X84000F007A6673EF"></a></p>
+
+<h4>1.1 <span class="Heading">Localization and descent</span></h4>
+
+<p><a id="X851C0B9A79F52695" name="X851C0B9A79F52695"></a></p>
+
+<h5>1.1-1 LocalizationFunctor</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; LocalizationFunctor</code>( <var class="Arg">K</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
+<p>Returns: a CAP functor</p>
+
+<p>For the cochain homotopy category <span class="SimpleMath">\(K(A)\)</span> of an abelian category <span class="SimpleMath">\(A\)</span>, returns the localization <span class="SimpleMath">\(Q:K(A)\to D(A)\)</span> at quasi-isomorphisms. An object keeps its representative, and a map <span class="SimpleMath">\(f:X\to Y\)</span> is represented by the roof <span class="SimpleMath">\((1_X,f)\)</span>. Roofs <span class="SimpleMath">\((s,f)\)</span> have the form <span class="SimpleMath">\(X\leftarrow Z\to Y\)</span>, with <span class="SimpleMath">\(s:Z\to X\)</span> a quasi-isomorphism and <span class="SimpleMath">\(f:Z\to Y\)</span>. Their composition is written in execution order as <span class="SimpleMath">\(Q(s)^{-1}Q(f)\)</span>. The functor is cached.</p>
+
+<p><a id="X8459F7A27C4715CF" name="X8459F7A27C4715CF"></a></p>
+
+<h5>1.1-2 UniversalFunctorFromDerivedCategory</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; UniversalFunctorFromDerivedCategory</code>( <var class="Arg">G</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
+<p>Returns: a CAP functor</p>
+
+<p>For a functor <span class="SimpleMath">\(G:K(A)\to C\)</span> from a cochain homotopy category that sends every quasi-isomorphism to an isomorphism, returns its descent <span class="SimpleMath">\(\overline{G}:D(A)\to C\)</span>. This preservation property is a precondition supplied by the caller. On a roof <span class="SimpleMath">\((s,f)\)</span> the value is <span class="SimpleMath">\(G(s)^{-1}G(f)\)</span>, in execution order; it uses the existing CAP operations <code class="code">InverseForMorphisms</code> and <code class="code">PreCompose</code> in <span class="SimpleMath">\(C\)</span>. A common refinement of roofs gives the same value because its denominator is sent to an isomorphism. The universal property of localization therefore makes this a well-defined functor on derived morphisms. The functor is cached.</p>
+
+<p><a id="X797BC1177BE4D207" name="X797BC1177BE4D207"></a></p>
+
+<h4>1.2 <span class="Heading">Stalks and cohomology</span></h4>
+
+<p><a id="X7E01B4307EA1700C" name="X7E01B4307EA1700C"></a></p>
+
+<h5>1.2-1 StalkFunctor</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; StalkFunctor</code>( <var class="Arg">D</var>, <var class="Arg">i</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Returns: a CAP functor</p>
+
+<p>For a derived category <span class="SimpleMath">\(D\)</span> by cochains over an abelian category <span class="SimpleMath">\(A\)</span>, returns the stalk embedding <span class="SimpleMath">\(S_i:A\to D\)</span> in degree <span class="SimpleMath">\(i\)</span>. It composes <code class="code">StalkFunctor(UnderlyingCategory(D),i)</code> with the existing localization. Thus objects and maps are placed in degree <span class="SimpleMath">\(i\)</span> and maps use identity denominators. In particular, <span class="SimpleMath">\(H^iS_i\)</span> is naturally isomorphic to the identity on <span class="SimpleMath">\(A\)</span>, and <span class="SimpleMath">\(H^jS_i\)</span> is zero for <span class="SimpleMath">\(j\ne i\)</span>. The functor is cached for each pair <span class="SimpleMath">\((D,i)\)</span>.</p>
+
+<p><a id="X7D97FBE27BFA160F" name="X7D97FBE27BFA160F"></a></p>
+
+<h5>1.2-2 CohomologyFunctor</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; CohomologyFunctor</code>( <var class="Arg">D</var>, <var class="Arg">i</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Returns: a CAP functor</p>
+
+<p>Returns degree-<span class="SimpleMath">\(i\)</span> cohomology <span class="SimpleMath">\(H^i:D\to A\)</span> by descending the existing cohomology functor on <code class="code">UnderlyingCategory(D)</code> through <code class="code">UniversalFunctorFromDerivedCategory</code>. On a roof <span class="SimpleMath">\((s,f)\)</span> it computes <span class="SimpleMath">\(H^i(s)^{-1}H^i(f)\)</span>, in execution order. This is defined because quasi-isomorphisms induce isomorphisms on cohomology. The construction needs computable cohomology and inverses of these induced isomorphisms in <span class="SimpleMath">\(A\)</span>. It is independent of the chosen roof by localization. The functor is cached for each pair <span class="SimpleMath">\((D,i)\)</span>.</p>
+
+<p><a id="X8499CB937DA96677" name="X8499CB937DA96677"></a></p>
+
+<h4>1.3 <span class="Heading">Exact functors</span></h4>
+
+<p><a id="X84B8A1717DDBBD03" name="X84B8A1717DDBBD03"></a></p>
+
+<h5>1.3-1 ExtendExactFunctorToDerivedCategoriesByCochains</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; ExtendExactFunctorToDerivedCategoriesByCochains</code>( <var class="Arg">F</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
+<p>Returns: a CAP functor</p>
+
+<p>For an exact additive functor <span class="SimpleMath">\(F:A\to B\)</span> between abelian categories, returns its degreewise descent <span class="SimpleMath">\(D(F):D(A)\to D(B)\)</span> for cochains. Additivity and exactness are preconditions supplied by the caller. The construction uses <code class="code">ExtendFunctorToHomotopyCategoriesByCochains</code> on representatives and applies it to both legs of a roof <span class="SimpleMath">\((s,f)\)</span>. Exactness gives the canonical identifications <span class="SimpleMath">\(H^i(F(X))\cong F(H^i(X))\)</span>, natural in <span class="SimpleMath">\(X\)</span>. Hence <span class="SimpleMath">\(F\)</span> preserves acyclic complexes and quasi-isomorphisms, so the image of <span class="SimpleMath">\(s\)</span> is again a valid denominator. Common refinements remain common refinements after applying <span class="SimpleMath">\(F\)</span>; this proves independence of representatives and the identity and composition laws on derived morphisms. Descent itself computes no resolutions or inverses of denominators. Any additional computability or termination hypotheses of the existing operations for comparing or composing roofs still apply. The functor is cached.</p>
+
+<p><a id="X821DB1C28617DAA5" name="X821DB1C28617DAA5"></a></p>
+
+<h4>1.4 <span class="Heading">Total derived functors</span></h4>
+
+<p><a id="X7E1C33757A0EA271" name="X7E1C33757A0EA271"></a></p>
+
+<h5>1.4-1 LeftDerivedFunctorByCochains</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; LeftDerivedFunctorByCochains</code>( <var class="Arg">F</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
+<p>Returns: a CAP functor</p>
+
+<p>For an additive functor <span class="SimpleMath">\(F:A\to B\)</span> between computable abelian categories, returns the total left derived functor <span class="SimpleMath">\(LF\)</span> on bounded cochain inputs admitting the finite projective replacements computed by the existing resolution algorithm. The source must have enough projectives. Additivity is a precondition supplied by the caller; exactness is not required. The finite-resolution searches must terminate for all inputs, roof apices and intermediate objects processed by the roof operations. The finite flag does not decide whether a search terminates. On an object represented by <span class="SimpleMath">\(X\)</span>, the result is represented by <span class="SimpleMath">\(F(PX)\)</span>, where <span class="SimpleMath">\(PX\to X\)</span> is the chosen bounded projective replacement. The construction uses <code class="code">LocalizationFunctorByProjectiveObjects</code>, extends the inclusion of projective objects back to <span class="SimpleMath">\(K(A)\)</span>, and applies <code class="code">ExtendFunctorToHomotopyCategoriesByCochains(F)</code> before roof descent. On a roof <span class="SimpleMath">\((s,f)\)</span> it applies this composite to both legs. Naturality of the augmentations and the two-out-of-three property show that <span class="SimpleMath">\(P(s)\)</span> is a quasi-isomorphism between bounded projective complexes. Its cone is bounded, acyclic and projective, hence contractible; thus <span class="SimpleMath">\(P(s)\)</span> is a homotopy equivalence. Additivity of <span class="SimpleMath">\(F\)</span> preserves the homotopy equations, so <span class="SimpleMath">\(F(P(s))\)</span> is again a homotopy equivalence and is a valid denominator. The comparison theorem gives functoriality modulo homotopy; common refinements then prove independence of roofs and the identity and composition laws. No inverse of <span class="SimpleMath">\(s\)</span> in <span class="SimpleMath">\(K(A)\)</span> is used. For <span class="SimpleMath">\(n\geq0\)</span>, the usual left derived values on objects are <span class="SimpleMath">\(L_nF(M)=H^{-n}(LF(S_0M))\)</span>. If <span class="SimpleMath">\(F\)</span> is right exact, <span class="SimpleMath">\(L_0F\cong F\)</span>. The functor is cached.</p>
+
+<p><a id="X799C1B08833EB357" name="X799C1B08833EB357"></a></p>
+
+<h5>1.4-2 RightDerivedFunctorByCochains</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; RightDerivedFunctorByCochains</code>( <var class="Arg">F</var> )</td><td class="tdright">(&nbsp;attribute&nbsp;)</td></tr></table></div>
+<p>Returns: a CAP functor</p>
+
+<p>Returns the total right derived functor <span class="SimpleMath">\(RF\)</span>, represented on <span class="SimpleMath">\(X\)</span> by <span class="SimpleMath">\(F(IX)\)</span> for the chosen bounded injective replacement <span class="SimpleMath">\(X\to IX\)</span>. It requires an additive functor between computable abelian categories, enough injectives in the source, finite support bounds and termination of the existing finite injective-resolution searches on every input, roof apex and intermediate object processed. Exactness is not required. It uses <code class="code">LocalizationFunctorByInjectiveObjects</code> and the degreewise extensions of the inclusion and of <span class="SimpleMath">\(F\)</span>, followed by the same roof descent. The dual comparison theorem makes <span class="SimpleMath">\(I(s)\)</span> a quasi-isomorphism of bounded injective complexes for each denominator <span class="SimpleMath">\(s\)</span>. Its cone is contractible, so applying <span class="SimpleMath">\(F\)</span> preserves its homotopy inverse. This proves that the image roof is valid and independent of representatives, as above. For <span class="SimpleMath">\(n\geq0\)</span>, <span class="SimpleMath">\(R^nF(M)=H^n(RF(S_0M))\)</span>; if <span class="SimpleMath">\(F\)</span> is left exact, <span class="SimpleMath">\(R^0F\cong F\)</span>. The functor is cached.</p>
+
+<p><a id="X7E543FB184A46D46" name="X7E543FB184A46D46"></a></p>
+
+<h4>1.5 <span class="Heading">Derived adjunctions</span></h4>
+
+<p><a id="X7B1D85598782986F" name="X7B1D85598782986F"></a></p>
+
+<h5>1.5-1 UnitOfDerivedAdjunctionByCochains</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; UnitOfDerivedAdjunctionByCochains</code>( <var class="Arg">T</var>, <var class="Arg">H</var>, <var class="Arg">eta</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Returns: a CAP natural transformation</p>
+
+<p>Let <span class="SimpleMath">\(T:A\to B\)</span> and <span class="SimpleMath">\(H:B\to A\)</span> be additive adjoint functors between computable abelian categories, with ordinary unit <span class="SimpleMath">\(\eta_X:X\to H(T(X))\)</span>. The caller supplies this adjunction and its unit; the adjunction laws are preconditions. Degreewise extension of the ordinary unit and counit gives the adjunction <span class="SimpleMath">\(K(T)\dashv K(H)\)</span>, with the componentwise identity identifications of extended composites. Write <span class="SimpleMath">\(L=LT\)</span> and <span class="SimpleMath">\(R=RH\)</span>. This operation returns the unit of <span class="SimpleMath">\(L\dashv R\)</span>, from the identity on <span class="SimpleMath">\(D(A)\)</span> to <code class="code">PreCompose(L,R)</code>. The hypotheses of both total derived functors apply: <span class="SimpleMath">\(A\)</span> needs enough projectives, <span class="SimpleMath">\(B\)</span> enough injectives, and the finite-resolution searches must terminate on all inputs, roof apices and intermediate objects used. In particular, <span class="SimpleMath">\(P(H(IY))\)</span> and <span class="SimpleMath">\(I(T(PX))\)</span> must be computable and bounded. No exactness of <span class="SimpleMath">\(T\)</span> or <span class="SimpleMath">\(H\)</span> beyond their adjunction is assumed. Write <span class="SimpleMath">\(q_X:PX\to X\)</span> and <span class="SimpleMath">\(i_Y:Y\to IY\)</span> for the chosen replacements. At <span class="SimpleMath">\(X\)</span> the derived unit is the roof with denominator <span class="SimpleMath">\(q_X\)</span> and numerator <span class="SimpleMath">\(\eta_{PX}\,H(i_{T(PX)}):PX\to H(I(T(PX)))\)</span>, in execution order. The implementation reuses the projective augmentation, injective coaugmentation and degreewise extension of the ordinary unit. To justify the derived adjunction, compute its morphisms using the homotopically projective representative <span class="SimpleMath">\(PX\)</span> and homotopically injective representative <span class="SimpleMath">\(IY\)</span>. The natural bijections are <span class="SimpleMath">\(\mathrm{Hom}_{D(B)}(LT(X),Y)\cong\mathrm{Hom}_{K(B)}(T(PX),IY)\)</span>, <span class="SimpleMath">\(\mathrm{Hom}_{K(B)}(T(PX),IY)\cong\mathrm{Hom}_{K(A)}(PX,H(IY))\)</span>, and <span class="SimpleMath">\(\mathrm{Hom}_{K(A)}(PX,H(IY))\cong\mathrm{Hom}_{D(A)}(X,RH(Y))\)</span>. The middle bijection comes from the degreewise adjunction and respects homotopies. Under these bijections the identity of <span class="SimpleMath">\(LT(X)\)</span> gives the stated unit. This proves naturality and, together with the corresponding counit, the two triangle identities. The result is cached.</p>
+
+<p><a id="X7810374483FA2C94" name="X7810374483FA2C94"></a></p>
+
+<h5>1.5-2 CounitOfDerivedAdjunctionByCochains</h5>
+
+<div class="func"><table class="func" width="100%"><tr><td class="tdleft"><code class="func">&#8227; CounitOfDerivedAdjunctionByCochains</code>( <var class="Arg">T</var>, <var class="Arg">H</var>, <var class="Arg">epsilon</var> )</td><td class="tdright">(&nbsp;operation&nbsp;)</td></tr></table></div>
+<p>Returns: a CAP natural transformation</p>
+
+<p>For the same additive adjunction, with ordinary counit <span class="SimpleMath">\(\epsilon_Y:T(H(Y))\to Y\)</span>, returns the counit of <span class="SimpleMath">\(LT\dashv RH\)</span>, from <code class="code">PreCompose(R,L)</code> to the identity on <span class="SimpleMath">\(D(B)\)</span>. The same adjunction and termination preconditions apply. At <span class="SimpleMath">\(Y\)</span> its representative first applies <span class="SimpleMath">\(T(q_{H(IY)})\)</span> and then <span class="SimpleMath">\(\epsilon_{IY}\)</span>, giving a map <span class="SimpleMath">\(T(P(H(IY)))\to IY\)</span>. It then composes with the inverse of <span class="SimpleMath">\(i_Y\)</span> after localization in <span class="SimpleMath">\(D(B)\)</span>. Thus <span class="SimpleMath">\(i_Y\)</span> is never inverted in <span class="SimpleMath">\(K(B)\)</span>. The formula is the transpose of the identity of <span class="SimpleMath">\(RH(Y)\)</span> under the bijections above, which establishes naturality and the triangle identities. The implementation reuses the ordinary counit extended degreewise and the existing localization, inversion and composition operations. The result is cached.</p>
+
+
+<div class="chlinkprevnextbot">&nbsp;<a href="chap0_mj.html">[Top of Book]</a>&nbsp;  <a href="chap0_mj.html#contents">[Contents]</a>&nbsp;  &nbsp;<a href="chap0_mj.html">[Previous Chapter]</a>&nbsp;  &nbsp;<a href="chapInd_mj.html">[Next Chapter]</a>&nbsp;  </div>
+
+
+<div class="chlinkbot"><span class="chlink1">Goto Chapter: </span><a href="chap0_mj.html">Top</a>  <a href="chap1_mj.html">1</a>  <a href="chapInd_mj.html">Ind</a>  </div>
+
+<hr />
+<p class="foot">generated by <a href="https://www.math.rwth-aachen.de/~Frank.Luebeck/GAPDoc">GAPDoc2HTML</a></p>
+</body>
+</html>

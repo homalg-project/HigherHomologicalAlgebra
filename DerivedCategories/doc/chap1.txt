@@ -1,0 +1,187 @@
+  
+  [1X1 [33X[0;0YFunctors and natural transformations[133X[101X
+  
+  
+  [1X1.1 [33X[0;0YLocalization and descent[133X[101X
+  
+  [1X1.1-1 LocalizationFunctor[101X
+  
+  [33X[1;0Y[29X[2XLocalizationFunctor[102X( [3XK[103X ) [32X attribute[133X
+  [6XReturns:[106X  [33X[0;10Ya CAP functor[133X
+  
+  [33X[0;0YFor the cochain homotopy category [23XK(A)[123X of an abelian category [23XA[123X, returns the
+  localization  [23XQ:K(A)\to  D(A)[123X  at  quasi-isomorphisms.  An  object keeps its
+  representative, and a map [23Xf:X\to Y[123X is represented by the roof [23X(1_X,f)[123X. Roofs
+  [23X(s,f)[123X  have  the  form [23XX\leftarrow Z\to Y[123X, with [23Xs:Z\to X[123X a quasi-isomorphism
+  and   [23Xf:Z\to   Y[123X.  Their  composition  is  written  in  execution  order  as
+  [23XQ(s)^{-1}Q(f)[123X. The functor is cached.[133X
+  
+  [1X1.1-2 UniversalFunctorFromDerivedCategory[101X
+  
+  [33X[1;0Y[29X[2XUniversalFunctorFromDerivedCategory[102X( [3XG[103X ) [32X attribute[133X
+  [6XReturns:[106X  [33X[0;10Ya CAP functor[133X
+  
+  [33X[0;0YFor  a functor [23XG:K(A)\to C[123X from a cochain homotopy category that sends every
+  quasi-isomorphism     to     an    isomorphism,    returns    its    descent
+  [23X\overline{G}:D(A)\to   C[123X.  This  preservation  property  is  a  precondition
+  supplied  by  the  caller.  On  a  roof [23X(s,f)[123X the value is [23XG(s)^{-1}G(f)[123X, in
+  execution order; it uses the existing CAP operations [10XInverseForMorphisms[110X and
+  [10XPreCompose[110X  in  [23XC[123X. A common refinement of roofs gives the same value because
+  its  denominator  is  sent  to  an  isomorphism.  The  universal property of
+  localization   therefore  makes  this  a  well-defined  functor  on  derived
+  morphisms. The functor is cached.[133X
+  
+  
+  [1X1.2 [33X[0;0YStalks and cohomology[133X[101X
+  
+  [1X1.2-1 StalkFunctor[101X
+  
+  [33X[1;0Y[29X[2XStalkFunctor[102X( [3XD[103X, [3Xi[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ya CAP functor[133X
+  
+  [33X[0;0YFor a derived category [23XD[123X by cochains over an abelian category [23XA[123X, returns the
+  stalk     embedding    [23XS_i:A\to    D[123X    in    degree    [23Xi[123X.    It    composes
+  [10XStalkFunctor(UnderlyingCategory(D),i)[110X  with  the existing localization. Thus
+  objects  and maps are placed in degree [23Xi[123X and maps use identity denominators.
+  In  particular,  [23XH^iS_i[123X  is  naturally  isomorphic to the identity on [23XA[123X, and
+  [23XH^jS_i[123X is zero for [23Xj\ne i[123X. The functor is cached for each pair [23X(D,i)[123X.[133X
+  
+  [1X1.2-2 CohomologyFunctor[101X
+  
+  [33X[1;0Y[29X[2XCohomologyFunctor[102X( [3XD[103X, [3Xi[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ya CAP functor[133X
+  
+  [33X[0;0YReturns degree-[23Xi[123X cohomology [23XH^i:D\to A[123X by descending the existing cohomology
+  functor             on             [10XUnderlyingCategory(D)[110X             through
+  [10XUniversalFunctorFromDerivedCategory[110X.   On   a   roof   [23X(s,f)[123X   it   computes
+  [23XH^i(s)^{-1}H^i(f)[123X,   in   execution   order.   This   is   defined   because
+  quasi-isomorphisms induce isomorphisms on cohomology. The construction needs
+  computable cohomology and inverses of these induced isomorphisms in [23XA[123X. It is
+  independent  of  the  chosen roof by localization. The functor is cached for
+  each pair [23X(D,i)[123X.[133X
+  
+  
+  [1X1.3 [33X[0;0YExact functors[133X[101X
+  
+  [1X1.3-1 ExtendExactFunctorToDerivedCategoriesByCochains[101X
+  
+  [33X[1;0Y[29X[2XExtendExactFunctorToDerivedCategoriesByCochains[102X( [3XF[103X ) [32X attribute[133X
+  [6XReturns:[106X  [33X[0;10Ya CAP functor[133X
+  
+  [33X[0;0YFor  an  exact additive functor [23XF:A\to B[123X between abelian categories, returns
+  its  degreewise  descent  [23XD(F):D(A)\to  D(B)[123X  for  cochains.  Additivity and
+  exactness  are  preconditions  supplied by the caller. The construction uses
+  [10XExtendFunctorToHomotopyCategoriesByCochains[110X  on  representatives and applies
+  it   to   both   legs  of  a  roof  [23X(s,f)[123X.  Exactness  gives  the  canonical
+  identifications  [23XH^i(F(X))\cong  F(H^i(X))[123X,  natural in [23XX[123X. Hence [23XF[123X preserves
+  acyclic complexes and quasi-isomorphisms, so the image of [23Xs[123X is again a valid
+  denominator.  Common refinements remain common refinements after applying [23XF[123X;
+  this proves independence of representatives and the identity and composition
+  laws  on  derived  morphisms.  Descent  itself  computes  no  resolutions or
+  inverses  of  denominators.  Any  additional  computability  or  termination
+  hypotheses of the existing operations for comparing or composing roofs still
+  apply. The functor is cached.[133X
+  
+  
+  [1X1.4 [33X[0;0YTotal derived functors[133X[101X
+  
+  [1X1.4-1 LeftDerivedFunctorByCochains[101X
+  
+  [33X[1;0Y[29X[2XLeftDerivedFunctorByCochains[102X( [3XF[103X ) [32X attribute[133X
+  [6XReturns:[106X  [33X[0;10Ya CAP functor[133X
+  
+  [33X[0;0YFor  an  additive  functor  [23XF:A\to  B[123X between computable abelian categories,
+  returns  the  total  left  derived  functor  [23XLF[123X  on  bounded  cochain inputs
+  admitting  the  finite  projective  replacements  computed  by  the existing
+  resolution algorithm. The source must have enough projectives. Additivity is
+  a  precondition  supplied  by  the  caller;  exactness  is not required. The
+  finite-resolution  searches  must  terminate for all inputs, roof apices and
+  intermediate  objects processed by the roof operations. The finite flag does
+  not  decide  whether a search terminates. On an object represented by [23XX[123X, the
+  result  is  represented  by  [23XF(PX)[123X,  where  [23XPX\to  X[123X  is  the chosen bounded
+  projective         replacement.         The         construction        uses
+  [10XLocalizationFunctorByProjectiveObjects[110X,  extends the inclusion of projective
+  objects          back          to          [23XK(A)[123X,         and         applies
+  [10XExtendFunctorToHomotopyCategoriesByCochains(F)[110X  before  roof  descent.  On a
+  roof  [23X(s,f)[123X  it  applies  this  composite  to  both  legs. Naturality of the
+  augmentations  and  the  two-out-of-three  property  show  that  [23XP(s)[123X  is  a
+  quasi-isomorphism between bounded projective complexes. Its cone is bounded,
+  acyclic  and  projective,  hence  contractible;  thus  [23XP(s)[123X  is  a  homotopy
+  equivalence. Additivity of [23XF[123X preserves the homotopy equations, so [23XF(P(s))[123X is
+  again  a  homotopy  equivalence  and  is a valid denominator. The comparison
+  theorem  gives  functoriality modulo homotopy; common refinements then prove
+  independence of roofs and the identity and composition laws. No inverse of [23Xs[123X
+  in  [23XK(A)[123X  is  used. For [23Xn\geq0[123X, the usual left derived values on objects are
+  [23XL_nF(M)=H^{-n}(LF(S_0M))[123X.  If  [23XF[123X is right exact, [23XL_0F\cong F[123X. The functor is
+  cached.[133X
+  
+  [1X1.4-2 RightDerivedFunctorByCochains[101X
+  
+  [33X[1;0Y[29X[2XRightDerivedFunctorByCochains[102X( [3XF[103X ) [32X attribute[133X
+  [6XReturns:[106X  [33X[0;10Ya CAP functor[133X
+  
+  [33X[0;0YReturns  the  total  right derived functor [23XRF[123X, represented on [23XX[123X by [23XF(IX)[123X for
+  the  chosen  bounded  injective replacement [23XX\to IX[123X. It requires an additive
+  functor  between  computable  abelian  categories,  enough injectives in the
+  source,  finite  support  bounds  and  termination  of  the  existing finite
+  injective-resolution  searches  on  every  input, roof apex and intermediate
+  object     processed.     Exactness     is    not    required.    It    uses
+  [10XLocalizationFunctorByInjectiveObjects[110X  and  the degreewise extensions of the
+  inclusion  and  of [23XF[123X, followed by the same roof descent. The dual comparison
+  theorem  makes  [23XI(s)[123X  a quasi-isomorphism of bounded injective complexes for
+  each  denominator  [23Xs[123X.  Its cone is contractible, so applying [23XF[123X preserves its
+  homotopy  inverse.  This proves that the image roof is valid and independent
+  of  representatives,  as  above.  For [23Xn\geq0[123X, [23XR^nF(M)=H^n(RF(S_0M))[123X; if [23XF[123X is
+  left exact, [23XR^0F\cong F[123X. The functor is cached.[133X
+  
+  
+  [1X1.5 [33X[0;0YDerived adjunctions[133X[101X
+  
+  [1X1.5-1 UnitOfDerivedAdjunctionByCochains[101X
+  
+  [33X[1;0Y[29X[2XUnitOfDerivedAdjunctionByCochains[102X( [3XT[103X, [3XH[103X, [3Xeta[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ya CAP natural transformation[133X
+  
+  [33X[0;0YLet  [23XT:A\to  B[123X  and [23XH:B\to A[123X be additive adjoint functors between computable
+  abelian  categories,  with  ordinary  unit  [23X\eta_X:X\to  H(T(X))[123X. The caller
+  supplies   this   adjunction   and   its   unit;  the  adjunction  laws  are
+  preconditions.  Degreewise  extension  of the ordinary unit and counit gives
+  the   adjunction   [23XK(T)\dashv   K(H)[123X,   with   the   componentwise  identity
+  identifications  of extended composites. Write [23XL=LT[123X and [23XR=RH[123X. This operation
+  returns the unit of [23XL\dashv R[123X, from the identity on [23XD(A)[123X to [10XPreCompose(L,R)[110X.
+  The  hypotheses  of  both  total  derived  functors  apply:  [23XA[123X  needs enough
+  projectives,  [23XB[123X  enough  injectives, and the finite-resolution searches must
+  terminate  on  all  inputs,  roof  apices  and intermediate objects used. In
+  particular,  [23XP(H(IY))[123X  and  [23XI(T(PX))[123X  must  be  computable  and  bounded. No
+  exactness  of  [23XT[123X  or [23XH[123X beyond their adjunction is assumed. Write [23Xq_X:PX\to X[123X
+  and  [23Xi_Y:Y\to  IY[123X  for the chosen replacements. At [23XX[123X the derived unit is the
+  roof   with  denominator  [23Xq_X[123X  and  numerator  [23X\eta_{PX}\,H(i_{T(PX)}):PX\to
+  H(I(T(PX)))[123X,  in  execution  order. The implementation reuses the projective
+  augmentation,  injective  coaugmentation  and  degreewise  extension  of the
+  ordinary  unit.  To  justify  the  derived adjunction, compute its morphisms
+  using  the  homotopically  projective  representative  [23XPX[123X  and homotopically
+  injective     representative     [23XIY[123X.     The    natural    bijections    are
+  [23X\mathrm{Hom}_{D(B)}(LT(X),Y)\cong\mathrm{Hom}_{K(B)}(T(PX),IY)[123X,
+  [23X\mathrm{Hom}_{K(B)}(T(PX),IY)\cong\mathrm{Hom}_{K(A)}(PX,H(IY))[123X,         and
+  [23X\mathrm{Hom}_{K(A)}(PX,H(IY))\cong\mathrm{Hom}_{D(A)}(X,RH(Y))[123X.  The  middle
+  bijection  comes  from  the  degreewise  adjunction and respects homotopies.
+  Under  these  bijections  the  identity of [23XLT(X)[123X gives the stated unit. This
+  proves  naturality  and,  together  with  the  corresponding counit, the two
+  triangle identities. The result is cached.[133X
+  
+  [1X1.5-2 CounitOfDerivedAdjunctionByCochains[101X
+  
+  [33X[1;0Y[29X[2XCounitOfDerivedAdjunctionByCochains[102X( [3XT[103X, [3XH[103X, [3Xepsilon[103X ) [32X operation[133X
+  [6XReturns:[106X  [33X[0;10Ya CAP natural transformation[133X
+  
+  [33X[0;0YFor the same additive adjunction, with ordinary counit [23X\epsilon_Y:T(H(Y))\to
+  Y[123X,  returns  the counit of [23XLT\dashv RH[123X, from [10XPreCompose(R,L)[110X to the identity
+  on  [23XD(B)[123X.  The same adjunction and termination preconditions apply. At [23XY[123X its
+  representative  first  applies [23XT(q_{H(IY)})[123X and then [23X\epsilon_{IY}[123X, giving a
+  map  [23XT(P(H(IY)))\to  IY[123X.  It  then  composes  with  the inverse of [23Xi_Y[123X after
+  localization in [23XD(B)[123X. Thus [23Xi_Y[123X is never inverted in [23XK(B)[123X. The formula is the
+  transpose  of  the  identity  of  [23XRH(Y)[123X  under  the  bijections above, which
+  establishes  naturality  and  the  triangle  identities.  The implementation
+  reuses   the   ordinary   counit   extended   degreewise  and  the  existing
+  localization, inversion and composition operations. The result is cached.[133X
+  

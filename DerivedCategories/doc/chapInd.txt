@@ -2,6 +2,15 @@
   
   [1XIndex[101X
   
+  [2XCohomologyFunctor[102X, for IsDerivedCategoryByCochains, IsInt 1.2-2 
+  [2XCounitOfDerivedAdjunctionByCochains[102X, for IsCapFunctor, IsCapFunctor, IsCapNaturalTransformation 1.5-2 
+  [2XExtendExactFunctorToDerivedCategoriesByCochains[102X, for IsCapFunctor 1.3-1 
+  [2XLeftDerivedFunctorByCochains[102X, for IsCapFunctor 1.4-1 
+  [2XLocalizationFunctor[102X, for IsHomotopyCategory 1.1-1 
+  [2XRightDerivedFunctorByCochains[102X, for IsCapFunctor 1.4-2 
+  [2XStalkFunctor[102X, for IsDerivedCategoryByCochains, IsInt 1.2-1 
+  [2XUnitOfDerivedAdjunctionByCochains[102X, for IsCapFunctor, IsCapFunctor, IsCapNaturalTransformation 1.5-1 
+  [2XUniversalFunctorFromDerivedCategory[102X, for IsCapFunctor 1.1-2 
   
   
   -------------------------------------------------------
